@@ -59,7 +59,7 @@ export default function QuerySettings() {
 
   // Default values for reset functionality
   const defaultValues = useMemo(() => ({
-    mode: 'mix' as QueryMode,
+    mode: 'naive' as QueryMode,
     top_k: 40,
     chunk_top_k: 20,
     max_entity_tokens: 6000,
@@ -146,7 +146,7 @@ export default function QuerySettings() {
                 </Select>
                 <ResetButton
                   onClick={() => handleReset('mode')}
-                  title="Reset to default (Mix)"
+                  title="Reset to default (Naive)"
                 />
               </div>
             </>
@@ -371,6 +371,27 @@ export default function QuerySettings() {
                   id="enable_rerank"
                   checked={querySettings.enable_rerank}
                   onCheckedChange={(checked) => handleChange('enable_rerank', checked)}
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <label htmlFor="design_strength_check" className="flex-1 ml-1 cursor-help">
+                        Design Strength Check
+                      </label>
+                    </TooltipTrigger>
+                    <TooltipContent side="left">
+                      <p>Run structural design-strength verification (φMn ≥ Mu, φVn ≥ Vu, etc.) on top of the RAG answer.</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+                <Checkbox
+                  className="mr-10 cursor-pointer"
+                  id="design_strength_check"
+                  checked={querySettings.design_strength_check ?? false}
+                  onCheckedChange={(checked) => handleChange('design_strength_check', checked)}
                 />
               </div>
 

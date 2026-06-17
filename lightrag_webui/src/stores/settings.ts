@@ -122,7 +122,7 @@ const useSettingsStoreBase = create<SettingsState>()(
       userPromptHistory: [...suggestedUserPrompts],
 
       querySettings: {
-        mode: 'global',
+        mode: 'naive',
         top_k: 40,
         chunk_top_k: 20,
         max_entity_tokens: 6000,
@@ -133,7 +133,8 @@ const useSettingsStoreBase = create<SettingsState>()(
         stream: true,
         history_turns: 0,
         user_prompt: '',
-        enable_rerank: true
+        enable_rerank: true,
+        design_strength_check: false
       },
 
       setTheme: (theme: Theme) => set({ theme }),
@@ -258,7 +259,7 @@ const useSettingsStoreBase = create<SettingsState>()(
         }
         if (version < 6) {
           state.querySettings = {
-            mode: 'global',
+            mode: 'naive',
             response_type: 'Multiple Paragraphs',
             top_k: 10,
             max_token_for_text_unit: 4000,
@@ -310,7 +311,7 @@ const useSettingsStoreBase = create<SettingsState>()(
           // Add new querySettings
           state.querySettings = {
             ...state.querySettings,
-            mode: 'mix',
+            mode: 'naive',
             response_type: 'Multiple Paragraphs',
             top_k: 40,
             chunk_top_k: 10,

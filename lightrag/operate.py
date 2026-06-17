@@ -4728,6 +4728,155 @@ async def _attach_content_headings(
             chunk["content_headings"] = headings
 
 
+PARSED_ELEMENT_CHUNK_ORDER_THRESHOLD = 50
+PARSED_ELEMENT_NEIGHBOR_OFFSETS = (-1, 1, 2)
+NOISE_CHUNK_TYPES = {"page_number", "header", "footer"}
+NOISE_CHUNK_PREFIXES = (
+    "page_number content analysis:",
+    "header content analysis:",
+    "footer content analysis:",
+)
+
+
+def _is_noise_chunk(data: dict[str, Any] | None) -> bool:
+    """Return True for parsed page/header/footer artifacts."""
+    if not isinstance(data, dict):
+        return False
+
+    chunk_type = str(data.get("type") or data.get("content_type") or "").lower()
+    if chunk_type in NOISE_CHUNK_TYPES:
+        return True
+
+    content = str(data.get("content") or "").lstrip().lower()
+    return content.startswith(NOISE_CHUNK_PREFIXES)
+
+
+async def _snapshot_text_chunks_by_order(
+    text_chunks_db: BaseKVStorage | None,
+) -> dict[tuple[str, int], tuple[str, dict[str, Any]]]:
+    """Build a best-effort lookup for adjacent parsed chunks.
+
+    BaseKVStorage exposes lookup by id, but not by document order. JSON storage keeps
+    the text chunk map in memory, which lets us recover neighbors without changing
+    the storage interface. Other backends simply skip this enhancement.
+    """
+    if not text_chunks_db:
+        return {}
+
+    data_store = getattr(text_chunks_db, "_data", None)
+    if data_store is None or not hasattr(data_store, "items"):
+        return {}
+
+    storage_lock = getattr(text_chunks_db, "_storage_lock", None)
+    try:
+        if storage_lock:
+            async with storage_lock:
+                items = list(data_store.items())
+        else:
+            items = list(data_store.items())
+    except Exception as e:
+        logger.debug(f"Unable to snapshot text chunks for neighbor expansion: {e}")
+        return {}
+
+    chunks_by_order: dict[tuple[str, int], tuple[str, dict[str, Any]]] = {}
+    for chunk_id, data in items:
+        if not isinstance(data, dict):
+            continue
+        full_doc_id = data.get("full_doc_id")
+        order_index = data.get("chunk_order_index")
+        if full_doc_id is None or order_index is None:
+            continue
+        try:
+            order_index = int(order_index)
+        except (TypeError, ValueError):
+            continue
+        chunks_by_order[(str(full_doc_id), order_index)] = (str(chunk_id), data)
+
+    return chunks_by_order
+
+
+async def _expand_parsed_neighbor_chunks(
+    chunks: list[dict],
+    text_chunks_db: BaseKVStorage | None,
+) -> list[dict]:
+    """Insert adjacent parsed element chunks after retrieved parsed chunks.
+
+    Technical PDFs often split a clause sentence and its formula/list items into
+    separate parsed chunks. Broad legacy chunks already include surrounding text, so
+    only parsed element chunks with high order indexes trigger expansion.
+    """
+    if not chunks or not text_chunks_db:
+        return chunks
+
+    chunk_ids = [chunk.get("chunk_id") for chunk in chunks]
+    chunk_data_list = await text_chunks_db.get_by_ids(chunk_ids)
+    metadata_by_id = {
+        chunk_id: data
+        for chunk_id, data in zip(chunk_ids, chunk_data_list)
+        if chunk_id and isinstance(data, dict)
+    }
+
+    chunks_by_order = await _snapshot_text_chunks_by_order(text_chunks_db)
+    if not chunks_by_order:
+        return chunks
+
+    expanded_chunks: list[dict] = []
+    seen_chunk_ids = set()
+    added_neighbors = 0
+
+    for chunk in chunks:
+        chunk_id = chunk.get("chunk_id") or chunk.get("id")
+        if chunk_id and chunk_id in seen_chunk_ids:
+            continue
+        if chunk_id:
+            seen_chunk_ids.add(chunk_id)
+        expanded_chunks.append(chunk)
+
+        data = metadata_by_id.get(chunk_id)
+        if not isinstance(data, dict) or _is_noise_chunk(data):
+            continue
+
+        full_doc_id = data.get("full_doc_id")
+        order_index = data.get("chunk_order_index")
+        try:
+            order_index = int(order_index)
+        except (TypeError, ValueError):
+            continue
+
+        if not full_doc_id or order_index <= PARSED_ELEMENT_CHUNK_ORDER_THRESHOLD:
+            continue
+
+        for offset in PARSED_ELEMENT_NEIGHBOR_OFFSETS:
+            neighbor_id, neighbor_data = chunks_by_order.get(
+                (str(full_doc_id), order_index + offset), (None, None)
+            )
+            if (
+                not neighbor_id
+                or neighbor_id in seen_chunk_ids
+                or _is_noise_chunk(neighbor_data)
+            ):
+                continue
+
+            seen_chunk_ids.add(neighbor_id)
+            added_neighbors += 1
+            expanded_chunks.append(
+                {
+                    "content": neighbor_data.get("content", ""),
+                    "file_path": neighbor_data.get("file_path", "unknown_source"),
+                    "chunk_id": neighbor_id,
+                    "source_type": "parsed_neighbor",
+                }
+            )
+
+    if added_neighbors:
+        logger.info(
+            f"Expanded parsed neighbor chunks: {len(chunks)} -> {len(expanded_chunks)} "
+            f"(added {added_neighbors})"
+        )
+
+    return expanded_chunks
+
+
 async def _merge_all_chunks(
     filtered_entities: list[dict],
     filtered_relations: list[dict],
@@ -4826,6 +4975,11 @@ async def _merge_all_chunks(
     logger.info(
         f"Round-robin merged chunks: {origin_len} -> {len(merged_chunks)} (deduplicated {origin_len - len(merged_chunks)})"
     )
+
+    if text_chunks_db:
+        merged_chunks = await _expand_parsed_neighbor_chunks(
+            merged_chunks, text_chunks_db
+        )
 
     # Backfill heading path before token truncation so it counts toward the budget
     if text_chunks_db and text_chunks_db.global_config.get(

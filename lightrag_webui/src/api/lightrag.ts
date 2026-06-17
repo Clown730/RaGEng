@@ -211,6 +211,8 @@ export type QueryRequest = {
   user_prompt?: string
   /** Enable reranking for retrieved text chunks. If True but no rerank model is configured, a warning will be issued. Default is True. */
   enable_rerank?: boolean
+  /** Run structural design-strength check pass (ACI φMn ≥ Mu etc.) on top of the RAG answer. */
+  design_strength_check?: boolean
 }
 
 export type QueryResponse = {

@@ -1,0 +1,11 @@
+Ignore this -- claude 
+
+
+# 1. Start container
+podman compose -f docker-compose.podman.yml up -d
+
+# 2. Process doc
+& "C:\Users\viraj\Desktop\RAG\.venv\Scripts\python.exe" process_document.py "C:\Users\viraj\Desktop\RAG\resources\ACI 318M-25-140-150.pdf" -w "./data/rag_storage" -o "./output"
+
+# 3. Restart so container reloads graph
+podman compose -f docker-compose.podman.yml restart
