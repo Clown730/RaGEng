@@ -1,0 +1,2512 @@
+{
+  "C:\\Users\\viraj\\Desktop\\RAG\\docker-build-push.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "91f56d8dfbb34a8e7b902982049c5d2d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\insert_content.py": {
+    "mtime": 1781589794.0,
+    "ast_hash": "b2f6a6c20fe3ef201c12cf0f70cc5004",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\load_existing.py": {
+    "mtime": 1781589768.0,
+    "ast_hash": "8a8c58128b4da28f2c66a469982031d7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\process_batch.py": {
+    "mtime": 1781589742.0,
+    "ast_hash": "ff6dede489d6f9b6573566865e07f570",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\process_document.py": {
+    "mtime": 1781589040.0,
+    "ast_hash": "8f9907cd398feee9326ffb5c86dcddc2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\process_multimodal.py": {
+    "mtime": 1781589690.0,
+    "ast_hash": "e435f4d8cf3e8013b75485df838d771b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\rerank_server.py": {
+    "mtime": 1781679457.216761,
+    "ast_hash": "fd8143c53645ab074b212ff5dc63fafa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\setup.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "cc2405ed92d4e055aad9e1b611e81680",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.claude\\settings.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b4357e3020eaadb51552966135eff0fe",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.claude\\hooks\\session-start.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f907602f520c73f84f20bf211abbe7e8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\generate_query.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2fb4c1bdec4741bf59598fa49becc901",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\graph_visual_with_html.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "770cdb5381d48eaae30f247e4d67f95d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\graph_visual_with_neo4j.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "fe420147625d1d862353e1727eb003d9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\graph_visual_with_opensearch.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f619fae88db03054bb1f3841d7aa8949",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\insert_custom_kg.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "bd1824968af920b74ca4e8aa253a5f6a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\lightrag_ag2_multiagent_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "610aa49abfad31433a72498709b2dcf4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\lightrag_azure_openai_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c9272970bbffeed78a602e7ac08745df",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\lightrag_gemini_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4a294f838ecfda2b6cee1fa2a30b9ce5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\lightrag_gemini_postgres_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "565d1044e425f2b0b44306c9961ab0b0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\lightrag_gemini_workspace_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7e0dfc3ce405dbda3e9eee147aa87dd1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\lightrag_ollama_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "40ef6e416270f5bfc49eb0165c4699fe",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\lightrag_openai_compatible_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "ef7e57cd54a7e4aa79296562cb67d4f2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\lightrag_openai_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "891d2d8135cddaff51b37dd0e41be87e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\lightrag_openai_mongodb_graph_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7ece3c73dfca1edc8d6d589e60a709c3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\lightrag_openai_opensearch_graph_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b6f4e9422c79f9d0dfce90999fc1ad82",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\lightrag_vllm_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b0f5683bb81ca1ab3e5982469e6deb15",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\milvus_kwargs_configuration_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2903b83fecb8bb5511e3b3f4a4aea294",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\opensearch_storage_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2515e5bdc48ddd3fdafd415a83eac961",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\rerank_example.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7498a23a9b17a7bfd91fd2f1db20ef55",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\unofficial-sample\\copy_llm_cache_to_another_storage.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "338721488e4dea6420d0b922f298150a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\unofficial-sample\\lightrag_bedrock_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f4e9987af990d2e56b1dbbd6d69e4dad",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\unofficial-sample\\lightrag_cloudflare_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c9ecffea21b3f30976852605311f787e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\unofficial-sample\\lightrag_embedding_prefixes.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f484fb4b06a2f7e192b39f903bc449fb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\unofficial-sample\\lightrag_hf_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "83beaf8f4bd9d4ad503f17aeb8fe2f48",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\unofficial-sample\\lightrag_llamaindex_direct_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2d82b9ba1215906d61759349b46afb49",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\unofficial-sample\\lightrag_llamaindex_litellm_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d60cf3936113b26e2e55fd9787455f22",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\unofficial-sample\\lightrag_llamaindex_litellm_opik_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "229867e3b5ec2703136a103987385d66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\unofficial-sample\\lightrag_lmdeploy_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "104ea6759064c20a0cae45edd529adc0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\unofficial-sample\\lightrag_nvidia_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b92f4497eae8c0271471e728053efecc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\examples\\unofficial-sample\\lightrag_openai_neo4j_milvus_redis_demo.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2e8b8450e771de88939bd860512c2489",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\install_lightrag.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b3378210fcd57fb6be7105c6de0942b6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\install_lightrag_dev.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c250cf2d89e4653e3215326705b11d49",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\uninstall_lightrag.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "11778788560d04ba603ae0f14908fd2f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\uninstall_lightrag_dev.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "364a698af1a3a93b288b6bbf630438bd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\00-config.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "33ceed8af1785127b38a44d3920d3fec",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\01-prepare.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1292ba4a9d0a330718c9c15232e29abb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\02-install-database.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "17ba6bf54a75f1bb98f523e6e2bf7f4b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\03-uninstall-database.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1eccb0df8a2052da484ea2512d8d7f0a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\04-cleanup.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d5bdf3acdebc2720cdb56bb5c7077630",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\install-kubeblocks.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "eafbd63ff1e66badbed043b8c3e62025",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\uninstall-kubeblocks.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "92a00abf24702c3e1b19b926c00a1838",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\scripts\\common.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0d1c7dc2bea40446d9e2d0688e78f896",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\addon_params.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "6cfca5a957da48feb76657d3e5b35496",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\base.py": {
+    "mtime": 1781674827.2132523,
+    "ast_hash": "7d09735fd5f2f1b80cc11718d0704ee9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\chunk_schema.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "12ed98596d548c1b147f771db5ba61f8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\constants.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "642d9a84d915dcccbe16c46928db6ebb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\exceptions.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8ad2a85a04fd9c0625a3c9d042591e2a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\file_atomic.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e9b476ea879abf03ea09fb0b85fd1386",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\lightrag.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1d09122d4272170f2ddbd79bf37d2405",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm_roles.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0b6c19b8bd9bbf1199548bf6bce5d8a7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\multimodal_context.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f4314b3c1f3d9105a93c1633dbc635fc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\namespace.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "eb14ba964d440c614b4dcec103f47e72",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\operate.py": {
+    "mtime": 1781677707.6079142,
+    "ast_hash": "459fd70422a79d345a7585f8f9ee8ec6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\pipeline.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e6a866b9b7a22a6a016ab7ed470734fd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\prompt.py": {
+    "mtime": 1781694621.652701,
+    "ast_hash": "087f770586c8097f2ee27a919fd8354d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\prompt_multimodal.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a1dfb178705d106edef81199f4cccd2c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\rerank.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "170e89fddfdd01244719d0a73007c063",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\storage_migrations.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1a84e89a910a8b25278ca2d28a125436",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\table_markup.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "557ae63c5e6e1ec2fc2c46b127e71a90",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\types.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0ba29be0fc5f9594f3830ab36cab27fd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\utils.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1ecd912787659c381ed6d420b507f7e0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\utils_graph.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a786d73416a702953fc2bba7d94fb032",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\utils_pipeline.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b03c0385eeb33e124cc8570d60fcd173",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\_version.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "df70f14aa858a15b0aed95f6bdecbb67",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "42677473f3fc0dca4a9d3f2933225e28",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\auth.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "ac5aa1c731d3870d461e5d72a9a01c25",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\config.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1d0752258864ffc84ed525a2c9558c5d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\gunicorn_config.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3fc83076dd6cb41754c006ac6ecf0ac0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\lightrag_server.py": {
+    "mtime": 1781697288.8531487,
+    "ast_hash": "7eaad2b6d4dac171310adf7a03374eaf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\runtime_validation.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "490530198ae9fd718dcd0661ddf6bc08",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\run_with_gunicorn.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5ffb111d3b77eca41d07bf8b5713a144",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\utils_api.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0500345ccf3a0c59cfee6b5509e58d26",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "ba6c0107fb63554802b719d375934dcb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\routers\\document_routes.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d48923a3b26830ddd74cd827f2c8950c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\routers\\graph_routes.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "573fa7cacb4807a04adf3dc522eeb59c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\routers\\ollama_api.py": {
+    "mtime": 1781691565.7036574,
+    "ast_hash": "8e58c53588c37d20590ebe69dc88a49f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\routers\\query_routes.py": {
+    "mtime": 1781697288.8550441,
+    "ast_hash": "3020a489bf88231c2ef41d53da3f8d8b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\routers\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "99706c410d1cd65cf2fd4a0f96dae448",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\static\\swagger-ui\\swagger-ui-bundle.js": {
+    "mtime": 1781587402.0,
+    "ast_hash": "cc9b15bb5406eda0bdc1b1861a1fd924",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\chunker\\paragraph_semantic.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "86b2d054252dfbdd7452e7643aea69e6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\chunker\\recursive_character.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1d4dfd40f905a4ce8ef08816bdb15469",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\chunker\\semantic_vector.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "90ab4caf7225d1ecd7a1dc226e7c56da",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\chunker\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c336b2436ff477e99c799c7baaa103e4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\eval_rag_quality.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a74f4c8827507471bb52e6f48638b81f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\offline_retrieval_check.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d7424c72f5573ee8d4180ac7a6715fcc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\sample_dataset.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "114ac4b1f9d4e4c7cdc4d2df97e45f09",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\sample_retrieval_oracle.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5d318ef5b04e7f943139de3ffb76f79c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8864afa6bbd0db2d064b9acb9fb59923",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\factory.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "77c7fd03a24e4db7fadaf9a18d982ac4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\faiss_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "06aaec78ad4cd14f2618a4b308866163",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\json_doc_status_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "6dab57c3e4d0ae01b75c2a660515c20c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\json_kv_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8e7e4c25960118bbb7c781109369ecd5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\memgraph_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8a0148906423026042f71cd19432ff0d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\milvus_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "9663aa81f0176f43be396bb8199c5998",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\mongo_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d1c716cdbf5d4412147c94a6b8a9460f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\nano_vector_db_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "6a06cfec6d187486019ad58f707927bc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\neo4j_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1cfb7baa61fba8b0e5e3c681199246cb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\networkx_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "871c5454069ebdfec17f8e681927d837",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\opensearch_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "079883ea41a4ac2fbc3e72bfcca24afb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\postgres_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3450f9be1388a22f1b38d3028a69aa07",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\qdrant_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2e4b9c1d9dfa9399d4c588d56cfaf3c4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\redis_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8f3589138edf10c6c3e19aaa89add73d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\shared_storage.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4f512d5deca19f9230b2870a8efd77dd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "fe41343b1c215a5775ede0cc655d89c9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\kg\\deprecated\\chroma_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "35b8a213030c36d10111c7e3da8c5449",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\anthropic.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5125be8e8a7ceb6905435c367ccecea5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\azure_openai.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "aea1ce57dd986c084fc76776e62fa824",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\bedrock.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3ac4eab7c9a0f84ff7c21b598db5a9a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\binding_options.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "bd2cf65809cd7082f9b401d42e000a59",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\gemini.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "24914bb4adfd3094d429e4ebe81c5693",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\hf.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "aab74b82cf718540f6ca92909fde69e4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\jina.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "276b8ea8ec27484b79eb5bf3edd5f91a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\llama_index_impl.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "ea11e6f8aa976b6e554c80a2633be5a6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\lmdeploy.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "98cb0e646ea4500985c22e6fcf4d7981",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\lollms.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "526d2b7f7bf9c2c31b22d2fb2a5c0f81",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\nvidia_openai.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e84a908f34e489d1517a27ce09651d24",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\ollama.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1f472085846035d6f4290db3eddf0a04",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\openai.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "97e063757312bdc0ad4371f74e106fec",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\voyageai.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "48bbaae1006ce28ad1d4f295d7c63e81",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\zhipu.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "73c1e89d9596f3ef57c77779ed24cfea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\_vision_utils.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "bef3c6506fbd5910ca9761c5209f296c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\llm\\deprecated\\siliconcloud.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "75dcef5009dbd6cf46feeb6fe356424f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\base.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "bea0de6d7b51f378da0cb9fa083a9f06",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\cli.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "561fd2464a14b9df420025cd3bd10331",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\debug.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "63ab5d55758af60fd7a4585569cc31e5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\native_base.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "797bc1115cf49ceed088dced199c04a5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\native_dispatch.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b215d30e135e4d13cfa4f92c0a526afd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\noop.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a958c0564b4e536c95128a1a8e2fade5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\plugins.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "afc689e86763b19c5bc3e61fbc514e1b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\registry.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5c30010182c95fbd72104fa172744f77",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\routing.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "419c089f0506167a76a6bd67c3496c5e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\_html_table.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3e98adf25d397de6745fa13caf17d23f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\_markdown.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "47643d8880253db13a2ce24842cdb4bf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "dab8cf40ba1b98f3c918860cd2b9601b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\drawing_image_extractor.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3cbb1edf5470c4da070b6bc51934bf62",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\ir_builder.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d055539106365027ea23397df81b8af7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\numbering_resolver.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d68aa749352bf76cfd9ac6949b9bd4c8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\parser.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "42ca241fd5a30ee6a2af7f3cae666e59",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\parse_document.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f9fa49766a0abf7b8be25c8e5b5516aa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\table_extractor.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "94cf723dd3d906dc5c591efca953cc54",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\utils.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7356043c6106463aaa847ff733e7f303",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5453724a4ccece446440f90b472c0258",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\omml\\cleaners.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "048bfbf6055f8c9e5b1e4dde563b1a6c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\omml\\ommlparser.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "98519cd110e2616275bcea64f6c9d660",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\omml\\utils.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8fbdcaa25fbc142c03a6011d622b28db",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\docx\\omml\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "331117202871ee86e05f470ecfb0969b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\_base.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "da7ec1d91ebeec3b03f3ee1453c09d66",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\_common.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5c8533daeaf242d9ea5593ff793eefc1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\_manifest.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4d95f9a817bf2a025c60d958ab6a3b4d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\_zip.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "087d0540c1797d7513d5ef851b755092",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c6cc95575ba0b445e8aeca59aae9dcab",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\docling\\cache.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5418809b51ec3c03ec4690441aef9c73",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\docling\\client.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3ecb45d10a18ee4b5a5f7a4343a07749",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\docling\\ir_builder.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d9968011c7496c46eed59f968608ff0d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\docling\\manifest.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "47f9d7ace7a051165830e8e4a0517f79",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\docling\\parser.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "359a6e0bf5faba1c94c10bcdc2c828c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\docling\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "aa382d286040e8079c7aef7acac59632",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\mineru\\cache.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1da699a8f813e372fee526ec8060c2ba",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\mineru\\client.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4ca240168f8457a6446a231113f6fb46",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\mineru\\ir_builder.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "efa893434fbe848a35c16d60762db857",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\mineru\\manifest.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "834d07deaf9939529d2a9af96b208026",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\mineru\\parser.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c84e3e9d08869de84c30cebe007ae110",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\external\\mineru\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "51359522d0f54eb1c1456161f7daec51",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\legacy\\extractors.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "96e88fa96abe9597c41947fb1e45bfc5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\legacy\\parser.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a6ef7223bce3ba3c74fe198f8aab1080",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\legacy\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "30c76ab7212ac1a7196f05c3094990e9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\markdown\\extract.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8a32239dfd62db65f365bd27592a19ad",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\markdown\\ir_builder.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f13b9b04ae95f6712b2f0e15d1d603a6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\markdown\\parser.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a193eff90f4f9fae4d2f12c1dd3fea94",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\markdown\\raw_cache.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "af6347a8210f87deb659886efc29b02c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\parser\\markdown\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8f2f0c40f0008614f31c3fbd528386a4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\sidecar\\backfill.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e1d0209c2810eecbd96d9ce405f758c1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\sidecar\\ir.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "eba34dc14e75bf38985beceeef68dd2d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\sidecar\\placeholders.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a3751bd91c0ec569dd60edeeb0312b39",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\sidecar\\writer.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3c8004b851756990c4fb62b16a05e143",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\sidecar\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c89c1a95c830057d7988cdeb86381293",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\check_initialization.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "710a91ddda86f1ebae4d0721dc583174",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\clean_llm_query_cache.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "bfca9a0a08b91beca1324632605bb147",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\download_cache.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "edaecf9c02545c94b9c85a816e171566",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\migrate_llm_cache.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1db1fc051cc32e84b5486c332fbda01c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\prepare_qdrant_legacy_data.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7d4124c63c546b0c80ba7de7bb375b65",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\rebuild_vdb.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "760399d07caf7f06337629974f09d834",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\lightrag_visualizer\\graph_visualizer.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0ba07632cb7a3c840403ecb6e8293c2c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\lightrag_visualizer\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\.prettierrc.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "6f5962f06533e4baa9ff4774cc157b7f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\components.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8a74a831b8e6c51261f48394275b5b4e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\eslint.config.js": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5d4937e649d38b33107d286f044f6c15",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\package.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3defa7e269b24cce85fb40f287c26983",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\tailwind.config.js": {
+    "mtime": 1781587402.0,
+    "ast_hash": "27252d425e4c623688a5e19c262f22a8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\tsconfig.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "12fc5cfc7591b3bde61a78172cabdd08",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\vite.config.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "6520f6d0388c5b3d52568d0fd94624c5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\App.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "07381b6a6b1025559040d706fb1bdb86",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\AppRouter.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "34f9821f020fc0295afdac151b00a483",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\i18n.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "914a856d95cf9378a99b91c0bc91e377",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\main.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0083d8742fe659b77b6311c85af36057",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\vite-env.d.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "cbf8969d8b3e14bd3052a46afdafe50d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\api\\lightrag-stream.test.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e8dc61086189eede489653176b2f5e95",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\api\\lightrag.test.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5f49fa2a8ed60a68681b1d971025baed",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\api\\lightrag.ts": {
+    "mtime": 1781692146.6743069,
+    "ast_hash": "24a0df1d2839f4e3140d3e2309e21822",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ApiKeyAlert.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3c9a156a87a2ebdc7c44d526cebb6834",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\AppSettings.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c579243c64223a8d2a72faa0e85b74c9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\LanguageToggle.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "40cbfa2b21f8f6547af248d9f868e1c6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\Root.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7ed9e36c7cc76df08514e4e6bf2d8d4e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ThemeProvider.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "45c3805b859fe0b4cf4f6341eefa04a5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ThemeToggle.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c8cb6612bb92831a77b56a55c46ae23a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\documents\\ClearDocumentsDialog.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4343070e60fcea119a536cff74a99242",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\documents\\DeleteDocumentsDialog.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "25505583fe0b1ece5e788711359f7709",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\documents\\PipelineStatusDialog.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "9e082288e73d78b30492949ec1d7a2f7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\documents\\UploadDocumentsDialog.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "76b638239e20cd3313d7954031d71177",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\EditablePropertyRow.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c59ab6c87e54b012c23665f1aeb88588",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\FocusOnNode.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "21d665b77c85a0b08d1f34aa5eab2739",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\FullScreenControl.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f161d28f756baa1822f0d05c3a2f07d7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\GraphControl.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d878b85c668a3ad7be0a9d45ff87c466",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\GraphLabels.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3d790074fafc3f98e8faf561782182c1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\GraphSearch.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "554ad6ddf071b3b037abb3071f13b37b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\LayoutsControl.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5ea919689af4be877fda05b49b3a75a4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\Legend.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "29c12e117c4ee1bf263bc804716c0a9a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\LegendButton.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2cd50c80ef7118f4a4d20cceb1d17590",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\MergeDialog.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2da4c56221f3d3174a25bdf825051106",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\PropertiesView.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3d4aa23ee840c2df8bb31de7428bd584",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\PropertyEditDialog.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "280e95d6188a72286f1da1ee3bc11daf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\PropertyRowComponents.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3cc6c0309a7a97ce32c4c777e8cacf12",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\Settings.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c4e438648fa7698bd8f7543a06a104fb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\SettingsDisplay.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "058556689cf1b7190b3164bdcb8481af",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\graph\\ZoomControl.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c9c1e42f35f434a3a798f2ce608241ea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\icons\\GithubIcon.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0c8e8ccfb2a5ff09880403a131905b30",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\retrieval\\ChatMessage.tsx": {
+    "mtime": 1781691552.4635046,
+    "ast_hash": "3bc3b435ca8a9ab264bc9aeec2e3354c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\retrieval\\QuerySettings.tsx": {
+    "mtime": 1781692165.5182607,
+    "ast_hash": "3b3833e5dc04b530b97496608a4fb343",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\status\\StatusCard.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a6a8ad7f62daf488b46936d758de7f22",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\status\\StatusDialog.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "644b4cd57626e8849575d55a49e3c9ed",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\status\\StatusIndicator.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "734b8576d8adba3597b2261dcb284e1e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Alert.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1a78205ae07aebe580469a996b816f6c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\AlertDialog.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a3996b52931ba7702ecb7e944996d5fc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\AsyncSearch.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "fa44a5ace7ccada6e358a7a6873fd5fc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\AsyncSelect.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7b046fa43fb71dedcc60c7486ea3d218",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Badge.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4b6ef1842b93a4dc64e51052f786ca73",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Button.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b93a73d9ec76e74889ee3fe3472f7c9d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Card.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "12ff63a13b70a9ac07e65a1fd47b05d1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Checkbox.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "274673177acded64861eecb60483fc0d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Command.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2110b7671a1a805d511a545bbf24d17d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\DataTable.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "49ddb976ab1e4b78cc25be6b55386a0d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Dialog.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e4d570d1ed8aa5ba33b0251ecb402ddf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\EmptyCard.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d865a8a241c854af2b05b382b10401c9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\FileUploader.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "dd2ffe1089145fb23a2ab45fb0e04883",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Input.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b199a1a340f920abf352faa6a5100558",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\NumberInput.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c2612dfcdaa74e9a720b917c82c03283",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\PaginationControls.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "ffa226285620601c072dbc7e5448c2e9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Popover.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7a44f6aac010cc0cdde8966ee0be5a82",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Progress.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "948384f1552d7c99ebd3b3f4dfcf5a77",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\ScrollArea.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0a2693b753bdd2da96dab78b71efbc67",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Select.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "888a14933a0c22ad4699259fb2427620",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Separator.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "adecdf04a3fc82b8bd229b1424cdae5b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\TabContent.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d839d9fedb672d95c5ff83128618c9a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Table.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "ca762700faf240a37cb5fd2f82674d2a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Tabs.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0066a3b0a2b6319243cf0fa0e1621196",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Text.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "eda1042421be0ff88e9ce149ae9718ac",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Textarea.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "31455a76aa38cb3a1f7e77fd25f5aa5e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\Tooltip.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "718624af3892db5577e8915a7917b193",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\components\\ui\\UserPromptInputWithHistory.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5e388a81686091845e073f0840b5c124",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\contexts\\context.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "982b5183db04330f2a0c4130c608fa6e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\contexts\\TabVisibilityProvider.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "665f34ebdf65c09463a7354636cf9222",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\contexts\\types.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "47465a6a680ead5efaf38b6bb1d74703",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\contexts\\useTabVisibility.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4129dc910ec62ab84c8d3b1ba6157ac8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\features\\ApiSite.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0ba7f750b7fdb99139ac8e8c4846251e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\features\\DocumentManager.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "aa3ff5d8d9920e605422261f4a61c647",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\features\\documentStatusFilters.test.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2fadd2425816477c77bb9aec522f7246",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\features\\documentStatusFilters.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4c8011f29c46a2626a9a010bb48163e8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\features\\GraphViewer.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f02ac39bc2a34ad07f72075776a935af",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\features\\LoginPage.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "6cdd064dcc2967880418bfc4b4a7603e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\features\\RetrievalView.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0bf96e35cfd8ee528b06aafff64f4626",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\features\\SiteHeader.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e59df402953479774b169faf109a534f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\hooks\\useDebounce.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e6cc91565ea63aec48fe6be027f9f62a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\hooks\\useLightragGraph.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "838222411555495879a2efda8a5937e1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\hooks\\useRandomGraph.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "13da2ec7065ecfdf6fbeeac0b9e0a454",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\hooks\\useTheme.tsx": {
+    "mtime": 1781587402.0,
+    "ast_hash": "22a179f75e138cba6ab866506d48ef45",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\lib\\constants.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "04804ce0c1e7917e236f054900bf066d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\lib\\extensions.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "9f6c047ab7fc255c2b9fac3be8f05b0e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\lib\\pathPrefix.test.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "60ebd3e2d4731317ff08367dabea31b8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\lib\\pathPrefix.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4ec095e613c1f43bf8985dfe4893872c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\lib\\runtimeConfig.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "eb7e831d5575ad5dc06bf0353f9b9f7e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\lib\\utils.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "30e09db113f1743f6aaa762cb55a21f2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\locales\\ar.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b2de4c08340bca5b204dc0bcf30f80f4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\locales\\de.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2db60bd793ccbc5659ebdf7f79b60b42",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\locales\\en.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "995394162b6180a19ea8e6d62dc3a795",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\locales\\fr.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e109cb56313cc96c8aa47d88150a4c65",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\locales\\ja.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "93fde1fd0e122d0a415a95794467d0d0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\locales\\ko.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e2b13d091dc29cee7997d6eb149f28d2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\locales\\ru.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "afa46eaed1c4edf6ff491adc0d374a00",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\locales\\uk.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7a02ad9a2fbcf2cce8f9dd41f7a79bd7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\locales\\vi.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8d3bdf2667338366f879697dab7d407b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\locales\\zh.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8ba9b7ee057bb09c773fedc1e4cd04f5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\locales\\zh_TW.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "6ca822af5b6a25c24ad9f2d0808645cc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\services\\navigation.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "19edd6d8e9df24834db81f09d1a32a18",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\stores\\graph.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "df2775beb65cbdbff901cf8f9c0c5910",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\stores\\settings.ts": {
+    "mtime": 1781692150.921871,
+    "ast_hash": "35e2836502d2981888fda533767f59b7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\stores\\state.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e7226fb9489fe47ec179cdf6ab5c998c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\types\\katex.d.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d186b55dc873b369a742ecfec9c937d5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\utils\\clipboard.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "210883a67ee5d8e17b24424d3913803a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\utils\\graphColor.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b45aa16f7cee567e83149f9b2e9aedd2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\utils\\remarkFootnotes.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "ca59d27d999a342bc4a708861aa0a3ae",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\src\\utils\\SearchHistoryManager.ts": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d82d9c8f675ee531aed23223df741ca5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\reproduce\\batch_eval.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "15bd5c395b672f5f3e8cc8c2cfa6e5b1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\reproduce\\Step_0.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "ec5b3bb53fd59c074f501e502ac05b9a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\reproduce\\Step_1.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1d0d22e2e8b15e30a09690d79b6cb241",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\reproduce\\Step_1_openai_compatible.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d04a021a1f23862f27d3446b35a169af",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\reproduce\\Step_2.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8c6625de5e393c361ed52459462cde9e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\reproduce\\Step_3.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "60d0fc411fb00d7a50390ef2577041a3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\reproduce\\Step_3_openai_compatible.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5f6d27c11e8a529b345af502912f139b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\regen_native_docx_golden.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "cf732bb7bf7777c061337ddb854d66a9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\test.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2235a3c4d78aaafed4bccaa79507ae82",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\release\\set_version.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "127402359ef170a350210303aa0d9838",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\setup.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b6904961de4578a9883ec4626935f35b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\lib\\file_ops.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "17dbc2f897c7646f91b6dd9c15cf8052",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\lib\\presets.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2431cfb27f2b920e3fa89fad58e7602f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\lib\\prompts.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0462d636f10d62d91c28cd950e73e328",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\lib\\storage_requirements.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3d04d0e154a951d3e1a0e434b1061190",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\lib\\validation.sh": {
+    "mtime": 1781587402.0,
+    "ast_hash": "52eff6b2b4e531064e8ebb4c78905794",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\conftest.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8b9662228420285475e1aae2cf768fc7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "bbffcf5b17ce988f671c6ede1f93d4e7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\api\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\api\\auth\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\api\\config\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\api\\routes\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\chunker\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\evaluation\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\extraction\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\faiss_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\json_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\memgraph_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\milvus_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\mongo_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\nano_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\neo4j_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\networkx_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\opensearch_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\postgres_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\qdrant_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\kg\\redis_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\llm\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\llm\\anthropic_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\llm\\bedrock_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\llm\\gemini_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\llm\\ollama_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\llm\\openai_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\llm\\voyageai_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\llm\\zhipu_impl\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\_native_docx_fixtures.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d048c1fd421523dd7e2d2d2671656723",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\golden\\native_docx\\all_modalities\\combo.drawings.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "bc350f39502547dbf8d03985cef1c0f5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\golden\\native_docx\\all_modalities\\combo.equations.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "250ce27fa099d266bbd6de85ad7e0169",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\golden\\native_docx\\all_modalities\\combo.tables.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "13b98416c2974643fa42a4e8d15650c4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\golden\\native_docx\\drawings_with_assets\\diagrams.drawings.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "e18bda438685c9aeba45f62ed637ac8a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\golden\\native_docx\\equations_block_and_inline\\formulas.equations.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "58a8eb19611128b94cd85da86a1a1a2c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\golden\\native_docx\\external_image_link\\linked.drawings.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "66f79eb27d3249e606c71363df0bec45",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\golden\\native_docx\\tables_mixed\\report.tables.json": {
+    "mtime": 1781587402.0,
+    "ast_hash": "08885d1c746f0391e49baef6a55b4cc3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\external\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\external\\docling\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\external\\mineru\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\markdown\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2d081dc145c3a75dd4ad31446516182f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\pipeline\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\setup\\_helpers.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1875e506cf9800d11ebaffc8fee4a9ad",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\setup\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "50f91b33be1c909e6ebf464042269f9d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\sidecar\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\tools\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\workspace\\__init__.py": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.pre-commit-config.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2690e89d46968dd194e4cdb49072183d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\AGENTS.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "6344fab25ce16b8413d6f3fe7609ecbf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\CLAUDE.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c1e46d6882032f57fc285c8b1acceb47",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docker-compose-full.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3689f39beb7e3a589474a0565c051dc8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docker-compose.podman.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a8835b6243c03ce5b2442922d2450849",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docker-compose.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4f25ca5f1501bff597d0bf865c0550f2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\README-ja.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0b0109d4f2919f7866b2259039bf787e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\README-zh.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "64a87e2cba743022533c66370545ea8f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\README.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "161831be0b596a4d74c42aefd1ebb3ce",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\requirements-offline-llm.txt": {
+    "mtime": 1781587402.0,
+    "ast_hash": "699babb88585d4a0eb12fd12106972f8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\requirements-offline-storage.txt": {
+    "mtime": 1781587402.0,
+    "ast_hash": "83b886f31c176285a05aa5b2b14f6e01",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\requirements-offline.txt": {
+    "mtime": 1781587402.0,
+    "ast_hash": "9dddf7283e8073fd2d11c3379641ccab",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\SECURITY.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "82b848529bc4c5be311f23382fe1b67b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.clinerules\\01-basic.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4f7e30d5b5a79188bbe36653e212ab14",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\CONTRIBUTING.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "62c81950449d84c8c938b8dbc366dfd3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\dependabot.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "fa90fbb241a0c3a5a29f4b8d79b0255c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\pull_request_template.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f1bc9a8a57fba583049457ba2fe9b7f1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\ISSUE_TEMPLATE\\bug_report.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "24f18acdf7811b0c5c425a3749c4e650",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\ISSUE_TEMPLATE\\config.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2a704333c98ec809cf4e655a4001e214",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\ISSUE_TEMPLATE\\feature_request.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b840c17fac99e105c0714f0cdd465e6f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\ISSUE_TEMPLATE\\question.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b9a38fbea5ee3be04366ca3b26f64537",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\workflows\\copilot-setup-steps.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "00180248de8397f3cb8a0d2d47923b61",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\workflows\\docker-build-lite.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "091cbee41fb8d41fbc6b833a5f5583ec",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\workflows\\docker-build-manual.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "391b8b9bbd351ab53080321afcfa037d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\workflows\\docker-publish.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "503ad40a496bbc63c8f92d1357900446",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\workflows\\linting.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8782fd405d78082bfd0c2c7b20d3fcbf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\workflows\\pypi-publish.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b119d963f663dc610fbba37351471d30",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\workflows\\stale.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7a8b1b8e968b1eed03724b41395c5473",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\.github\\workflows\\tests.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8bc55588346f3f9b45e134892d42e62d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\AsymmetricEmbedding.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a34b47895b023721b2093307780fb2be",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\DockerDeployment.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "74cf62aff5439bc245fa6f8a686d1a2b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\FileProcessingPipeline-zh.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4473e3daa5131891e1fdc34f22b43638",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\FileProcessingPipeline.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "72868cfd3290c0d88206c9d561386238",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\FrontendBuildGuide.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7b72ebcbeb3506515de15e5852917902",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\InteractiveSetup.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "14fa3dab4675a53d8d2b937cb7fe8fea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\LightRAG-API-Server-zh.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1711cb25414d38bb02561f0cd7eb76ee",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\LightRAG-API-Server.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0266915529fe23a47dfaf226a732f749",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\LightRAGSidecarFormat-zh.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "ed896799ec83399002212862061eae4e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\LightRAGSidecarFormat.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0565c4c29fd28df3d8c8df7efaacd1e6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\MilvusConfigurationGuide.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "5eff8a3a82943e8486e926902a27775d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\MultiSiteDeployment.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "72146ca7cd465ac75fda47b9e40471fa",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\OfflineDeployment.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0b8a1942192a4d6e68c797ec8430a58b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\ParagraphSemanticChunking-zh.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d7e11908d7ec44bf5d42dcb136fda377",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\ParagraphSemanticChunking.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "325a9a1563d18dd83f4897650973568b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\ParserDebugCLI-zh.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b7cf3bceb871aa97c98fa7cb2d3b9d2e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\ParserDebugCLI.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c4cf85018ac7645fb8c150c3f1e94181",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\ProgramingWithCore.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "dc6c2f1dd36c0bd56707b16121aae5fb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\Reproduce.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f8bdcfe7cdfb4f72b705131925f50335",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\RoleSpecificLLMConfiguration-zh.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d790d31930d116deaa704a062bf00c18",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\RoleSpecificLLMConfiguration.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f55f4523170ab7fb5b9f670b29088701",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\ThirdPartyParser-zh.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a1d8722c57d3977bdc6533e396f69837",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\ThirdPartyParser.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "32d9a2ce330240d59a9810b4761b5223",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\UV_LOCK_GUIDE.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "da3586cb8ceefb680ff05c3fdde8f12b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\README-zh.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "dda1acaa2a17ccaac94f9577a91840e8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\README.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "306262ccc7dbb3915e0a41c927ad8b0b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\README.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2aab41d97535ec4274cf36d7e0a32bea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\elasticsearch\\values.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "9a9ed92daa0b837f761d7574a5a6ad84",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\mongodb\\values.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "90db006d09256b3957cabf0fd69ff7e1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\neo4j\\values.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8a7b9aafb7bd9d2d4f244176d1be5a96",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\postgresql\\values.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1bae7eff59b81922e99f80d27d483abd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\qdrant\\values.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "71ee3b804d2abbacd5442a57dbc1a358",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\databases\\redis\\values.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8bce0ed37daebf3fa7207ea87da1d812",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\lightrag\\Chart.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7251512f3502321379b724f04357ea19",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\lightrag\\values.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "87e522204d169c318219f27bd2664d92",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\lightrag\\templates\\deployment.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "eeff31afe279c099e032ec34a9ac78c8",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\lightrag\\templates\\NOTES.txt": {
+    "mtime": 1781587402.0,
+    "ast_hash": "461af18d13a927949394255fcb871ada",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\lightrag\\templates\\pvc.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7ce5968c44618b7a88a5ebfee286afb0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\k8s-deploy\\lightrag\\templates\\service.yaml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b4914e2453f927d60ad77b54eb32942d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\README_EVALUASTION_RAGAS.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "ae8c874ede8c24d06ef2db5c5e61c6c2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\sample_documents\\01_lightrag_overview.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c3227463103e526fe041d66135f14505",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\sample_documents\\02_rag_architecture.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "99b01b4354cb9a849dcc67501442955f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\sample_documents\\03_lightrag_improvements.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "86cfbc43907b2015c2cfa3f4a9c328ce",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\sample_documents\\04_supported_databases.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d8b0c0545eb680815cb4cb0858036cda",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\sample_documents\\05_evaluation_and_deployment.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "72c2ef337bb511c4809798d696774721",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\evaluation\\sample_documents\\README.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "cf918da800491770dbe680767814dc43",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\README_CLEAN_LLM_QUERY_CACHE.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a486cd22f4a54a8bd255774f1024c16f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\README_MIGRATE_LLM_CACHE.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "12fd255a1562863fb580f839c1bf07b3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\README_REBUILD_VDB.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "fd7640151740f1d718310f25c5ac6889",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\lightrag_visualizer\\README-zh.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3601944448a34ee7e3b68e0f93abfbd4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\lightrag_visualizer\\README.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "79f73261621f7c698b01e780490d2e8b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\lightrag_visualizer\\requirements.txt": {
+    "mtime": 1781587402.0,
+    "ast_hash": "91ac954f7a8757234ff16f7d5423cc91",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\lightrag_visualizer\\assets\\LICENSE - Geist.txt": {
+    "mtime": 1781587402.0,
+    "ast_hash": "8f87de735c573edcb74fb89ec7e66a2c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\tools\\lightrag_visualizer\\assets\\LICENSE - SmileySans.txt": {
+    "mtime": 1781587402.0,
+    "ast_hash": "464ae899ac29207f438f7c91b513e31e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\index.html": {
+    "mtime": 1781587402.0,
+    "ast_hash": "282fcde13ac183ecf7c46eecbdda4e5f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\README.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d1cbdc81b265e5cc3c5dac601351d513",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\prompts\\UserCustomizePrompts.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "6114a0db12198fb35b50e5439c439700",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\prompts\\samples\\entity_type_prompt.sample.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "82e4bed12e247ad82202c3f718c18d5c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\resources\\skill\\Instruction.txt": {
+    "mtime": 1781610640.0357912,
+    "ast_hash": "b368288b519d56c0a2d2cdb5d0c98398",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\resources\\skill\\skill.md": {
+    "mtime": 1781590194.0,
+    "ast_hash": "420aa19e7737a41074539c4cc9e03e13",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\memgraph.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "d52a6b1ce2d2d8ff8507f67f9a4d9f7a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\milvus-gpu.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "235a03f5bc4005c92299f9496128b484",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\milvus.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7db4d9973056c8524611a87114ccfae9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\mongodb.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7d0a51e372d0c717522b26c011a8a1f7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\neo4j.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "17b1b5719907637fa65bc426efa54f79",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\opensearch.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "0deacc698770d9670f2c096e19042922",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\postgres.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f22e835653a1380ade6715e46f5129bf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\qdrant-gpu.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "128ec212c897d7c34e4a2b015ff4478b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\qdrant.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2236beb5e1578f47559022305a2e5ba2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\redis.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "3e7839f68b780bd9b05ad2cd2a85520d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\vllm-embed-gpu.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "2f132734cad8efdb8a55e05f256a3555",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\vllm-embed.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "96d7dc441316feca53ab21440459b9ee",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\vllm-rerank-gpu.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1f6b82227715f4ec2036aa090c31fd0a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\scripts\\setup\\templates\\vllm-rerank.yml": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f48c7dbccdf32414da822ff3fb1bdffe",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\workspace\\README_WORKSPACE_ISOLATION_TESTS.md": {
+    "mtime": 1781587402.0,
+    "ast_hash": "a832492069ebca950898662b4507647e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\resources\\ACI 318M-25-140-150.pdf": {
+    "mtime": 1780986274.0,
+    "ast_hash": "8be6057303b7a9683c18238708974970",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\resources\\test\\ACI 318M-25-150-160.pdf": {
+    "mtime": 1780986274.0,
+    "ast_hash": "88191343aad2ec9e4dd30ac88bd535b0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\resources\\test\\ACI 318M-25-160-170.pdf": {
+    "mtime": 1780986273.8433485,
+    "ast_hash": "cb95c977ab25b08f9398c670b7bacebe",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\resources\\test\\ACI 318M-25-170-180.pdf": {
+    "mtime": 1780986274.6696644,
+    "ast_hash": "062dca1ca24e09e5bb131b2b8f647277",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\resources\\test\\ACI 318M-25-180-190.pdf": {
+    "mtime": 1780986274.7380142,
+    "ast_hash": "cf67566251c18dd9d70691579112c092",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\assets\\LiteWrite.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "7733f3ee4de2a58795dbb24894edd9cb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\assets\\logo.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "4638915c5fe766996af3ac9ed51d432e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\LightRAG-API-Server.assets\\image-20250323122538997.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "94a06627869d097bf74181304ed76c86",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\LightRAG-API-Server.assets\\image-20250323122754387.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "6bb881380c886401581e613bdce6b4af",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\LightRAG-API-Server.assets\\image-20250323123011220.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "b15eb23ed76b26bca0fa25818e4cada2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\docs\\LightRAG-API-Server.assets\\image-20250323194750379.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "96d3f63a498e82573c54fcd5b42638f1",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag\\api\\static\\swagger-ui\\favicon-32x32.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "40d4f2c38d1cd854ad463f16373cbcb6",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\public\\favicon.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "88d6643608da93beb3177cbb5e1439bd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\lightrag_webui\\public\\logo.svg": {
+    "mtime": 1781587402.0,
+    "ast_hash": "ee8f068b549727bc0b5ed68fe862a49b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\README.assets\\b2aaf634151b4706892693ffb43d9093.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "c651152220b48c8b85dbde248aa760c5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\README.assets\\iShot_2025-03-23_12.40.08.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "6a1b5e0455117a1c4f41586f0da8e6d3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\golden\\native_docx\\all_modalities\\combo.blocks.assets\\pic.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "1932cbcd5b270b296fa5e7b3e12523d5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\golden\\native_docx\\drawings_with_assets\\diagrams.blocks.assets\\fig1.png": {
+    "mtime": 1781587402.0,
+    "ast_hash": "604514d89c4fa6646e5d7a284abbe2ad",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\viraj\\Desktop\\RAG\\tests\\parser\\docx\\golden\\native_docx\\drawings_with_assets\\diagrams.blocks.assets\\fig2.jpg": {
+    "mtime": 1781587402.0,
+    "ast_hash": "f11bc9d45d63a16715db133b784df1bc",
+    "semantic_hash": ""
+  }
+}
