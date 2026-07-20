@@ -87,6 +87,9 @@ from lightrag.api.auth import auth_handler
 # the OS environment variables take precedence over the .env file
 load_dotenv(dotenv_path=".env", override=False)
 
+# role-based QUERY model routing lives in its own file so it's easy to find/edit
+load_dotenv(dotenv_path="role_query_models.env", override=True)
+
 
 webui_title = os.getenv("WEBUI_TITLE")
 webui_description = os.getenv("WEBUI_DESCRIPTION")
@@ -1861,6 +1864,39 @@ def create_app(args):
                     )
 
                 return role_azure_openai_complete
+            if role_binding == "anthropic":
+                from lightrag.llm.anthropic import anthropic_complete_if_cache
+
+                async def role_anthropic_complete(
+                    prompt,
+                    system_prompt=None,
+                    history_messages=None,
+                    **kwargs,
+                ) -> str:
+                    if history_messages is None:
+                        history_messages = []
+                    kwargs["timeout"] = role_timeout
+                    if role_provider_options:
+                        kwargs.update(role_provider_options)
+                    # cross-provider roles don't inherit the base binding's host;
+                    # treat unset/sentinel as "use Anthropic SDK default"
+                    normalized_host = (role_host or "").strip()
+                    effective_host = (
+                        None
+                        if normalized_host in ("", "DEFAULT_ANTHROPIC_ENDPOINT")
+                        else normalized_host
+                    )
+                    return await anthropic_complete_if_cache(
+                        role_model,
+                        prompt,
+                        system_prompt=system_prompt,
+                        history_messages=history_messages,
+                        api_key=role_apikey,
+                        base_url=effective_host,
+                        **kwargs,
+                    )
+
+                return role_anthropic_complete
             if role_binding == "gemini":
                 from lightrag.llm.gemini import gemini_complete_if_cache
 

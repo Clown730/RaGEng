@@ -1,16 +1,16 @@
-# Graph Report - RAG  (2026-07-16)
+# Graph Report - RAG  (2026-07-20)
 
 ## Corpus Check
-- 486 files · ~1,511,198 words
+- 488 files · ~20,869,528 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 17907 nodes · 32669 edges · 1079 communities (881 shown, 198 thin omitted)
+- 17937 nodes · 32723 edges · 1069 communities (893 shown, 176 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 3002 edges (avg confidence: 0.59)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c4c5f795`
+- Built from commit: `3e2f27c5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -230,7 +230,6 @@
 - [[_COMMUNITY_Community 212|Community 212]]
 - [[_COMMUNITY_Community 213|Community 213]]
 - [[_COMMUNITY_Community 214|Community 214]]
-- [[_COMMUNITY_Community 215|Community 215]]
 - [[_COMMUNITY_Community 216|Community 216]]
 - [[_COMMUNITY_Community 217|Community 217]]
 - [[_COMMUNITY_Community 218|Community 218]]
@@ -262,7 +261,6 @@
 - [[_COMMUNITY_Community 244|Community 244]]
 - [[_COMMUNITY_Community 245|Community 245]]
 - [[_COMMUNITY_Community 246|Community 246]]
-- [[_COMMUNITY_Community 247|Community 247]]
 - [[_COMMUNITY_Community 248|Community 248]]
 - [[_COMMUNITY_Community 249|Community 249]]
 - [[_COMMUNITY_Community 250|Community 250]]
@@ -769,9 +767,6 @@
 - [[_COMMUNITY_Community 756|Community 756]]
 - [[_COMMUNITY_Community 757|Community 757]]
 - [[_COMMUNITY_Community 758|Community 758]]
-- [[_COMMUNITY_Community 759|Community 759]]
-- [[_COMMUNITY_Community 760|Community 760]]
-- [[_COMMUNITY_Community 761|Community 761]]
 - [[_COMMUNITY_Community 762|Community 762]]
 - [[_COMMUNITY_Community 763|Community 763]]
 - [[_COMMUNITY_Community 764|Community 764]]
@@ -799,26 +794,14 @@
 - [[_COMMUNITY_Community 787|Community 787]]
 - [[_COMMUNITY_Community 788|Community 788]]
 - [[_COMMUNITY_Community 789|Community 789]]
-- [[_COMMUNITY_Community 790|Community 790]]
-- [[_COMMUNITY_Community 791|Community 791]]
 - [[_COMMUNITY_Community 792|Community 792]]
-- [[_COMMUNITY_Community 793|Community 793]]
-- [[_COMMUNITY_Community 794|Community 794]]
 - [[_COMMUNITY_Community 795|Community 795]]
 - [[_COMMUNITY_Community 796|Community 796]]
-- [[_COMMUNITY_Community 797|Community 797]]
-- [[_COMMUNITY_Community 798|Community 798]]
-- [[_COMMUNITY_Community 799|Community 799]]
-- [[_COMMUNITY_Community 800|Community 800]]
 - [[_COMMUNITY_Community 801|Community 801]]
-- [[_COMMUNITY_Community 802|Community 802]]
-- [[_COMMUNITY_Community 803|Community 803]]
 - [[_COMMUNITY_Community 804|Community 804]]
 - [[_COMMUNITY_Community 805|Community 805]]
 - [[_COMMUNITY_Community 806|Community 806]]
-- [[_COMMUNITY_Community 807|Community 807]]
 - [[_COMMUNITY_Community 808|Community 808]]
-- [[_COMMUNITY_Community 809|Community 809]]
 - [[_COMMUNITY_Community 810|Community 810]]
 - [[_COMMUNITY_Community 811|Community 811]]
 - [[_COMMUNITY_Community 812|Community 812]]
@@ -838,11 +821,9 @@
 - [[_COMMUNITY_Community 827|Community 827]]
 - [[_COMMUNITY_Community 828|Community 828]]
 - [[_COMMUNITY_Community 829|Community 829]]
-- [[_COMMUNITY_Community 831|Community 831]]
 - [[_COMMUNITY_Community 832|Community 832]]
 - [[_COMMUNITY_Community 833|Community 833]]
 - [[_COMMUNITY_Community 834|Community 834]]
-- [[_COMMUNITY_Community 835|Community 835]]
 - [[_COMMUNITY_Community 836|Community 836]]
 - [[_COMMUNITY_Community 837|Community 837]]
 - [[_COMMUNITY_Community 838|Community 838]]
@@ -875,6 +856,9 @@
 - [[_COMMUNITY_Community 867|Community 867]]
 - [[_COMMUNITY_Community 868|Community 868]]
 - [[_COMMUNITY_Community 869|Community 869]]
+- [[_COMMUNITY_Community 870|Community 870]]
+- [[_COMMUNITY_Community 871|Community 871]]
+- [[_COMMUNITY_Community 873|Community 873]]
 - [[_COMMUNITY_Community 874|Community 874]]
 - [[_COMMUNITY_Community 875|Community 875]]
 - [[_COMMUNITY_Community 876|Community 876]]
@@ -1003,20 +987,26 @@
 - [[_COMMUNITY_Community 1064|Community 1064]]
 - [[_COMMUNITY_Community 1065|Community 1065]]
 - [[_COMMUNITY_Community 1066|Community 1066]]
+- [[_COMMUNITY_Community 1067|Community 1067]]
+- [[_COMMUNITY_Community 1068|Community 1068]]
+- [[_COMMUNITY_Community 1069|Community 1069]]
 - [[_COMMUNITY_Community 1070|Community 1070]]
 - [[_COMMUNITY_Community 1071|Community 1071]]
 - [[_COMMUNITY_Community 1072|Community 1072]]
 - [[_COMMUNITY_Community 1073|Community 1073]]
+- [[_COMMUNITY_Community 1074|Community 1074]]
 - [[_COMMUNITY_Community 1075|Community 1075]]
-- [[_COMMUNITY_Community 1076|Community 1076]]
 - [[_COMMUNITY_Community 1078|Community 1078]]
 - [[_COMMUNITY_Community 1080|Community 1080]]
 - [[_COMMUNITY_Community 1082|Community 1082]]
-- [[_COMMUNITY_Community 1083|Community 1083]]
+- [[_COMMUNITY_Community 1084|Community 1084]]
+- [[_COMMUNITY_Community 1085|Community 1085]]
+- [[_COMMUNITY_Community 1086|Community 1086]]
+- [[_COMMUNITY_Community 1087|Community 1087]]
 - [[_COMMUNITY_Community 1088|Community 1088]]
+- [[_COMMUNITY_Community 1091|Community 1091]]
 - [[_COMMUNITY_Community 1097|Community 1097]]
 - [[_COMMUNITY_Community 1098|Community 1098]]
-- [[_COMMUNITY_Community 1099|Community 1099]]
 - [[_COMMUNITY_Community 1100|Community 1100]]
 - [[_COMMUNITY_Community 1101|Community 1101]]
 
@@ -1039,10 +1029,10 @@
   AGENTS.md → tests/setup/__init__.py
 - `Offline Deployment Guide` --semantically_similar_to--> `k8s-deploy README (LightRAG Helm Chart)`  [INFERRED] [semantically similar]
   docs/OfflineDeployment.md → k8s-deploy/README.md
-- `collectPetAnimations()` --calls--> `visit()`  [INFERRED]
-  electron/main.ts → lightrag/api/static/swagger-ui/swagger-ui-bundle.js
-- `tests/parser/markdown package (native markdown parser tests)` --references--> `lightrag/ Module Layout`  [INFERRED]
-  tests/parser/markdown/__init__.py → AGENTS.md
+- `str` --uses--> `EmbeddingFunc`  [INFERRED]
+  process_document.py → lightrag/utils.py
+- `str` --uses--> `EmbeddingFunc`  [INFERRED]
+  process_document_gemini_embed_test.py → lightrag/utils.py
 
 ## Hyperedges (group relationships)
 - **PowerShell project start/stop/restart lifecycle** — restart_project_ps1_script, start_project_ps1_script, stop_project_ps1_script [EXTRACTED 1.00]
@@ -1107,143 +1097,143 @@
 - **vLLM Embedding and Rerank Inference Service Templates** — vllm_embed_gpu_service, vllm_embed_cpu_service, vllm_rerank_gpu_service, vllm_rerank_cpu_service [INFERRED 0.80]
 - **ACI 318 Concrete Code Family Referenced by DBC Structural Design Basis Reports** — citizen_school_dbr, hvillas_dbr, aci_318m25_beams_chapter9 [INFERRED 0.80]
 
-## Communities (1079 total, 198 thin omitted)
+## Communities (1069 total, 176 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.00
-Nodes (336): absolutifyPointer(), aP, apidom_ns_json_schema_2019_09_src_refractor_toolbox(), apidom_ns_json_schema_2020_12_src_refractor_toolbox(), apidom_ns_json_schema_draft_6_src_refractor_toolbox(), apidom_ns_json_schema_draft_7_src_refractor_toolbox(), apidom_ns_openapi_3_1_src_refractor_toolbox(), append() (+328 more)
+Nodes (375): absolutifyPointer(), _addListener(), afterWrite(), aP, apidom_ns_json_schema_2019_09_src_refractor_toolbox(), apidom_ns_json_schema_2020_12_src_refractor_toolbox(), apidom_ns_json_schema_draft_6_src_refractor_toolbox(), apidom_ns_json_schema_draft_7_src_refractor_toolbox() (+367 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.01
-Nodes (164): Accordion_Accordion(), aj(), ApiKeyAuth, arrow(), arrow_down(), arrow_up(), auth_item_Auths, AuthError (+156 more)
+Cohesion: 0.05
+Nodes (21): a, afterTransform(), AuthorizeBtn, AuthorizeBtnContainer, callbacks(), components_HighlightCode(), curry(), errorListener() (+13 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.02
-Nodes (217): ab(), Ac(), ad(), addToSet(), Af(), ag(), ah(), ai() (+209 more)
+Nodes (220): ab(), Ac(), ad(), addToSet(), Af(), ag(), ah(), ai() (+212 more)
 
 ### Community 3 - "Community 3"
-Cohesion: 0.07
-Nodes (22): _edge_source_id_list(), _estimate_doc_bytes(), _PendingVectorDoc, Get document by file path          Args:             file_path: The file path, Mongo-native override of basename-based document lookup.          The caller i, Mongo-native override of content-hash document lookup.          Uses the parti, Estimate a document's serialized byte size via compact JSON.      JSON overest, Batch insert/update multiple nodes using a single bulk_write() call. (+14 more)
+Cohesion: 0.08
+Nodes (21): _edge_source_id_list(), _estimate_doc_bytes(), _PendingVectorDoc, Get document by file path          Args:             file_path: The file path, Mongo-native override of basename-based document lookup.          The caller i, Mongo-native override of content-hash document lookup.          Uses the parti, Estimate a document's serialized byte size via compact JSON.      JSON overest, Batch insert/update multiple nodes using a single bulk_write() call. (+13 more)
 
 ### Community 4 - "Community 4"
-Cohesion: 0.01
-Nodes (102): asciiWrite(), blitBuffer(), BooleanElement(), callbacks_slash(), collectType(), ComponentsCallbacks, ComponentsExamples, ComponentsHeaders (+94 more)
+Cohesion: 0.07
+Nodes (22): namespace_to_table_name(), PGGraphQueryException, Filter out duplicated content, Check if the storage is empty for the current workspace and namespace, Delete specific records from storage by their IDs          Args:, Filter out duplicated content, Delete specific records from storage by their IDs          Args:, Exception for the AGE queries. (+14 more)
 
 ### Community 5 - "Community 5"
 Cohesion: 0.01
-Nodes (185): actions_show(), ancestorLineageToJSONPointer(), api_optionAPI(), applyOperation(), applyPatch(), applyReducer(), _areEquals(), array() (+177 more)
+Nodes (246): actions_show(), ancestorLineageToJSONPointer(), applyOperation(), applyPatch(), applyPropAndMethodDecorators(), applyReducer(), applyStringConstraints(), _areEquals() (+238 more)
 
 ### Community 6 - "Community 6"
 Cohesion: 0.03
-Nodes (116): absoluteify(), add(), ak(), AncestorLineage, $anchor_evaluate(), apidom_evaluate(), apidom_ns_openapi_3_1_src_traversal_visitor_getNodeType(), apidom_reference_src_parse() (+108 more)
+Nodes (109): absoluteify(), add(), ak(), AncestorLineage, $anchor_evaluate(), apidom_evaluate(), apidom_ns_openapi_3_1_src_traversal_visitor_getNodeType(), apidom_reference_src_parse() (+101 more)
 
 ### Community 7 - "Community 7"
 Cohesion: 0.09
 Nodes (28): AuthHandler, Verify password for a user. Supports explicit bcrypt values and plaintext., Validate JWT token          Args:             token: JWT token          Ret, Create JWT token          Args:             username: Username             r, Create JWT token          Args:             username: Username             r, Validate JWT token          Args:             token: JWT token          Ret, Validate JWT token          Args:             token: JWT token          Ret, Verify password for a user. Supports explicit bcrypt values and plaintext. (+20 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.02
-Nodes (135): AsyncOpenAI, embedding_func(), initialize_rag(), llm_model_func(), main(), ndarray, str, test_funcs() (+127 more)
+Cohesion: 0.09
+Nodes (41): AsyncOpenAI, main(), Example: Configuring Milvus Index Parameters via vector_db_storage_cls_kwargs, ndarray, str, Any, bool, int (+33 more)
 
 ### Community 9 - "Community 9"
-Cohesion: 0.02
-Nodes (143): _readNdjsonStream(), _, addChunk(), allowTryItOutFor(), applyStringConstraints(), ArrayModel, buildBaseUrl(), C (+135 more)
+Cohesion: 0.01
+Nodes (165): Accordion_Accordion(), Ae(), aj(), App, append(), _arrayReduce(), arrow(), arrow_down() (+157 more)
 
 ### Community 10 - "Community 10"
-Cohesion: 0.13
-Nodes (12): constructor(), DRange, _expand(), gen(), _randBool(), randexp(), randInt(), _randSelect() (+4 more)
+Cohesion: 0.05
+Nodes (29): api_optionAPI(), convertKeyToRefract(), dataStructureSerialiseContent(), DRange, encoderAPI(), enumSerialiseAttributes(), enumSerialiseContent(), _expand() (+21 more)
 
 ### Community 11 - "Community 11"
 Cohesion: 0.02
-Nodes (144): _7bit(), _8bit(), allocUnsafe(), appendClass(), arrayIndexOf(), _arrayLikeToArray(), assertSize(), authorizeApplication() (+136 more)
+Nodes (113): _7bit(), _8bit(), allocUnsafe(), appendClass(), _arrayFromIterator(), arrayIndexOf(), _arrayLikeToArray(), assertSize() (+105 more)
 
 ### Community 12 - "Community 12"
 Cohesion: 0.03
-Nodes (117): assertNotInfinite(), auths_Auths, cleanArray(), cloneNode(), concatFactory(), countByFactory(), create(), createClass() (+109 more)
+Nodes (121): assertNotInfinite(), cleanArray(), cloneNode(), concatFactory(), countByFactory(), create(), createClass(), createErrorType() (+113 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.05
-Nodes (38): a, afterTransform(), afterWrite(), applyPropAndMethodDecorators(), _array_like_to_array(), AuthorizeBtn, AuthorizeBtnContainer, callbacks() (+30 more)
+Cohesion: 0.11
+Nodes (40): _build_ir_drawing(), _build_ir_table(), _build_ref_index(), _content_layer(), _decode_data_uri(), _docling_heading_level(), DoclingIRBuilder, _extract_table_header() (+32 more)
 
 ### Community 14 - "Community 14"
 Cohesion: 0.03
-Nodes (60): Any, str, Sync Insert documents with checkpoint support          Args:             inpu, Async insert documents with checkpoint support (fixed-token chunking only)., All storages flushed together by index_done_callback / abort., Drop not-yet-flushed buffers on an aborting batch.          Called when a batc, Drive an async coroutine to completion from a synchronous wrapper.      The sy, ``_insert_done`` for UPSERT-oriented direct (non-pipeline) callers,         dis (+52 more)
+Nodes (58): Any, str, Sync Insert documents with checkpoint support          Args:             inpu, Async insert documents with checkpoint support (fixed-token chunking only)., All storages flushed together by index_done_callback / abort., Drop not-yet-flushed buffers on an aborting batch.          Called when a batc, Drive an async coroutine to completion from a synchronous wrapper.      The sy, ``_insert_done`` for UPSERT-oriented direct (non-pipeline) callers,         dis (+50 more)
 
 ### Community 15 - "Community 15"
 Cohesion: 0.06
-Nodes (42): _chunk_by_budget(), _dollar_quote(), PGGraphQueryException, PGGraphStorage, Split items into batches by estimated payload size (primary) and count.      T, Generate a PostgreSQL dollar-quoted string with a unique tag.      PostgreSQL, Exception for the AGE queries., Normalize node ID to ensure special characters are properly handled in Cypher qu (+34 more)
+Nodes (32): _chunk_by_budget(), _dollar_quote(), _estimate_record_bytes(), PGGraphStorage, Split items into batches by estimated payload size (primary) and count.      T, Generate a PostgreSQL dollar-quoted string with a unique tag.      PostgreSQL, Generate graph name based on workspace and namespace for data isolation., Normalize node ID to ensure special characters are properly handled in Cypher qu (+24 more)
 
 ### Community 16 - "Community 16"
-Cohesion: 0.02
-Nodes (224): QueryContextResult, Unified query context result data structure.      Attributes:         context, TextChunkSchema, format_heading_context(), Join a chunk's full heading chain (parents + current) into ``h1 → h2 → h3``., PipelineCancelledException, Raised when pipeline processing is cancelled by user request., _apply_token_truncation() (+216 more)
+Cohesion: 0.04
+Nodes (149): QueryContextResult, QueryResult, Unified query result data structure for all query modes.      Attributes:, Unified query context result data structure.      Attributes:         context, TextChunkSchema, PipelineCancelledException, Raised when pipeline processing is cancelled by user request., _apply_token_truncation() (+141 more)
 
 ### Community 17 - "Community 17"
-Cohesion: 0.03
-Nodes (66): additionalItems(), additionalProperties(), anchor(), anchorPointer(), const(), containsProp(), contentEncoding(), contentMediaType() (+58 more)
+Cohesion: 0.01
+Nodes (108): additionalItems(), additionalProperties(), anchor(), anchorPointer(), Annotation, BaseLayout, Comment, Components (+100 more)
 
 ### Community 18 - "Community 18"
-Cohesion: 0.08
-Nodes (26): Connection, _is_transient_graph_write_error(), _PendingPGVectorDoc, Buffered PG vector upsert awaiting embedding and batched flush.      ``vector`, Create SSL context based on configuration parameters., Get vector embeddings by ID, with read-your-writes against the buffer., Return True when a PGGraphQueryException wraps a transient write-time error., Convert a record returned from an age query to a dictionary          Args: (+18 more)
+Cohesion: 0.02
+Nodes (161): ABC, ConnectionPool, DocStatusStorage, Enum, JsonDocStatusStorage, Return keys that should be processed (not in storage or not successfully process, Get counts of documents in each status, Get all documents with a specific status (+153 more)
 
 ### Community 19 - "Community 19"
 Cohesion: 0.03
-Nodes (122): bool, LightRAG, Path, str, get_pinyin_sort_key(), Generate sort key for Chinese pinyin sorting      This function uses pypinyin, FilenameParserHintError, Raised when a filename parser hint is invalid for ingestion. (+114 more)
+Nodes (114): LightRAG, Path, str, _acquire_destructive_busy(), background_delete_documents(), canonicalize_archived_file_variant_basename(), check_pipeline_busy_or_raise(), delete_file_variants_by_file_path() (+106 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.07
-Nodes (43): _is_missing_index_error(), OpenSearchGraphStorage, _pit_sort_with_composite_key(), _pit_sort_with_field(), Graph storage using OpenSearch with separate nodes and edges indices.      Sup, Mark graph indices as unavailable for subsequent read short-circuiting., Refresh graph indices only when prior writes made search views stale., Check whether a node exists in the graph. (+35 more)
+Cohesion: 0.06
+Nodes (43): _is_missing_index_error(), OpenSearchGraphStorage, _pit_sort_with_composite_key(), Graph storage using OpenSearch with separate nodes and edges indices.      Sup, Mark graph indices as unavailable for subsequent read short-circuiting., Refresh graph indices only when prior writes made search views stale., Check whether a node exists in the graph., Check whether an edge exists between two nodes.          Startup migration is (+35 more)
 
 ### Community 21 - "Community 21"
 Cohesion: 0.07
-Nodes (28): build, appId, directories, extraResources, files, productName, publish, win (+20 more)
+Nodes (29): build, appId, directories, extraResources, files, productName, publish, win (+21 more)
 
 ### Community 22 - "Community 22"
-Cohesion: 0.12
-Nodes (63): _BlockBuilder, _normalize_dimension(), _placeholder_keyspace(), Native DOCX IR builder: ``extract_docx_blocks`` output → :class:`IRDoc`.  Inpu, Per-block scratch state for the three ``re.sub`` rewrite passes.      Keeping, Return a fresh counter producing ``{prefix}{N}`` keys (1-indexed)., Return the path inside ``asset_prefix`` only when it is safe.      Native DOCX, _safe_asset_ref_from_path() (+55 more)
+Cohesion: 0.08
+Nodes (87): _BlockBuilder, _normalize_dimension(), _placeholder_keyspace(), Native DOCX IR builder: ``extract_docx_blocks`` output → :class:`IRDoc`.  Inpu, Per-block scratch state for the three ``re.sub`` rewrite passes.      Keeping, Return a fresh counter producing ``{prefix}{N}`` keys (1-indexed)., Return the path inside ``asset_prefix`` only when it is safe.      Native DOCX, _safe_asset_ref_from_path() (+79 more)
 
 ### Community 23 - "Community 23"
-Cohesion: 0.07
-Nodes (31): Get counts of documents in each status for all documents          Returns:, Get document by file path          Args:             file_path: The file path, Find an existing record whose canonical basename matches.          The caller, Find an existing record whose content_hash field matches., Drop all document status data from storage and clean up resources, Initialize Redis connection and migrate legacy cache structure if needed, Delete specific records from storage by their IDs, Drop the storage by removing all keys under the current namespace.          Re (+23 more)
+Cohesion: 0.05
+Nodes (39): Get counts of documents in each status for all documents          Returns:, Get document by file path          Args:             file_path: The file path, Find an existing record whose canonical basename matches.          The caller, Find an existing record whose content_hash field matches., Drop all document status data from storage and clean up resources, Initialize Redis connection and migrate legacy cache structure if needed, Safe context manager for Redis operations., Close the Redis connection and release pool reference to prevent resource leaks. (+31 more)
 
 ### Community 24 - "Community 24"
 Cohesion: 0.06
-Nodes (73): Document ingestion pipeline mixin for the LightRAG class.  This module isolate, Pipeline for Processing Documents          1. Validate ids if provided or gene, Resolve a readable source file path for parser upload.          ``file_path``, # NOTE: the `[Image Name]` / `[Table Name]` / `[Equation Name]`, archive_docx_source_after_full_docs_sync(), archive_source_after_full_docs_sync(), build_chunks_dict_from_chunking_result(), chunk_fields_from_status_doc() (+65 more)
+Nodes (75): Document ingestion pipeline mixin for the LightRAG class.  This module isolate, Validate and fix document data consistency by deleting inconsistent entries, but, Pipeline for Processing Documents          1. Validate ids if provided or gene, # NOTE: the `[Image Name]` / `[Table Name]` / `[Equation Name]`, archive_docx_source_after_full_docs_sync(), archive_source_after_full_docs_sync(), build_chunks_dict_from_chunking_result(), chunk_fields_from_status_doc() (+67 more)
 
 ### Community 25 - "Community 25"
 Cohesion: 0.05
-Nodes (42): Any, bool, int, str, main(), MigrationStats, MigrationTool, Setup and initialize storage with config.ini fallback support          Args: (+34 more)
+Nodes (40): Any, bool, int, str, main(), MigrationTool, Setup and initialize storage with config.ini fallback support          Args:, LLM Cache Migration Tool (+32 more)
 
 ### Community 26 - "Community 26"
-Cohesion: 0.10
-Nodes (21): DoclingParser, Docling engine adapter (implements ExternalParserBase hooks)., ExternalParserBase, Base for engines that fetch a raw bundle from an external service., Cheap cache-hit check against the raw bundle on disk., Fetch the raw bundle into ``raw_dir`` (called on cache miss only)., Convert the raw bundle to an :class:`IRDoc`., Optional post-build validation hook (default no-op). (+13 more)
+Cohesion: 0.06
+Nodes (39): DoclingParser, Docling engine adapter (implements ExternalParserBase hooks)., ExternalParserBase, Shared template for external (download + raw-bundle cache) parser engines.  ``, Base for engines that fetch a raw bundle from an external service., Cheap cache-hit check against the raw bundle on disk., Fetch the raw bundle into ``raw_dir`` (called on cache miss only)., Convert the raw bundle to an :class:`IRDoc`. (+31 more)
 
 ### Community 27 - "Community 27"
-Cohesion: 0.07
-Nodes (26): PostgreSQLDB, Migrate data from LIGHTRAG_DOC_CHUNKS to LIGHTRAG_VDB_CHUNKS if specific conditi, Check if LLM cache data needs migration by examining any record with old format, Optimized version: directly execute single UPDATE migration to migrate old forma, Add chunks_list column to LIGHTRAG_DOC_STATUS table if it doesn't exist, Add llm_cache_list column to LIGHTRAG_DOC_CHUNKS table if it doesn't exist, Add track_id column to LIGHTRAG_DOC_STATUS table if it doesn't exist and create, Add metadata and error_msg columns to LIGHTRAG_DOC_STATUS table if they don't ex (+18 more)
+Cohesion: 0.06
+Nodes (28): Connection, PostgreSQLDB, Migrate data from LIGHTRAG_DOC_CHUNKS to LIGHTRAG_VDB_CHUNKS if specific conditi, Check if LLM cache data needs migration by examining any record with old format, Optimized version: directly execute single UPDATE migration to migrate old forma, Add chunks_list column to LIGHTRAG_DOC_STATUS table if it doesn't exist, Add llm_cache_list column to LIGHTRAG_DOC_CHUNKS table if it doesn't exist, Add track_id column to LIGHTRAG_DOC_STATUS table if it doesn't exist and create (+20 more)
 
 ### Community 28 - "Community 28"
-Cohesion: 0.08
-Nodes (52): Any, bool, bytes, float, int, Path, str, Outcome of resolving one ``![](src)`` reference.      ``kind``:       * ``"lo (+44 more)
+Cohesion: 0.06
+Nodes (63): Any, bool, bytes, float, int, Path, str, bool (+55 more)
 
 ### Community 29 - "Community 29"
-Cohesion: 0.05
-Nodes (91): bool, str, Any, bool, int, Match, Path, str (+83 more)
+Cohesion: 0.07
+Nodes (69): Any, bool, int, Match, Path, str, suffix_capabilities(), canonicalize_parser_hinted_basename() (+61 more)
 
 ### Community 30 - "Community 30"
-Cohesion: 0.21
-Nodes (8): Normalize a raw OpenSearch document to DocProcessingStatus-compatible dict., Fetch all documents matching a query using PIT + search_after., Get all documents matching a specific processing status., Get all documents matching any of the given statuses in a single query., Get all documents matching a specific track ID., Get documents with pagination using PIT + search_after., DocProcessingStatus, DocStatus
+Cohesion: 0.12
+Nodes (16): _pit_sort_with_field(), Delete the entire index, discarding pending buffers.          Runs entirely un, Normalize a raw OpenSearch document to DocProcessingStatus-compatible dict., Fetch all documents matching a query using PIT + search_after., Get all documents matching a specific processing status., Get all documents matching any of the given statuses in a single query., Get all documents matching a specific track ID., Get documents with pagination using PIT + search_after. (+8 more)
 
 ### Community 31 - "Community 31"
 Cohesion: 0.08
-Nodes (40): MultimodalAnalysisError, Raised when multimodal analysis must fail the current document.      Hard fail, _BatchRunContext, _call_source_file_resolver(), _format_chunking_params(), _PipelineMixin, Any, bool (+32 more)
+Nodes (38): MultimodalAnalysisError, Raised when multimodal analysis must fail the current document.      Hard fail, _BatchRunContext, _call_source_file_resolver(), _format_chunking_params(), _PipelineMixin, Any, bool (+30 more)
 
 ### Community 32 - "Community 32"
-Cohesion: 0.07
-Nodes (29): FaissVectorDBStorage, Get vectors by their IDs (read-your-writes), returning only ID and vector., Drop all vector data from storage and reinitialize the index.          This me, Flush any buffered upserts and persist before shutdown (safety net)., Reload ``self._index`` + ``self._id_to_meta`` if another process committed newer, Return the live Faiss index, reloading from disk if needed.          Read path, Buffer vectors for deferred embedding; persistence is deferred too.          `, Similarity search over data already materialized into ``self._index``. (+21 more)
+Cohesion: 0.21
+Nodes (8): Get vectors by their IDs (read-your-writes), returning only ID and vector., Similarity search over data already materialized into ``self._index``., Delete vectors for the provided custom IDs.          Persistence:, Delete the vector associated with a single entity name.          Thin wrapper, Return **every** Faiss internal ID whose metadata's ``__id__`` matches., float, int, str
 
 ### Community 33 - "Community 33"
-Cohesion: 0.09
-Nodes (64): _append_part_suffix(), _apply_part_suffixes(), _block_to_paragraphs(), _bounded_overlap(), _can_merge_backward(), _can_merge_forward(), _character_split_text(), chunking_by_paragraph_semantic() (+56 more)
+Cohesion: 0.10
+Nodes (62): _append_part_suffix(), _apply_part_suffixes(), _block_to_paragraphs(), _bounded_overlap(), _can_merge_backward(), _can_merge_forward(), _character_split_text(), chunking_by_paragraph_semantic() (+54 more)
 
 ### Community 34 - "Community 34"
 Cohesion: 0.03
@@ -1251,11 +1241,11 @@ Nodes (65): dependencies, axios, class-variance-authority, clsx, cmdk, @faker-js
 
 ### Community 35 - "Community 35"
 Cohesion: 0.07
-Nodes (30): int, str, CleanupStats, CleanupTool, Initialize count dictionaries, LLM Query Cache Cleanup Tool, Get workspace for a specific storage type          Priority: Storage-specific, Check if config.ini has configuration for the storage type          Args: (+22 more)
+Nodes (35): bool, int, str, async_main(), CleanupStats, CleanupTool, main(), Initialize count dictionaries (+27 more)
 
 ### Community 36 - "Community 36"
-Cohesion: 0.06
-Nodes (28): check(), main(), MockEmbeddingFunc, Integration test for OpenSearch Storage in LightRAG.  Tests all 4 storage type, Mock embedding function for testing., test_connection_manager(), test_doc_status_storage(), test_graph_storage() (+20 more)
+Cohesion: 0.07
+Nodes (21): OpenSearchDocStatusStorage, Document status storage using OpenSearch., Initialize client connection and create doc status index., Recreate the doc status index after drop before the next write., Mark the doc status index as unavailable for subsequent read short-circuiting., Add the content_hash keyword mapping to a pre-existing doc status index., Get multiple document status records by IDs., Return the subset of keys that do not exist in storage. (+13 more)
 
 ### Community 37 - "Community 37"
 Cohesion: 0.05
@@ -1263,7 +1253,7 @@ Nodes (40): file_ops.sh script, append_lightrag_ssl_mount(), append_preserved_no
 
 ### Community 38 - "Community 38"
 Cohesion: 0.06
-Nodes (66): DefaultRAGStorageConfig, get_binding_env_value(), get_config(), get_default_host(), get_embedding_prefix_config(), _GlobalArgsProxy, initialize_config(), _is_set() (+58 more)
+Nodes (79): DefaultRAGStorageConfig, get_binding_env_value(), get_config(), get_default_host(), get_embedding_prefix_config(), _GlobalArgsProxy, initialize_config(), _is_set() (+71 more)
 
 ### Community 39 - "Community 39"
 Cohesion: 0.05
@@ -1286,16 +1276,16 @@ Cohesion: 0.05
 Nodes (52): DocsStatusesResponse, DocStatus, DocStatusResponse, DocumentsRequest, LightragQueueStatus, LightragRoleLLMConfig, PaginationInfo, scanNewDocuments() (+44 more)
 
 ### Community 44 - "Community 44"
-Cohesion: 0.11
-Nodes (29): calc.engine.CalculationError, build_prompt_a(), build_prompt_b(), call_prompt_a(), call_prompt_a_with_retry(), call_prompt_b(), call_prompt_clarify(), _parse_json_response() (+21 more)
+Cohesion: 0.12
+Nodes (27): calc.engine.CalculationError, build_prompt_a(), build_prompt_b(), call_prompt_a(), call_prompt_a_with_retry(), call_prompt_b(), _parse_json_response(), str (+19 more)
 
 ### Community 45 - "Community 45"
 Cohesion: 0.08
-Nodes (16): _addListener(), autoDetection(), checkListener(), fire(), getLanguage(), _getMaxListeners(), highlight(), highlightAuto() (+8 more)
+Nodes (29): configure_logging(), initialize_rag(), llm_model_func(), main(), print_stream(), Configure logging for the application, configure_logging(), initialize_rag() (+21 more)
 
 ### Community 46 - "Community 46"
-Cohesion: 0.07
-Nodes (34): DocStatusStorage, JsonDocStatusStorage, Return keys that should be processed (not in storage or not successfully process, Get counts of documents in each status, Get all documents with a specific status, Get all documents matching any of the given statuses in a single pass., Get all documents with a specific track_id, Flush dirty shared memory to disk and clear all dirty flags.          Identica (+26 more)
+Cohesion: 0.20
+Nodes (9): get_storage_class(), Storage backend class factory.  Resolves a storage backend name (e.g. ``"JsonK, Return the storage backend class for ``storage_name``., FaissVectorDBStorage, _PendingFaissDoc, JsonDocStatusStorage, JsonKVStorage, Any (+1 more)
 
 ### Community 47 - "Community 47"
 Cohesion: 0.04
@@ -1303,63 +1293,63 @@ Nodes (49): abortDocumentsPaginated(), AuthStatusResponse, authStore, axiosInsta
 
 ### Community 48 - "Community 48"
 Cohesion: 0.07
-Nodes (47): _eval_post_solve_derived(), float, str, Core solver: validate extraction, solve, dispatch postprocessors., Real → >0 → smallest → else error., Evaluate post_solve_derived. Config formulas are locked; LLM formulas only fill, Run the full calculation pipeline.      merged_knowns: {"SYM": {"value": ..., "u, _select_root() (+39 more)
+Nodes (45): _eval_post_solve_derived(), float, str, Core solver: validate extraction, solve, dispatch postprocessors., Real → >0 → smallest → else error., Evaluate post_solve_derived. Config formulas are locked; LLM formulas only fill, Run the full calculation pipeline.      merged_knowns: {"SYM": {"value": ..., "u, _select_root() (+37 more)
 
 ### Community 49 - "Community 49"
 Cohesion: 0.09
-Nodes (48): create_app(), build_user_role_llm_funcs(), configured_user_role_parser_engines(), _env_float(), _env_int(), _env_name(), _env_value(), normalize_parser_engine_name() (+40 more)
+Nodes (55): create_app(), build_user_role_llm_funcs(), configured_user_role_parser_engines(), _env_float(), _env_int(), _env_name(), _env_value(), normalize_parser_engine_name() (+47 more)
 
 ### Community 50 - "Community 50"
 Cohesion: 0.10
-Nodes (55): bool, Strip parser-internal identifiers from a chunk content string.      Only the e, strip_internal_multimodal_markup_for_extraction(), _accumulate_text_leading(), _accumulate_text_trailing(), _atomize(), _build_leading(), build_surrounding() (+47 more)
+Nodes (57): bool, Strip parser-internal identifiers from a chunk content string.      Only the e, strip_internal_multimodal_markup_for_extraction(), _accumulate_text_leading(), _accumulate_text_trailing(), _atomize(), _build_leading(), build_surrounding() (+49 more)
 
 ### Community 51 - "Community 51"
 Cohesion: 0.09
-Nodes (28): _optional_env_int(), Any, bool, int, object, str, Task, LLM role registry, configuration types, and runtime mixin.  LightRAG can route (+20 more)
+Nodes (26): _optional_env_int(), Any, bool, int, object, str, Task, LLM role registry, configuration types, and runtime mixin.  LightRAG can route (+18 more)
 
 ### Community 52 - "Community 52"
 Cohesion: 0.05
-Nodes (36): getPopularLabels(), queryGraphs(), searchLabels(), closedGraphPanelShape, graphPanelEase, graphPanelShape, graphPanelStack, EdgeType (+28 more)
+Nodes (32): getPopularLabels(), queryGraphs(), searchLabels(), closedGraphPanelShape, graphPanelEase, graphPanelShape, graphPanelStack, LegendProps (+24 more)
 
 ### Community 53 - "Community 53"
-Cohesion: 0.04
-Nodes (41): AllLineNumbers(), ArrayElement, arrayLikeToArray_arrayLikeToArray(), assembleLineNumberStyles(), _assertThisInitialized(), Autolinker(), check(), clear() (+33 more)
+Cohesion: 0.02
+Nodes (137): _readNdjsonStream(), _, addChunk(), allowTryItOutFor(), ApiKeyAuth, ArrayModel, Auths, auths_Auths (+129 more)
 
 ### Community 54 - "Community 54"
 Cohesion: 0.03
-Nodes (132): BaseModel, Enum, create_agents(), main(), AbstractEventLoop, LightRAG, str, LightRAG + AG2 Multi-Agent Demo.  Demonstrates how AG2 agents can use LightRAG (+124 more)
+Nodes (153): BaseModel, AbstractEventLoop, str, embedding_func(), initialize_rag(), llm_model_func(), main(), ndarray (+145 more)
 
 ### Community 55 - "Community 55"
-Cohesion: 0.09
-Nodes (23): Graph, NetworkXStorage, Return the live ``networkx.Graph``, reloading from disk if needed.          Th, Insert or update a single node; persistence is deferred.          Persistence:, Insert or update a single edge; persistence is deferred.          Persistence:, File-backed knowledge-graph storage built on ``networkx.Graph``.      Storage, Batch insert/update multiple nodes in a single call.          Much faster than, Check existence of multiple nodes in a single call.          Returns: (+15 more)
+Cohesion: 0.11
+Nodes (14): Return the live ``networkx.Graph``, reloading from disk if needed.          Th, Insert or update a single node; persistence is deferred.          Persistence:, Insert or update a single edge; persistence is deferred.          Persistence:, Batch insert/update multiple nodes in a single call.          Much faster than, Check existence of multiple nodes in a single call.          Returns:, Batch insert/update multiple edges in a single call.          Persistence:, Remove a single node from the graph; persistence is deferred.          Persist, Delete multiple nodes from the graph.          Persistence:             Chang (+6 more)
 
 ### Community 56 - "Community 56"
-Cohesion: 0.14
-Nodes (29): _build_placeholder(), create_drawing_context(), DrawingExtractionContext, DrawingRelationship, _extract_blip_relationship(), extract_drawing_placeholder_from_element(), _extract_imagedata_relationship(), extract_vml_image_placeholder_from_element() (+21 more)
+Cohesion: 0.13
+Nodes (30): _build_placeholder(), create_drawing_context(), DrawingExtractionContext, DrawingRelationship, _extract_blip_relationship(), extract_drawing_placeholder_from_element(), _extract_imagedata_relationship(), extract_vml_image_placeholder_from_element() (+22 more)
 
 ### Community 57 - "Community 57"
 Cohesion: 0.08
-Nodes (56): _build_unsplit_block(), _collect_table_headers(), _diagnose_invalid_docx(), DocxContentError, extract_docx_blocks(), extract_para_id(), extract_paragraph_content(), extract_text_from_run() (+48 more)
+Nodes (52): _build_unsplit_block(), _collect_table_headers(), _diagnose_invalid_docx(), DocxContentError, extract_docx_blocks(), extract_para_id(), extract_paragraph_content(), extract_text_from_run() (+44 more)
 
 ### Community 58 - "Community 58"
-Cohesion: 0.18
-Nodes (5): Drop all data from the Milvus collection. Destructive.          MUST only be c, Build pymilvus index parameters          Args:             index_params: Inde, Get IndexParams in a version-compatible way, Fallback method to create scalar index using direct API, Create indexes after collection is created
+Cohesion: 0.20
+Nodes (5): Build pymilvus index parameters          Args:             index_params: Inde, Export configuration as dictionary (for logging/debugging), Get IndexParams in a version-compatible way, Fallback method to create scalar index using direct API, Create indexes after collection is created
 
 ### Community 59 - "Community 59"
-Cohesion: 0.12
-Nodes (3): InfoContainer, OpenApi3_1, Server
+Cohesion: 0.02
+Nodes (61): AllOfVisitor, AnyOfVisitor, autoDetection(), CallbacksVisitor, CallbacksVisitor_CallbacksVisitor, clean(), compactMap(), compileKeywords() (+53 more)
 
 ### Community 60 - "Community 60"
-Cohesion: 0.04
-Nodes (43): Ae(), App, _arrayFromIterator(), _arrayReduce(), baseAry(), castCap(), castFixed(), castRearg() (+35 more)
+Cohesion: 0.05
+Nodes (40): As, components_request_body(), Constraint(), Curl, curlify(), example_Example(), extractKey(), fn_hasSchemaType() (+32 more)
 
 ### Community 61 - "Community 61"
 Cohesion: 0.04
 Nodes (47): 1. Data Isolation Tests, 2. Lock Mechanism Tests, 3. Backward Compatibility Tests, 4. Error Handling Tests, 5. End-to-End Integration Tests, Adding New Tests, `_assert_no_timeline_overlap`, Basic Usage (+39 more)
 
 ### Community 62 - "Community 62"
-Cohesion: 0.11
-Nodes (11): PGVectorStorage, Flush pending vector ops then release the shared PG client.          Captures, Prepare upsert data for chunks.          Returns:             Tuple of (SQL t, Prepare upsert data for entities.          Returns:             Tuple of (SQL, Prepare upsert data for relationships.          Returns:             Tuple of, Buffer vector docs for embedding and batched flush.          Correctness premi, Flush buffered PG vector upserts and deletes in one transaction.          Conc, Discard buffered upserts/deletes (pipeline aborting on error). (+3 more)
+Cohesion: 0.06
+Nodes (19): PGVectorStorage, Resolve flush-time batching limits from env, with module defaults.      Shared, Create vector index for a specific table.          Args:             table_na, Generate a PostgreSQL-safe index name that won't be truncated.      PostgreSQL, Create a new vector table by replacing the table name in DDL template,, Migrate workspace data from legacy table to new table using batch insert., Setup PostgreSQL table with migration support from legacy tables.          Ens, Flush pending vector ops then release the shared PG client.          Captures (+11 more)
 
 ### Community 63 - "Community 63"
 Cohesion: 0.04
@@ -1378,12 +1368,12 @@ Cohesion: 0.08
 Nodes (32): AsyncClient, _is_nan(), main(), RAGEvaluator, Return True when value is a float NaN., Evaluate RAG system quality using RAGAS metrics, Initialize evaluator with test dataset          Args:             test_datase, Display all evaluation configuration settings (+24 more)
 
 ### Community 67 - "Community 67"
-Cohesion: 0.06
-Nodes (34): get_storage_class(), Storage backend class factory.  Resolves a storage backend name (e.g. ``"JsonK, Return the storage backend class for ``storage_name``., FaissVectorDBStorage, _PendingFaissDoc, JsonDocStatusStorage, JsonKVStorage, NanoVectorDBStorage (+26 more)
+Cohesion: 0.11
+Nodes (19): NanoVectorDBStorage, Return the live ``NanoVectorDB`` instance, reloading from disk if needed., Buffer vectors for deferred embedding; persistence is deferred too.          E, Similarity search over data already materialized into ``self._client``., Return a **live reference** to ``NanoVectorDB.__storage``.          The return, Delete vectors with specified IDs.          Persistence:             Changes, File-backed vector storage built on the in-memory ``NanoVectorDB``.      Stora, Delete the vector associated with a single entity name.          Persistence: (+11 more)
 
 ### Community 68 - "Community 68"
-Cohesion: 0.11
-Nodes (40): _build_ir_drawing(), _build_ir_table(), _build_ref_index(), _content_layer(), _decode_data_uri(), _docling_heading_level(), DoclingIRBuilder, _extract_table_header() (+32 more)
+Cohesion: 0.10
+Nodes (22): cancelPipeline(), getPipelineStatus(), LightragStatus, PipelineStatusResponse, ClearDocumentsDialogProps, DeleteDocumentsDialogProps, DialogPosition, PipelineStatusDialog() (+14 more)
 
 ### Community 69 - "Community 69"
 Cohesion: 0.04
@@ -1398,12 +1388,12 @@ Cohesion: 0.19
 Nodes (12): Element, str, str, convert_omml_to_latex(), ABOUTME: OMML (Office Math Markup Language) to LaTeX conversion, Convert an m:oMath XML element to a LaTeX string., OMMLParser, Parses an m:oMath OMML tag into LaTeX.         :param root: An m:oMath OMML tag (+4 more)
 
 ### Community 72 - "Community 72"
-Cohesion: 0.29
-Nodes (4): Resolve flush-time upsert batching limits from env, with module defaults., Resolve the flush-time delete record-count cap from env, with module default., _resolve_delete_batch_limit(), _resolve_upsert_batch_limits()
+Cohesion: 0.16
+Nodes (10): BaseGraphStorage, Graph, NetworkXStorage, File-backed knowledge-graph storage built on ``networkx.Graph``.      Storage, Delete multiple edges from the graph.          Persistence:             Chang, Get all nodes in the graph.          Returns:             A list of all nodes, Get all edges in the graph.          Returns:             A list of all edges, Commit in-memory graph to disk and notify other processes.          This is th (+2 more)
 
 ### Community 73 - "Community 73"
-Cohesion: 0.07
-Nodes (52): HTMLParser, Any, Path, str, bool, int, str, _build_table() (+44 more)
+Cohesion: 0.22
+Nodes (12): create_rag_with_rerank(), embedding_func(), llm_model_func(), main(), str, LightRAG Rerank Integration Example  This example demonstrates how to use rera, Test rerank functionality with different enable_rerank settings, Test rerank function directly (+4 more)
 
 ### Community 74 - "Community 74"
 Cohesion: 0.05
@@ -1411,23 +1401,23 @@ Nodes (42): API Server, Code Style, code:block1 (LightRAG → _RoleLLMMixin → 
 
 ### Community 75 - "Community 75"
 Cohesion: 0.13
-Nodes (25): Manifest, Any, bool, bytes, Manifest, Path, str, _bool_form() (+17 more)
+Nodes (26): raise_for_status_with_detail(), Raise an HTTP error that preserves service-provided response details.      Tre, Any, bool, bytes, Manifest, Path, str (+18 more)
 
 ### Community 76 - "Community 76"
 Cohesion: 0.09
 Nodes (27): Distance, Filter, Any, bool, Exception, int, QdrantClient, str (+19 more)
 
 ### Community 77 - "Community 77"
-Cohesion: 0.07
-Nodes (16): OpenSearchVectorDBStorage, Insert or update document status records., Vector storage using OpenSearch k-NN plugin with corrected cosine score handling, Recreate the vector index before the next write if it is missing., Flush pending writes and release the OpenSearch client connection.          Re, Buffer vector docs for embedding and batched flush.          Docs are buffered, Flush buffered vector upserts and deletes via a single async_bulk call., k-NN similarity search with cosine score conversion for lucene engine. (+8 more)
+Cohesion: 0.08
+Nodes (16): OpenSearchVectorDBStorage, _PendingVectorDoc, Buffered vector upsert waiting for embedding and/or bulk flush., Insert or update document status records., Vector storage using OpenSearch k-NN plugin with corrected cosine score handling, Initialize client and create k-NN vector index., Recreate the vector index before the next write if it is missing., Flush pending writes and release the OpenSearch client connection.          Re (+8 more)
 
 ### Community 78 - "Community 78"
-Cohesion: 0.10
-Nodes (30): build_and_write_docling_manifest(), Helpers for building ``_manifest.json`` for docling raw bundles.  Wraps the ge, Locate the primary docling JSON inside ``raw_dir``.      Priority: ``<source_s, Locate the markdown twin of the main JSON. Returns ``None`` if no     markdown, Construct the manifest for a freshly downloaded docling bundle and     persist, select_main_json(), select_main_md(), Adapters for external document parsing services.  Each subpackage under ``pars (+22 more)
+Cohesion: 0.08
+Nodes (42): ``foo.parsed/`` → ``foo.docling_raw/`` (docling-specific binding)., raw_dir_for_parsed_dir(), build_and_write_docling_manifest(), Helpers for building ``_manifest.json`` for docling raw bundles.  Wraps the ge, Locate the primary docling JSON inside ``raw_dir``.      Priority: ``<source_s, Locate the markdown twin of the main JSON. Returns ``None`` if no     markdown, Construct the manifest for a freshly downloaded docling bundle and     persist, select_main_json() (+34 more)
 
 ### Community 79 - "Community 79"
-Cohesion: 0.08
-Nodes (18): _chunk_by_budget(), _coerce_weight(), MongoVectorDBStorage, Coerce a (possibly string) edge weight to float, or None if non-numeric., Split items into batches by estimated payload size (primary) and count.      T, Flush pending vector ops, release the Mongo client, surface unflushed data., Poll until a dropped search index disappears.          ``create_search_index``, Create the Atlas Vector Search index, repairing a FAILED one.          Atlas/m (+10 more)
+Cohesion: 0.10
+Nodes (12): MongoVectorDBStorage, Resolve flush-time upsert batching limits from env, with module defaults., Resolve the flush-time delete record-count cap from env, with module default., Poll until a dropped search index disappears.          ``create_search_index``, Create the Atlas Vector Search index, repairing a FAILED one.          Atlas/m, Discard buffered upserts/deletes (pipeline aborting on error)., Buffer vector deletes for batched flush., Buffer an entity vector delete by computing its hash ID. (+4 more)
 
 ### Community 80 - "Community 80"
 Cohesion: 0.05
@@ -1442,16 +1432,16 @@ Cohesion: 0.07
 Nodes (22): queryText(), ThemeProviderContext, ThemeToggle(), closedSettingsDrawerShape, settingsDrawerEase, settingsDrawerShape, settingsDrawerStack, GraphControl() (+14 more)
 
 ### Community 83 - "Community 83"
-Cohesion: 0.15
-Nodes (4): ClientManager, Manage the process-wide PostgreSQL client pool shared by PG storages.      The, Return the shared PostgreSQL client for all PG storages in this process., Generate graph name based on workspace and namespace for data isolation.
+Cohesion: 0.21
+Nodes (3): ClientManager, Manage the process-wide PostgreSQL client pool shared by PG storages.      The, Return the shared PostgreSQL client for all PG storages in this process.
 
 ### Community 84 - "Community 84"
-Cohesion: 0.11
-Nodes (34): initialize_rag(), llm_model_func(), main(), LightRAG Demo with Google Gemini Models  This example demonstrates how to use, GenerateContentConfig, Any, bool, int (+26 more)
+Cohesion: 0.12
+Nodes (31): initialize_rag(), llm_model_func(), main(), LightRAG Demo with Google Gemini Models  This example demonstrates how to use, GenerateContentConfig, Any, bool, int (+23 more)
 
 ### Community 85 - "Community 85"
-Cohesion: 0.05
-Nodes (37): chunkTopK, chunkTopKPlaceholder, chunkTopKTooltip, enableRerank, enableRerankTooltip, historyTurns, historyTurnsPlaceholder, historyTurnsTooltip (+29 more)
+Cohesion: 0.06
+Nodes (33): chunkTopK, chunkTopKPlaceholder, chunkTopKTooltip, enableRerank, enableRerankTooltip, historyTurns, historyTurnsPlaceholder, historyTurnsTooltip (+25 more)
 
 ### Community 86 - "Community 86"
 Cohesion: 0.06
@@ -1462,15 +1452,15 @@ Cohesion: 0.06
 Nodes (33): chunkTopK, chunkTopKPlaceholder, chunkTopKTooltip, enableRerank, enableRerankTooltip, historyTurns, historyTurnsPlaceholder, historyTurnsTooltip (+25 more)
 
 ### Community 88 - "Community 88"
-Cohesion: 0.17
-Nodes (11): format_datetime(), PipelineStatusResponse, Format datetime to ISO format string with timezone information      Args:, Format datetime to ISO format string with timezone information      Args:, Format datetime to ISO format string with timezone information      Args:, Response model for pipeline status      Attributes:         autoscanned: Whet, Response model for pipeline status      Attributes:         autoscanned: Whet, Response model for pipeline status      Attributes:         autoscanned: Whet (+3 more)
+Cohesion: 0.25
+Nodes (7): format_datetime(), Format datetime to ISO format string with timezone information      Args:, Format datetime to ISO format string with timezone information      Args:, Format datetime to ISO format string with timezone information      Args:, Process datetime and return as ISO format string with timezone, Process datetime and return as ISO format string with timezone, Process datetime and return as ISO format string with timezone
 
 ### Community 89 - "Community 89"
 Cohesion: 0.04
-Nodes (67): cancelPipeline(), getPipelineStatus(), LightragStatus, PipelineStatusResponse, ApiKeyAlertProps, ClearDocumentsDialogProps, DeleteDocumentsDialogProps, DialogPosition (+59 more)
+Nodes (71): QueryMode, ApiKeyAlertProps, AppSettings(), AppSettingsProps, NAV_ITEMS, NavigationTab(), NavigationTabProps, NavItem (+63 more)
 
 ### Community 90 - "Community 90"
-Cohesion: 0.17
+Cohesion: 0.16
 Nodes (16): bool, str, hf_embed(), hf_model_complete(), hf_model_if_cache(), initialize_hf_model(), Run local Hugging Face inference with LightRAG-compatible shims.      Structur, Generate embeddings for a list of texts using a Hugging Face model.      Args: (+8 more)
 
 ### Community 91 - "Community 91"
@@ -1482,32 +1472,36 @@ Cohesion: 0.07
 Nodes (14): any_env_value_changed_from_original(), backup_existing_compose_if_generating(), compose_has_non_wizard_services(), compose_service_block_contains_literal(), configure_base_compose_rewrites(), configure_storage_compose_rewrites(), env_value_changed_from_original(), existing_managed_root_service_present() (+6 more)
 
 ### Community 93 - "Community 93"
-Cohesion: 0.15
-Nodes (33): BaseEmbedding, APIConnectionError, APITimeoutError, RateLimitError, ndarray, bool, ndarray, bool (+25 more)
+Cohesion: 0.11
+Nodes (42): BaseEmbedding, APIConnectionError, APITimeoutError, RateLimitError, ndarray, Any, bool, ndarray (+34 more)
 
 ### Community 94 - "Community 94"
-Cohesion: 0.12
-Nodes (11): MongoDocStatusStorage, Normalize and migrate a raw Mongo document to DocProcessingStatus-compatible dic, Get counts of documents in each status, Get all documents with a specific status, Get all documents matching any of the given statuses in a single query., Get all documents with a specific track_id, Drop the storage by removing all documents in the collection.          Returns, Get documents with pagination support          Args:             status_filte (+3 more)
+Cohesion: 0.11
+Nodes (12): MongoDocStatusStorage, Normalize and migrate a raw Mongo document to DocProcessingStatus-compatible dic, Get counts of documents in each status, Get all documents with a specific status, Get all documents matching any of the given statuses in a single query., Get all documents with a specific track_id, Drop the storage by removing all documents in the collection.          Returns, Create indexes to optimize pagination queries and migrate file_path indexes for (+4 more)
 
 ### Community 95 - "Community 95"
-Cohesion: 0.19
-Nodes (22): _attrs_to_dict(), _clean_and_cap_headings(), _clean_heading_text(), _format_attrs(), format_parent_headings(), normalize_chunk_heading(), normalize_chunk_sidecar(), Any (+14 more)
+Cohesion: 0.18
+Nodes (24): _attrs_to_dict(), _clean_and_cap_headings(), _clean_heading_text(), _format_attrs(), format_heading_context(), format_parent_headings(), normalize_chunk_heading(), normalize_chunk_sidecar() (+16 more)
+
+### Community 96 - "Community 96"
+Cohesion: 0.23
+Nodes (8): always_get_an_event_loop(), AbstractEventLoop, Ensure that there is always an event loop available.      Reuses the loop runn, llm_model_func(), process_query(), run_queries_and_save_to_json(), process_query(), run_queries_and_save_to_json()
 
 ### Community 97 - "Community 97"
-Cohesion: 0.07
-Nodes (36): checkHealth(), getAuthStatus(), logoutFromServer(), LoginPage(), NAV_ITEMS, NavigationTab(), NavigationTabProps, NavItem (+28 more)
+Cohesion: 0.06
+Nodes (47): checkHealth(), getAuthStatus(), logoutFromServer(), LoginPage(), SiteHeader(), clearAccessToken(), clearRefreshToken(), getAccessToken() (+39 more)
 
 ### Community 98 - "Community 98"
 Cohesion: 0.06
 Nodes (30): Advanced Configuration with HNSW_SQ, Automatic Synchronization, Backward Compatibility, Base Configuration, Basic Configuration, code:python (from lightrag import LightRAG), code:python (# In RAGAnything framework code:), code:python (kwargs = self.global_config.get("vector_db_storage_cls_kwarg) (+22 more)
 
 ### Community 99 - "Community 99"
-Cohesion: 0.05
-Nodes (37): chunkTopK, chunkTopKPlaceholder, chunkTopKTooltip, enableRerank, enableRerankTooltip, historyTurns, historyTurnsPlaceholder, historyTurnsTooltip (+29 more)
-
-### Community 100 - "Community 100"
 Cohesion: 0.06
 Nodes (33): chunkTopK, chunkTopKPlaceholder, chunkTopKTooltip, enableRerank, enableRerankTooltip, historyTurns, historyTurnsPlaceholder, historyTurnsTooltip (+25 more)
+
+### Community 100 - "Community 100"
+Cohesion: 0.05
+Nodes (37): chunkTopK, chunkTopKPlaceholder, chunkTopKTooltip, enableRerank, enableRerankTooltip, historyTurns, historyTurnsPlaceholder, historyTurnsTooltip (+29 more)
 
 ### Community 101 - "Community 101"
 Cohesion: 0.06
@@ -1542,24 +1536,24 @@ Cohesion: 0.06
 Nodes (31): 1. 同 provider 只更换模型, 2. 同 provider 更换模型并调整参数, 3. 同 provider 使用不同 endpoint 和 API key, 4. 某个角色跨 provider, 5. 为 VLM 单独指定多模态模型, 6. Bedrock 角色级 SigV4 凭证, Bedrock 认证规则, code:env (LLM_BINDING=openai) (+23 more)
 
 ### Community 109 - "Community 109"
-Cohesion: 0.07
-Nodes (32): datetime, ArgumentParser, int, Namespace, Path, str, Any, str (+24 more)
+Cohesion: 0.18
+Nodes (17): ArgumentParser, int, Namespace, Path, str, _build_parser(), main(), _normalize_direct_script_sys_path() (+9 more)
 
 ### Community 110 - "Community 110"
 Cohesion: 0.07
 Nodes (31): BaseGraphStorage, TextChunkSchema, format_heading_context, strip_internal_multimodal_markup_for_extraction, on_exit, post_fork, LightRAG (main class), LightRAG.ainsert (+23 more)
 
 ### Community 111 - "Community 111"
-Cohesion: 0.05
-Nodes (82): on_starting(), post_fork(), Executed after a worker has been forked.     This is a good place to set up wor, Executed when Gunicorn starts, before forking the first worker processes     Yo, Verify if storage implementation is compatible with specified storage type, verify_storage_implementation(), str, DeletionResult (+74 more)
+Cohesion: 0.06
+Nodes (67): Verify if storage implementation is compatible with specified storage type, verify_storage_implementation(), str, DeletionResult, Represents the result of a deletion operation., str, # TODO: deprecated, use insert instead, # TODO: deprecated, use ainsert instead (+59 more)
 
 ### Community 112 - "Community 112"
-Cohesion: 0.19
-Nodes (13): _bool_form(), DoclingRawClient, _format_failure(), _parse_ocr_lang(), Upload, poll, download, extract, and write the manifest.          ``upload_fil, Form fields (everything except the file payload).          Returns a ``dict``, Best-effort parser for ``DOCLING_OCR_LANG``.      Accepts a JSON array (``["en, Downloads docling-serve bundles into ``raw_dir``.      Construct once per pars (+5 more)
+Cohesion: 0.24
+Nodes (6): Reload ``self._client`` if another process committed newer data.          Prec, Embed pending docs and materialize them into ``self._client``.          Precon, Atomically persist ``self._client`` and notify other processes.          Preco, Flush deferred embeddings, commit to disk, and notify other processes., Flush any buffered upserts and persist before shutdown (safety net)., bool
 
 ### Community 113 - "Community 113"
-Cohesion: 0.08
-Nodes (24): create_embedding_function_from_args(), create_optimized_embedding_function(), LLMConfigCache, Smart LLM and Embedding configuration cache class, Smart LLM and Embedding configuration cache class, Smart LLM and Embedding configuration cache class, Smart LLM and Embedding configuration cache class, Smart LLM and Embedding configuration cache class (+16 more)
+Cohesion: 0.07
+Nodes (27): create_embedding_function_from_args(), create_optimized_embedding_function(), LLMConfigCache, Smart LLM and Embedding configuration cache class, Smart LLM and Embedding configuration cache class, Smart LLM and Embedding configuration cache class, Smart LLM and Embedding configuration cache class, Smart LLM and Embedding configuration cache class (+19 more)
 
 ### Community 114 - "Community 114"
 Cohesion: 0.06
@@ -1611,11 +1605,11 @@ Nodes (7): ParsedVariantRecord, ParsedVariantsRepo, utc_now_iso(), Connection, i
 
 ### Community 126 - "Community 126"
 Cohesion: 0.11
-Nodes (30): audit_block_gemini_async(), audit_block_openai_async(), create_gemini_client(), create_openai_client(), get_gemini_provider_name(), get_openai_provider_name(), global_extract_gemini_async(), global_extract_openai_async() (+22 more)
+Nodes (32): audit_block_gemini_async(), audit_block_openai_async(), create_gemini_client(), create_openai_client(), estimate_tokens(), get_gemini_provider_name(), get_openai_provider_name(), global_extract_gemini_async() (+24 more)
 
 ### Community 127 - "Community 127"
-Cohesion: 0.09
-Nodes (21): RetrievalView(), OptionItem, ExtendedWorkerLayoutControlProps, LayoutName, useDebounce(), AsyncSearch(), AsyncSearchProps, Option (+13 more)
+Cohesion: 0.07
+Nodes (26): RetrievalView(), OptionItem, ExtendedWorkerLayoutControlProps, LayoutName, Settings(), useDebounce(), EdgeType, NodeType (+18 more)
 
 ### Community 128 - "Community 128"
 Cohesion: 0.07
@@ -1626,12 +1620,12 @@ Cohesion: 0.12
 Nodes (29): ACI 318-19 (Building Code Requirements for Structural Concrete), ACI 318M-25 Chapter 9 - Beams, ACI 318M-25 Chapter 8 - Two-way Slabs, ACI 318M-19 (Metric Building Code for Structural Concrete), ACI 9.3.2 Calculated Deflection Limits, ACI Table 9.3.1.1 - Minimum Depth of Nonprestressed Beams, ACI 9.4.3 / 9.5.3 Factored Shear and Shear Strength of Beams, ACI 9.5.4 / 22.7 Torsion Design of Beams (+21 more)
 
 ### Community 130 - "Community 130"
-Cohesion: 0.16
-Nodes (15): ACI 318M-25 Notation Extract, eval_rag_quality.py (Main Evaluation Script), MinerU Document Parser, process_document.py (Chase env), process_document.py (viraj env), RAGAS-based Evaluation Framework README, sample_dataset.json (Test Questions), LightRAG Framework Overview (Sample Doc) (+7 more)
+Cohesion: 0.14
+Nodes (25): HTMLParser, bool, int, str, _build_table(), Native Markdown IR builder: ``extract_markdown`` output → :class:`IRDoc`.  Inp, _cell_span(), extract_html_table_info() (+17 more)
 
 ### Community 131 - "Community 131"
-Cohesion: 0.17
-Nodes (25): bool, int, Path, str, clear_dir_contents(), compute_size_and_hash(), _current_api_mode(), _current_endpoint_signature() (+17 more)
+Cohesion: 0.10
+Nodes (36): bool, int, Path, str, Path, clear_dir_contents(), compute_size_and_hash(), _current_api_mode() (+28 more)
 
 ### Community 132 - "Community 132"
 Cohesion: 0.09
@@ -1642,8 +1636,8 @@ Cohesion: 0.07
 Nodes (27): 1. End Users (From PyPI) ✨, 2. Development Mode (Recommended for Contributors) 🔧, 3. Normal Installation (Testing Package Build) 📦, 4. Creating Distribution Package 🚀, Bun Installation, code:bash (pip install lightrag-hku[api]), code:bash (# Clone the repository), code:bash (# Clone the repository) (+19 more)
 
 ### Community 134 - "Community 134"
-Cohesion: 0.20
-Nodes (16): _decode_text(), _extract_docx(), _extract_pdf_pypdf(), _extract_pptx(), extract_text(), _extract_xlsx(), Legacy text extractors (moved from the API layer).  ``extract_text`` dispatche, UTF-8 decode with the upload-path validation, raised on failure. (+8 more)
+Cohesion: 0.13
+Nodes (23): _decode_text(), _extract_docx(), _extract_pdf_pypdf(), _extract_pptx(), extract_text(), _extract_xlsx(), LegacyExtractionError, Legacy text extractors (moved from the API layer).  ``extract_text`` dispatche (+15 more)
 
 ### Community 135 - "Community 135"
 Cohesion: 0.07
@@ -1654,8 +1648,8 @@ Cohesion: 0.10
 Nodes (28): ChromaVectorDBStorage (deprecated), STORAGES / STORAGE_IMPLEMENTATIONS registry, MemgraphStorage, MilvusVectorDBStorage, Mongo ClientManager, MongoDocStatusStorage, MongoGraphStorage, MongoKVStorage (+20 more)
 
 ### Community 137 - "Community 137"
-Cohesion: 0.06
-Nodes (28): Message, QueryRequest, Client, NAV_ITEMS, NavItem, NavSidebar(), NavSidebarProps, initialState (+20 more)
+Cohesion: 0.09
+Nodes (14): Message, QueryRequest, Client, initialState, ThemeProviderProps, ThemeProviderState, suggestedUserPrompts, QuerySettings() (+6 more)
 
 ### Community 138 - "Community 138"
 Cohesion: 0.11
@@ -1670,12 +1664,12 @@ Cohesion: 0.07
 Nodes (26): 1. 安装数据库, 2. 安装LightRAG, code:bash (export OPENAI_API_BASE=<您的OPENAI_API_BASE>), code:yaml (persistence:), code:yaml (env:), code:bash (# 您可以覆盖任何想要的环境参数), code:bash (# 1. 在终端中运行此端口转发命令：), code:bash (bash ./databases/01-prepare.sh) (+18 more)
 
 ### Community 141 - "Community 141"
-Cohesion: 0.10
-Nodes (18): MilvusVectorDBStorage, Get required core field definitions for current namespace, Check compatibility of a single field, Check vector dimension compatibility, Return True when the collection exposes a 'vector' field.          Old simple-, Check if collection has file_path length restrictions that need migration, Check schema field compatibility and detect migration needs, Run the iterator-based migration, retrying transient connection failures. (+10 more)
+Cohesion: 0.12
+Nodes (13): MilvusVectorDBStorage, Get required core field definitions for current namespace, Check compatibility of a single field, Check vector dimension compatibility, Return True when the collection exposes a 'vector' field.          Old simple-, Check if collection has file_path length restrictions that need migration, Check schema field compatibility and detect migration needs, Validate existing collection's dimension and schema compatibility (+5 more)
 
 ### Community 142 - "Community 142"
-Cohesion: 0.13
-Nodes (25): Any, bool, str, bool, int, ndarray, object, str (+17 more)
+Cohesion: 0.15
+Nodes (22): Any, bool, str, Function for outputting detailed debug information.     When VERBOSE_DEBUG=True, verbose_debug(), anthropic_complete(), anthropic_complete_if_cache(), anthropic_embed() (+14 more)
 
 ### Community 143 - "Community 143"
 Cohesion: 0.14
@@ -1699,7 +1693,7 @@ Nodes (19): validation.sh script, check_docker_availability(), contains_env_inte
 
 ### Community 148 - "Community 148"
 Cohesion: 0.04
-Nodes (100): KeyError, _acquire_global_slot(), aggregate_queue_stats(), cleanup_keyed_lock(), clear_slot_waiter(), direct_log(), _empty_gate_state(), get_all_update_flags_status() (+92 more)
+Nodes (115): KeyError, Bind to the shared namespace dict and load from disk on first init.          S, Bind to the shared namespace dict and load from disk on first init.          `, Migrate legacy nested cache structure to flattened structure          Args:, _acquire_global_slot(), aggregate_queue_stats(), cleanup_keyed_lock(), clear_all_update_flags() (+107 more)
 
 ### Community 149 - "Community 149"
 Cohesion: 0.08
@@ -1750,8 +1744,8 @@ Cohesion: 0.08
 Nodes (24): 1. List Available Database Clusters, 2. Retrieve Authentication Credentials, 3. Port Forward to Local Machine, 4. Connect Using Database Client, code:bash (ENABLE_POSTGRESQL=true), code:bash (# Forward PostgreSQL port (5432) to your local machine), code:bash (# Example: connecting with psql), code:bash (bash ./03-uninstall-database.sh) (+16 more)
 
 ### Community 161 - "Community 161"
-Cohesion: 0.14
-Nodes (10): bool, bytes, Path, str, Return ``(bytes, fmt)`` for a cached image, or ``None`` on a miss /         int, Store freshly-downloaded image bytes and record them for the manifest., Persist the bundle only if it actually changed this run.          Skipped enti, Create ``raw_dir`` and, on the first write of an invalidated bundle,         dr (+2 more)
+Cohesion: 0.24
+Nodes (10): bool, int, ndarray, object, str, Zhipu completion wrapper with LightRAG structured-output shims.      Structure, Call Zhipu chat completions with optional official thinking support.      Para, zhipu_complete() (+2 more)
 
 ### Community 162 - "Community 162"
 Cohesion: 0.14
@@ -1759,31 +1753,31 @@ Nodes (25): docling/cache.py is_bundle_valid, DoclingRawClient, lightrag.parser.
 
 ### Community 163 - "Community 163"
 Cohesion: 0.13
-Nodes (32): str, Any, str, caption_attr(), Placeholder token rendering for spec-shaped multimodal tags.  Adapters populat, Encode rows as the JSON body that lives inside ``<table format="json">``., Escape an attribute value for an XML-style tag attribute., Render a leading-space ``caption="..."`` attribute; empty when absent.      Ma (+24 more)
+Nodes (33): str, Any, Path, str, caption_attr(), Placeholder token rendering for spec-shaped multimodal tags.  Adapters populat, Encode rows as the JSON body that lives inside ``<table format="json">``., Escape an attribute value for an XML-style tag attribute. (+25 more)
 
 ### Community 164 - "Community 164"
-Cohesion: 0.11
-Nodes (22): get_application(), Factory function for creating the FastAPI application, Factory function for creating the FastAPI application, Factory function for creating the FastAPI application, Factory function for creating the FastAPI application, Factory function for creating the FastAPI application, Factory function for creating the FastAPI application, Factory function for creating the FastAPI application (+14 more)
+Cohesion: 0.10
+Nodes (23): get_application(), Factory function for creating the FastAPI application, Factory function for creating the FastAPI application, Factory function for creating the FastAPI application, Factory function for creating the FastAPI application, Factory function for creating the FastAPI application, Factory function for creating the FastAPI application, Factory function for creating the FastAPI application (+15 more)
 
 ### Community 165 - "Community 165"
-Cohesion: 0.19
-Nodes (23): captureSegment(), charFromCodepoint(), _class(), composeNode(), fromHexCode(), generateError(), is_EOL(), is_FLOW_INDICATOR() (+15 more)
+Cohesion: 0.01
+Nodes (122): ApiDOMError, cacheResultThrough(), call(), CallbackVisitor, captureSegment(), charFromCodepoint(), _class(), cleanUpNextTick() (+114 more)
 
 ### Community 166 - "Community 166"
 Cohesion: 0.08
 Nodes (23): Camera Movement, code:bash (pip install lightrag-hku[tools]  # Install with visualizatio), code:bash (lightrag-viewer), code:bash (# Make sure you installed with the 'tools' option), code:bash (# Check OpenGL version), Common Issues, Customization Options, Features (+15 more)
 
 ### Community 167 - "Community 167"
-Cohesion: 0.12
-Nodes (27): Any, str, configure_llama_index(), format_chat_messages(), llama_index_complete(), llama_index_complete_if_cache(), llama_index_embed(), Complete the prompt using LlamaIndex. (+19 more)
+Cohesion: 0.16
+Nodes (19): llama_index_complete_if_cache(), llama_index_embed(), Complete the prompt using LlamaIndex., Generate embeddings using LlamaIndex      Args:         texts: List of texts, embedding_func(), get_embedding_dim(), initialize_rag(), llm_model_func() (+11 more)
 
 ### Community 169 - "Community 169"
 Cohesion: 0.14
 Nodes (12): BaseVectorStorage, ChromaVectorDBStorage, Delete an entity by its ID.          Args:             entity_name: The ID of, ChromaDB vector storage implementation., Delete an entity and its relations by ID.         In vector DB context, this is, Delete vectors with specified IDs          Args:             ids: List of vec, Get vector data by its ID          Args:             id: The unique identifie, Get multiple vector data by their IDs          Args:             ids: List of (+4 more)
 
 ### Community 170 - "Community 170"
-Cohesion: 0.15
-Nodes (21): ENTITY_EXTRACTION_USE_JSON Env Var, EntityExtractionPromptProfile, get_default_entity_extraction_prompt_profile(), get_entity_type_prompt_dir(), load_entity_extraction_prompt_profile(), _normalize_prompt_examples(), Any, bool (+13 more)
+Cohesion: 0.08
+Nodes (36): ACI 318M-25 Notation Extract, ENTITY_EXTRACTION_USE_JSON Env Var, eval_rag_quality.py (Main Evaluation Script), EntityExtractionPromptProfile, get_default_entity_extraction_prompt_profile(), get_entity_type_prompt_dir(), load_entity_extraction_prompt_profile(), _normalize_prompt_examples() (+28 more)
 
 ### Community 171 - "Community 171"
 Cohesion: 0.09
@@ -1794,16 +1788,16 @@ Cohesion: 0.09
 Nodes (22): drawings, im-1111aaaa2222bbbb1111aaaa2222bbbb-0001, im-1111aaaa2222bbbb1111aaaa2222bbbb-0002, blockid, caption, footnotes, format, heading (+14 more)
 
 ### Community 173 - "Community 173"
-Cohesion: 0.09
-Nodes (25): QueryMode, AppSettings(), AppSettingsProps, DefaultQueryValues, NumberField(), QuerySettingsProps, ResetButton(), Card (+17 more)
+Cohesion: 0.18
+Nodes (3): keywords_Type(), objMap(), Store
 
 ### Community 174 - "Community 174"
-Cohesion: 0.12
-Nodes (8): AsyncDatabase, AsyncMongoClient, ClientManager, get_or_create_collection(), Create the compound unique edge-endpoint index, migrating legacy edges first., Collapse duplicate docs for the same undirected edge into one.          Groups, Set the canonical ``edge_lo``/``edge_hi`` on every doc that lacks them., Create indexes to optimize pagination queries and migrate file_path indexes for
+Cohesion: 0.15
+Nodes (6): AsyncDatabase, _chunk_by_budget(), Split items into batches by estimated payload size (primary) and count.      T, Flush pending vector ops, release the Mongo client, surface unflushed data., Flush buffered vector ops; Mongo persists automatically once written., Flush buffered vector upserts and deletes in batched bulk writes.          Emb
 
 ### Community 175 - "Community 175"
-Cohesion: 0.18
-Nodes (15): _check_builtins(), _check_element_configs(), _check_postprocessors_registry(), _check_selection_rules(), _check_unit_dimension_map(), get_config(), load_config(), Load calc_config.json and run all startup validation. Fail-fast on any violation (+7 more)
+Cohesion: 0.07
+Nodes (26): _check_builtins(), _check_element_configs(), _check_postprocessors_registry(), _check_selection_rules(), _check_unit_dimension_map(), get_config(), load_config(), Load calc_config.json and run all startup validation. Fail-fast on any violation (+18 more)
 
 ### Community 176 - "Community 176"
 Cohesion: 0.09
@@ -1846,8 +1840,8 @@ Cohesion: 0.09
 Nodes (22): apiKey, degree, depth, edgeEvents, edgeSizeRange, enterYourAPIkey, healthCheck, hideUnselectedEdges (+14 more)
 
 ### Community 186 - "Community 186"
-Cohesion: 0.09
-Nodes (21): apiKeyAlert, description, placeholder, save, title, apiSite, loading, common (+13 more)
+Cohesion: 0.14
+Nodes (13): apiKeyAlert, description, placeholder, save, title, apiSite, loading, common (+5 more)
 
 ### Community 187 - "Community 187"
 Cohesion: 0.09
@@ -1926,16 +1920,20 @@ Cohesion: 0.09
 Nodes (22): apiKey, degree, depth, edgeEvents, edgeSizeRange, enterYourAPIkey, healthCheck, hideUnselectedEdges (+14 more)
 
 ### Community 206 - "Community 206"
-Cohesion: 0.12
-Nodes (3): Example, set_cookie_serialize(), xml()
+Cohesion: 0.29
+Nodes (9): APIStatusError, AuthenticationError, BadRequestError, ChunkTokenLimitExceededError, PermissionDeniedError, Raised when a chunk exceeds the configured token limit., Raised when an API response has a status code of 4xx or 5xx., UnprocessableEntityError (+1 more)
+
+### Community 207 - "Community 207"
+Cohesion: 0.22
+Nodes (9): check_and_install_dependencies(), Check and install required dependencies, Check and install required dependencies, Check and install required dependencies, Check and install required dependencies, Check and install required dependencies, Check and install required dependencies, Check and install required dependencies (+1 more)
 
 ### Community 208 - "Community 208"
-Cohesion: 0.01
-Nodes (120): AllOfVisitor, AnyOfVisitor, ApiDOMError, ArraySlice, cacheResultThrough(), call(), CallbacksVisitor, CallbacksVisitor_CallbacksVisitor (+112 more)
+Cohesion: 0.04
+Nodes (44): AllLineNumbers(), ArrayElement, arrayLikeToArray_arrayLikeToArray(), assembleLineNumberStyles(), _assertThisInitialized(), Autolinker(), check(), clear() (+36 more)
 
 ### Community 209 - "Community 209"
-Cohesion: 0.14
-Nodes (12): LegendProps, supportedFileTypes, FileCard(), FileCardProps, FilePreviewProps, FileUploaderProps, formatBytes(), isFileWithPreview() (+4 more)
+Cohesion: 0.09
+Nodes (21): NAV_ITEMS, NavItem, NavSidebar(), NavSidebarProps, SiteInfo, supportedFileTypes, normalizeApiPrefix(), normalizeBackendBaseUrl() (+13 more)
 
 ### Community 210 - "Community 210"
 Cohesion: 0.10
@@ -1957,12 +1955,8 @@ Nodes (20): Automatic fixing, CI check, Code Style, code:bash (# Clone the repos
 Cohesion: 0.17
 Nodes (24): Any, bytes, int, Path, str, _coerce_item(), _decode_base64(), _detect_mime() (+16 more)
 
-### Community 215 - "Community 215"
-Cohesion: 0.24
-Nodes (11): Path, load_manifest(), Manifest, manifest_path(), ManifestFile, ``_manifest.json`` schema for ``*.mineru_raw/`` bundles.  The manifest is the, Return the parsed manifest or ``None`` if absent / malformed., Atomically write the manifest. The temp-file + rename pattern     guarantees th (+3 more)
-
 ### Community 216 - "Community 216"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (12): Any, ArgumentParser, bool, Namespace, str, Return the concrete type for Optional/Union annotations., Generate a sample .env file for all LightRAG binding options.          This me, Extract options dictionary for a specific binding from parsed arguments. (+4 more)
 
 ### Community 217 - "Community 217"
@@ -1990,8 +1984,8 @@ Cohesion: 0.10
 Nodes (20): emptyDescription, emptyTitle, errors, fileNameLabel, hideButton, hideFileNameTooltip, pipelineStatusButton, pipelineStatusTooltip (+12 more)
 
 ### Community 223 - "Community 223"
-Cohesion: 0.10
-Nodes (20): error, success, uploading, documentPanel, selectDocuments, uploadDocuments, deselectAll, selectCurrentPage (+12 more)
+Cohesion: 0.12
+Nodes (16): error, success, uploading, uploadDocuments, error, failed, success, uploading (+8 more)
 
 ### Community 224 - "Community 224"
 Cohesion: 0.10
@@ -2042,8 +2036,8 @@ Cohesion: 0.19
 Nodes (20): add_docker_service(), collect_database_config(), collect_memgraph_config(), collect_milvus_config(), collect_mongodb_config(), collect_neo4j_config(), collect_opensearch_config(), collect_postgres_config() (+12 more)
 
 ### Community 236 - "Community 236"
-Cohesion: 0.08
-Nodes (38): compute_options_signature(), current_endpoint_signature(), is_bundle_valid(), Cache validation for ``*.docling_raw/`` bundles.  Validation policy (settled i, Stable signature over user-tunable env values and fixed pipeline     constants., Read effective docling tunables so equivalent requests share a signature., Return True iff the bundle matches the current source + env state., The active docling endpoint, normalized to a base URL.      Normalization: (+30 more)
+Cohesion: 0.09
+Nodes (30): compute_options_signature(), current_endpoint_signature(), is_bundle_valid(), Cache validation for ``*.docling_raw/`` bundles.  Validation policy (settled i, Stable signature over user-tunable env values and fixed pipeline     constants., Read effective docling tunables so equivalent requests share a signature., Return True iff the bundle matches the current source + env state., The active docling endpoint, normalized to a base URL.      Normalization: (+22 more)
 
 ### Community 237 - "Community 237"
 Cohesion: 0.11
@@ -2058,8 +2052,8 @@ Cohesion: 0.19
 Nodes (20): ChunkBlockMatchError, Raised when a chunk cannot be located in the document's blocks.jsonl.      Sid, Any, bool, int, str, backfill_chunk_sidecars(), _build_block_spans() (+12 more)
 
 ### Community 240 - "Community 240"
-Cohesion: 0.22
-Nodes (14): _AsyncEmbeddingFuncAdapter, _AsyncEmbeddingFuncAdapter, chunking_by_semantic_vector(), Semantic vector chunking — the ``"V"`` strategy.  Wraps LangChain's :class:`Se, Mirror SemanticChunker grouping while keeping original source spans.      .. w, Semantic vector chunker — the ``"V"`` chunking strategy.      Args:         t, Bridge a LightRAG :class:`EmbeddingFunc` (async) to LangChain's     sync :class, _semantic_groups_with_spans() (+6 more)
+Cohesion: 0.13
+Nodes (20): chunker/__init__.py (strategy dispatch surface), _AsyncEmbeddingFuncAdapter, _AsyncEmbeddingFuncAdapter, chunking_by_semantic_vector(), Semantic vector chunking — the ``"V"`` strategy.  Wraps LangChain's :class:`Se, Mirror SemanticChunker grouping while keeping original source spans.      .. w, Semantic vector chunker — the ``"V"`` chunking strategy.      Args:         t, Bridge a LightRAG :class:`EmbeddingFunc` (async) to LangChain's     sync :class (+12 more)
 
 ### Community 241 - "Community 241"
 Cohesion: 0.11
@@ -2073,6 +2067,10 @@ Nodes (19): backup_existing_compose_for_action(), clear_deprecated_vllm_dtype_st
 Cohesion: 0.19
 Nodes (18): CompletedProcess, assert_single_compose_backup(), parse_lines(), Shared helpers for interactive setup tests., Run a bash snippet and return the completed process., Run a bash snippet and return stdout., Parse KEY=value lines into a dictionary., Run a bash snippet and parse KEY=value lines from stdout. (+10 more)
 
+### Community 244 - "Community 244"
+Cohesion: 0.22
+Nodes (9): configure_logging(), Configure logging for uvicorn startup, Configure logging for uvicorn startup, Configure logging for uvicorn startup, Configure logging for uvicorn startup, Configure logging for uvicorn startup, Configure logging for uvicorn startup, Configure logging for uvicorn startup (+1 more)
+
 ### Community 245 - "Community 245"
 Cohesion: 0.26
 Nodes (17): aggregate_chunk_scores(), ali_rerank(), chunk_documents_for_rerank(), cohere_rerank(), generic_rerank_api(), jina_rerank(), main(), Any (+9 more)
@@ -2081,13 +2079,9 @@ Nodes (17): aggregate_chunk_scores(), ali_rerank(), chunk_documents_for_rerank()
 Cohesion: 0.14
 Nodes (12): CollectionSchema, _get_env_bool(), _get_env_int(), MilvusIndexConfig, Parse environment variable as boolean, Parse environment variable as integer, Milvus vector index configuration class      Supports configuration via enviro, Load configuration from environment variables (init parameters take precedence) (+4 more)
 
-### Community 247 - "Community 247"
-Cohesion: 0.13
-Nodes (18): _build_index_name(), _extract_bulk_failed_ids(), _get_index_number_of_replicas(), _get_index_number_of_shards(), _get_opensearch_env(), OpenSearch Storage Implementation for LightRAG  This module provides OpenSearc, Turn an opensearch-py per-action ``error`` payload into a short string.      T, Split an opensearch-py bulk ``failed`` list into retryable / dead ops.      `` (+10 more)
-
 ### Community 248 - "Community 248"
-Cohesion: 0.24
-Nodes (10): default_addon_params(), _emit_deprecated_addon_warnings(), normalize_addon_params(), ObservableAddonParams, Any, str, Addon parameters: observable mapping + normalization helper.  ``addon_params``, Coerce ``addon_params`` to a plain dict with env defaults backfilled. (+2 more)
+Cohesion: 0.17
+Nodes (14): on_starting(), post_fork(), Executed after a worker has been forked.     This is a good place to set up wor, Executed when Gunicorn starts, before forking the first worker processes     Yo, default_addon_params(), _emit_deprecated_addon_warnings(), normalize_addon_params(), ObservableAddonParams (+6 more)
 
 ### Community 249 - "Community 249"
 Cohesion: 0.11
@@ -2254,12 +2248,12 @@ Cohesion: 0.12
 Nodes (17): id, properties, source, target, title, type, propertiesView, edge (+9 more)
 
 ### Community 291 - "Community 291"
-Cohesion: 0.04
-Nodes (61): update_uvicorn_mode_config(), _build_docling_status(), _build_mineru_status(), check_and_install_dependencies(), _clean_workspace_value(), configure_logging(), _get_storage_workspace(), _get_storage_workspaces() (+53 more)
+Cohesion: 0.12
+Nodes (17): _build_docling_status(), _build_mineru_status(), Snapshot MinerU-related env vars for the /health endpoint.      Reads env dire, Snapshot MinerU-related env vars for the /health endpoint.      Reads env dire, Snapshot MinerU-related env vars for the /health endpoint.      Reads env dire, Snapshot MinerU-related env vars for the /health endpoint.      Reads env dire, Snapshot MinerU-related env vars for the /health endpoint.      Reads env dire, Snapshot MinerU-related env vars for the /health endpoint.      Reads env dire (+9 more)
 
 ### Community 292 - "Community 292"
-Cohesion: 0.07
-Nodes (24): BaseGraphStorage, MongoGraphStorage, A concrete implementation using MongoDB's $graphLookup to demonstrate multi-hop, Returns the total number of edges connected to node_id (both inbound and outboun, Get the total degree (sum of relationships) of two nodes.          Args:, Return the node properties, or None if missing.          The Mongo-managed ``_, Batch retrieve edges for multiple nodes.         For each node, returns both ou, 1) Remove node's doc entirely.         2) Remove inbound & outbound edges from (+16 more)
+Cohesion: 0.12
+Nodes (12): Fetch nodes by ID while preserving the requested order., It's possible that the node with one or multiple relationships is retrieved,, Retrieve a connected subgraph of nodes where the label includes the specified `n, Get popular labels(entity names) by node degree (most connected entities), Try Atlas Search using simple text search., Try Atlas Search using autocomplete for prefix matching., Try Atlas Search using compound query for comprehensive matching., Fallback to regex-based search when Atlas Search fails. (+4 more)
 
 ### Community 293 - "Community 293"
 Cohesion: 0.22
@@ -2286,16 +2280,16 @@ Cohesion: 0.32
 Nodes (6): clean_exp(), Postprocessing functions for cleaning up latex equations in linear format which, Takes in a linear expression and converts known invalid LaTeX equations to valid, linear_expression(), Utility functions to extract text from the supported mathematical equations from, Just returns the text contained in the given tag while setting docxlatex_skip_it
 
 ### Community 299 - "Community 299"
-Cohesion: 0.14
-Nodes (19): AsyncOpenSearch, ClientManager, _detect_shard_doc_support(), _FailedBulkOp, _PendingVectorDoc, Buffered vector upsert waiting for embedding and/or bulk flush., Release the OpenSearch client connection., Check if the cluster supports _shard_doc (OpenSearch >= 3.3.0). (+11 more)
+Cohesion: 0.10
+Nodes (23): AsyncOpenSearch, _build_index_name(), _detect_shard_doc_support(), _extract_bulk_failed_ids(), _FailedBulkOp, _get_index_number_of_replicas(), _get_index_number_of_shards(), _get_opensearch_env() (+15 more)
 
 ### Community 300 - "Community 300"
-Cohesion: 0.10
-Nodes (20): error, success, uploading, documentPanel, selectDocuments, uploadDocuments, deselectAll, selectCurrentPage (+12 more)
-
-### Community 301 - "Community 301"
 Cohesion: 0.12
 Nodes (16): error, success, uploading, uploadDocuments, error, failed, success, uploading (+8 more)
+
+### Community 301 - "Community 301"
+Cohesion: 0.10
+Nodes (20): error, success, uploading, documentPanel, selectDocuments, uploadDocuments, deselectAll, selectCurrentPage (+12 more)
 
 ### Community 302 - "Community 302"
 Cohesion: 0.12
@@ -2334,16 +2328,16 @@ Cohesion: 0.12
 Nodes (16): backup_compose_file() function, generate_docker_compose() function, generate_env_file() function, apply_preset_overwrite() function, confirm_default_no() function, prompt_choice() function, setup.sh (interactive setup wizard entrypoint), prepare_compose_env_overrides() function (+8 more)
 
 ### Community 311 - "Community 311"
-Cohesion: 0.18
-Nodes (6): Info, oas31_components_info(), selectExternalDocsDescriptionField(), selectInfoDescriptionField(), selectInfoSummaryField(), selectInfoTitleField()
+Cohesion: 0.25
+Nodes (6): Scan input directory for new, routable files.          Globs over every *avail, Scan input directory for new, routable files.          Globs over every *avail, Scan input directory for new, routable files.          Globs over every *avail, True when THIS filename routes to an engine that can parse it.          Resolv, True when THIS filename routes to an engine that can parse it.          Resolv, True when THIS filename routes to an engine that can parse it.          Resolv
 
 ### Community 312 - "Community 312"
 Cohesion: 0.14
 Nodes (15): anthropic.py LLM binding, azure_openai.py compatibility wrapper, bedrock.py LLM binding, BedrockLLMOptions, BindingOptions base class, GeminiLLMOptions, OllamaLLMOptions, OpenAILLMOptions (+7 more)
 
 ### Community 313 - "Community 313"
-Cohesion: 0.09
-Nodes (17): ObservableAddonParams class, addon_params.py module, initialize_rag (Bedrock demo), main (Bedrock demo), generate_query.py (UltraDomain-style query generator), insert_custom_kg.py demo, initialize_rag (HF demo), main (HF demo) (+9 more)
+Cohesion: 0.13
+Nodes (9): ObservableAddonParams class, addon_params.py module, LightRAG class (lightrag core), embedding_func (LlamaIndex LiteLLM demo), initialize_rag (LlamaIndex LiteLLM demo), embedding_func (LlamaIndex LiteLLM Opik demo), initialize_rag (LlamaIndex LiteLLM Opik demo), initialize_rag (openai+neo4j+milvus+redis demo) (+1 more)
 
 ### Community 314 - "Community 314"
 Cohesion: 0.13
@@ -2359,11 +2353,11 @@ Nodes (15): apply_clearable_env_value(), clear_bedrock_credentials(), collect_be
 
 ### Community 317 - "Community 317"
 Cohesion: 0.08
-Nodes (22): BaseKVStorage, JsonKVStorage, Insert or update KV records in shared memory; mark all processes dirty., JSON-file-backed KV storage with **shared in-memory state across processes**., Remove records from shared memory; mark all processes dirty if any deleted., Check if the storage is empty          Returns:             bool: True if sto, On shutdown, flush ``*_cache`` namespaces to disk.          Cache namespaces a, MongoKVStorage (+14 more)
+Nodes (25): on_exit(), Executed when Gunicorn is shutting down.     This is a good place to release sh, BaseKVStorage, JsonKVStorage, Flush dirty in-memory state to disk and clear all dirty flags.          Commit, Insert or update KV records in shared memory; mark all processes dirty., JSON-file-backed KV storage with **shared in-memory state across processes**., Remove records from shared memory; mark all processes dirty if any deleted. (+17 more)
 
 ### Community 318 - "Community 318"
-Cohesion: 0.10
-Nodes (12): OpenSearchKVStorage, Discard buffered upserts/deletes (pipeline aborting on error)., Flush pending KV ops and refresh the index for search visibility.          Flu, Return True if the index (plus pending buffer) contains no docs.          Buff, Delete the entire index, discarding pending buffers.          Runs entirely un, Key-Value storage using OpenSearch. Uses dynamic mapping to support varied schem, Recreate the KV index after drop before the next write., Mark the KV index as unavailable for subsequent read short-circuiting. (+4 more)
+Cohesion: 0.07
+Nodes (25): check(), main(), MockEmbeddingFunc, Integration test for OpenSearch Storage in LightRAG.  Tests all 4 storage type, Mock embedding function for testing., test_connection_manager(), test_doc_status_storage(), test_graph_storage() (+17 more)
 
 ### Community 319 - "Community 319"
 Cohesion: 0.18
@@ -2387,19 +2381,19 @@ Nodes (13): A Simple Program, code:python (import os), code:python (# Create ent
 
 ### Community 324 - "Community 324"
 Cohesion: 0.21
-Nodes (11): detect_table_format(), header_grid_to_thead_html(), parse_table_tag(), Any, str, Shared helpers for parsing and re-emitting ``<table>`` markup.  These primitiv, Parse a JSON ``<table …>{rows_json}</table>``.      Returns ``(attrs_str, rows, Re-emit ``(wrapper, tr)`` rows grouped under their original     ``<thead>`` / ` (+3 more)
+Nodes (11): detect_table_format(), extract_table_id(), header_grid_to_thead_html(), parse_table_tag(), Any, str, Shared helpers for parsing and re-emitting ``<table>`` markup.  These primitiv, Return the ``id`` attribute value from a ``<table>`` attrs string.      ``None (+3 more)
 
 ### Community 325 - "Community 325"
 Cohesion: 0.14
 Nodes (12): abortError, controller, DocumentsRequest, firstRequest, LightragApiModule, longTimeoutRequest, request, resolvers (+4 more)
 
 ### Community 327 - "Community 327"
-Cohesion: 0.09
-Nodes (21): apiKeyAlert, description, placeholder, save, title, apiSite, loading, common (+13 more)
-
-### Community 328 - "Community 328"
 Cohesion: 0.14
 Nodes (13): apiKeyAlert, description, placeholder, save, title, apiSite, loading, common (+5 more)
+
+### Community 328 - "Community 328"
+Cohesion: 0.09
+Nodes (21): apiKeyAlert, description, placeholder, save, title, apiSite, loading, common (+13 more)
 
 ### Community 329 - "Community 329"
 Cohesion: 0.14
@@ -2425,6 +2419,10 @@ Nodes (13): apiKeyAlert, description, placeholder, save, title, apiSite, loading
 Cohesion: 0.14
 Nodes (13): apiKeyAlert, description, placeholder, save, title, apiSite, loading, common (+5 more)
 
+### Community 335 - "Community 335"
+Cohesion: 0.29
+Nodes (5): _coerce_weight(), Coerce a (possibly string) edge weight to float, or None if non-numeric., Collapse duplicate docs for the same undirected edge into one.          Groups, Get vector embeddings for given IDs, with read-your-writes.          Pending d, float
+
 ### Community 336 - "Community 336"
 Cohesion: 0.14
 Nodes (14): code:python (@article{guo2024lightrag,), LightRAG API 服务器, 🚀 LightRAG: 简单且快速的检索增强生成（RAG）框架, ⭐ Star 历史, 关于LightRAG, 基于图的轻量级RAG框架, 多模态能力的升级, 📖 引用 (+6 more)
@@ -2434,8 +2432,8 @@ Cohesion: 0.18
 Nodes (14): SearchHistoryManager, RawGraph class, useGraphStore, NavigationService, navigateToLogin, resetAllApplicationState, setRetrievalHistory, useSettingsStore (+6 more)
 
 ### Community 338 - "Community 338"
-Cohesion: 0.06
-Nodes (36): Shared template for external (download + raw-bundle cache) parser engines.  ``, LegacyExtractionError, Raised when legacy extraction cannot produce usable text., LegacyParser, Legacy engine adapter: worker-stage plain-text extraction (RAW output)., Extract plain text in-process and store it as a ``raw`` document.      Also se, Any, Path (+28 more)
+Cohesion: 0.24
+Nodes (7): ParseContext, ParseResult, PassthroughParser, No-op format handlers for the two "nothing to parse" document formats.  These, Reuse an already-parsed (``lightrag``-format) document's sidecar., Pass ``raw``-format content through verbatim (no parser ran)., ReuseParser
 
 ### Community 339 - "Community 339"
 Cohesion: 0.14
@@ -2458,8 +2456,8 @@ Cohesion: 0.15
 Nodes (12): tables, tb-eeee555566667777eeee555566667777-0001, blockid, caption, content, dimension, footnotes, format (+4 more)
 
 ### Community 344 - "Community 344"
-Cohesion: 0.26
-Nodes (11): str, ndarray, str, nvidia_openai_embed(), get_embedding_dim(), indexing_embedding_func(), initialize_rag(), llm_model_func() (+3 more)
+Cohesion: 0.16
+Nodes (10): datetime, Any, str, DebugDocStatus, DebugFullDocs, FrozenDateTime, Shared debug LightRAG stand-in for registry-dispatched parsing.  A minimal ``L, In-memory ``full_docs`` shim — captures the persisted record. (+2 more)
 
 ### Community 346 - "Community 346"
 Cohesion: 0.15
@@ -2478,12 +2476,8 @@ Cohesion: 0.15
 Nodes (13): 1. 最小 Docker 启动, 2. 增加 Reranking, 3. 使用 MinerU 官方 API 开启多模态解析, 4. GPU All-In-One 风格部署, code:bash (###########################), code:bash (docker compose up -d), code:bash (RERANK_BINDING=cohere), code:bash (RERANK_BINDING=cohere) (+5 more)
 
 ### Community 350 - "Community 350"
-Cohesion: 0.13
-Nodes (8): Check if node_id is present in the collection by looking up its doc.         No, Check if the existing index needs to be rebuilt due to configuration issues., Safely drop the old search index., Create an improved search index with multiple field types., Creates an improved Atlas Search index for entity search, rebuilding if necessar, Check if the storage is empty for the current workspace and namespace, Check if the storage is empty for the current workspace and namespace, bool
-
-### Community 351 - "Community 351"
-Cohesion: 0.20
-Nodes (5): Provide a unified lock interface type for asyncio.Lock and multiprocessing.Lock, Acquire the multiprocess lock without blocking the event loop.          Cancel, For backward compatibility, For backward compatibility, UnifiedLock
+Cohesion: 0.06
+Nodes (18): MongoGraphStorage, A concrete implementation using MongoDB's $graphLookup to demonstrate multi-hop, Create the compound unique edge-endpoint index, migrating legacy edges first., Set the canonical ``edge_lo``/``edge_hi`` on every doc that lacks them., Return the node properties, or None if missing.          The Mongo-managed ``_, Retrieves all edges (relationships) for a particular node identified by its labe, Batch retrieve edges for multiple nodes.         For each node, returns both ou, Check existence of multiple nodes using a single $in query.          Args: (+10 more)
 
 ### Community 352 - "Community 352"
 Cohesion: 0.17
@@ -2491,7 +2485,7 @@ Nodes (6): Neo4JStorage, Get all existing entity_ids(entity names) in the databa
 
 ### Community 353 - "Community 353"
 Cohesion: 0.05
-Nodes (40): _PendingFaissDoc, Initialize storage data, A buffered upsert waiting for deferred embedding and materialization.      ``r, Bind to the shared namespace dict and load from disk on first init.          S, Bind to the shared namespace dict and load from disk on first init.          `, Migrate legacy nested cache structure to flattened structure          Args:, # IMPORTANT: This approach allows Milvus index configuration via vector_db_stora, # NOTE: under ordered=True the bulk aborts at the FIRST failing op, so (+32 more)
+Nodes (57): AsyncMongoClient, _PendingFaissDoc, Initialize storage data, A buffered upsert waiting for deferred embedding and materialization.      ``r, # IMPORTANT: This approach allows Milvus index configuration via vector_db_stora, ClientManager, get_or_create_collection(), # NOTE: under ordered=True the bulk aborts at the FIRST failing op, so (+49 more)
 
 ### Community 354 - "Community 354"
 Cohesion: 0.15
@@ -2606,16 +2600,20 @@ Cohesion: 0.22
 Nodes (16): detect_runtime_environment(), load_runtime_target_from_env_file(), Helpers for validating startup runtime expectations from `.env`., Load LIGHTRAG_RUNTIME_TARGET from `.env` and validate it if declared., Describes whether the current process is running in a container runtime., Best-effort read of cgroup metadata for container detection., Detect whether the current process is running on host, Docker, or Kubernetes., Return the raw LIGHTRAG_RUNTIME_TARGET value from the `.env` file, if present. (+8 more)
 
 ### Community 382 - "Community 382"
-Cohesion: 0.33
-Nodes (8): APIStatusError, AuthenticationError, BadRequestError, ChunkTokenLimitExceededError, PermissionDeniedError, Raised when a chunk exceeds the configured token limit., Raised when an API response has a status code of 4xx or 5xx., UnprocessableEntityError
+Cohesion: 0.16
+Nodes (9): Recover from a crash/disconnect inside the in-place migration commit window., Run the iterator-based migration, retrying transient connection failures., Create collection if not exists and check existing collection compatibility, Split upsert records into batches by estimated payload size and count., Buffer an entity vector delete by computing its hash ID., Drop all data from the Milvus collection. Destructive.          MUST only be c, Return True when the error chain indicates a transient connection failure., BaseException (+1 more)
 
 ### Community 383 - "Community 383"
 Cohesion: 0.15
 Nodes (12): drawings, im-eeee555566667777eeee555566667777-0001, blockid, caption, footnotes, format, heading, id (+4 more)
 
+### Community 384 - "Community 384"
+Cohesion: 0.47
+Nodes (5): configure_logging(), initialize_rag(), main(), print_stream(), Configure logging for the application
+
 ### Community 385 - "Community 385"
-Cohesion: 0.09
-Nodes (14): chunker/__init__.py (strategy dispatch surface), DocumentManager, create_document_routes(), pipeline_enqueue_file(), pipeline_index_file(), pipeline_index_files(), _resolve_text_chunking(), _RootPathNormalizationMiddleware (+6 more)
+Cohesion: 0.33
+Nodes (5): bool, str, load_third_party_parsers(), Third-party parser engine discovery (``lightrag.parsers`` entry points).  A th, Discover and run all ``lightrag.parsers`` entry points.      Idempotent per pr
 
 ### Community 386 - "Community 386"
 Cohesion: 0.29
@@ -3042,8 +3040,8 @@ Cohesion: 0.18
 Nodes (10): Built-in Nano-VectorDB, ChromaDB, Database Selection Benefits, LightRAG Vector Database Support, Milvus, MongoDB Atlas Vector Search, Neo4j, Qdrant (+2 more)
 
 ### Community 492 - "Community 492"
-Cohesion: 0.25
-Nodes (8): on_exit(), Executed when Gunicorn is shutting down.     This is a good place to release sh, finalize_share_data(), Release shared resources and clean up.      This function should be called whe, async_main(), main(), Async main entry point, Synchronous entry point for CLI command
+Cohesion: 0.22
+Nodes (12): create_agents(), main(), LightRAG, LightRAG + AG2 Multi-Agent Demo.  Demonstrates how AG2 agents can use LightRAG, Submit a coroutine to the background event loop and wait for the result., Create AG2 agents with LightRAG tools., Run a multi-agent GroupChat to answer a question using LightRAG., Initialize LightRAG and index sample documents. (+4 more)
 
 ### Community 493 - "Community 493"
 Cohesion: 0.20
@@ -3098,8 +3096,8 @@ Cohesion: 0.22
 Nodes (10): Agriculture Dataset Filter, Knowledge Graph Tab (Web UI), Graph Layout Algorithm Menu (Circular, Circlepack, Random, Noverlaps, Force Directed, Force Atlas), Companies Act 2013 (graph node), Gao et al. (2023) (graph node, citation), GraphRAG (graph node), Node Inspector Side Panel (ID/Labels/Degree/Properties/Relations), LightRAG (graph node) (+2 more)
 
 ### Community 506 - "Community 506"
-Cohesion: 0.19
-Nodes (11): NativeDocxIRBuilder, Translate ``extract_docx_blocks`` output into an :class:`IRDoc`.      The buil, NativeDocxParser, Native DOCX engine adapter (implements NativeParserBase hooks)., Any, Path, str, ParseContext (+3 more)
+Cohesion: 0.18
+Nodes (13): NativeDocxIRBuilder, Translate ``extract_docx_blocks`` output into an :class:`IRDoc`.      The buil, NativeDocxParser, Any, Path, str, ParseContext, ParseResult (+5 more)
 
 ### Community 507 - "Community 507"
 Cohesion: 0.11
@@ -3157,9 +3155,13 @@ Nodes (10): Checkbox, MergeDialog, EdgePropertiesView, NodePropertiesView, Prope
 Cohesion: 0.20
 Nodes (7): GunicornApp, main(), RuntimeEnvironment, detect_runtime_environment(), validate_runtime_target(), validate_runtime_target_from_env_file(), check_env_file()
 
+### Community 521 - "Community 521"
+Cohesion: 0.50
+Nodes (4): initialize_rag(), llm_model_func(), main(), LightRAG Demo with vLLM (LLM, Embeddings, and Reranker)  This example demonstr
+
 ### Community 523 - "Community 523"
-Cohesion: 0.01
-Nodes (148): ConnectionPool, Close all connection pools (for cleanup), Shared Redis connection pool manager to avoid creating multiple pools for the sa, RedisConnectionManager, Any, Any, bool, int (+140 more)
+Cohesion: 0.03
+Nodes (54): BaseVectorStorage, Any, bool, float, int, KnowledgeGraph, str, Convenient property to extract reference list from raw_data.          Returns: (+46 more)
 
 ### Community 524 - "Community 524"
 Cohesion: 0.31
@@ -3338,8 +3340,8 @@ Cohesion: 0.22
 Nodes (9): propertyNames, description, entity_id, entity_type, file_path, keywords, Neighbour, source_id (+1 more)
 
 ### Community 568 - "Community 568"
-Cohesion: 0.26
-Nodes (17): apidom_ns_json_schema_2019_09_src_refractor_refract(), apidom_ns_json_schema_2020_12_src_refractor_refract(), apidom_ns_json_schema_draft_6_src_refractor_refract(), apidom_ns_json_schema_draft_7_src_refractor_refract(), apidom_ns_openapi_3_1_src_refractor_refract(), dereference(), dispatchPluginsSync(), ep (+9 more)
+Cohesion: 0.09
+Nodes (26): apidom_ns_json_schema_2019_09_src_refractor_refract(), apidom_ns_json_schema_2020_12_src_refractor_refract(), apidom_ns_json_schema_draft_6_src_refractor_refract(), apidom_ns_json_schema_draft_7_src_refractor_refract(), apidom_ns_openapi_3_1_src_refractor_refract(), ArraySlice, coerceElementMatchingCallback(), cp (+18 more)
 
 ### Community 569 - "Community 569"
 Cohesion: 0.42
@@ -3362,12 +3364,12 @@ Cohesion: 0.25
 Nodes (9): clear_unused_storage_deployment_markers(), env_storage_flow(), load_existing_env_if_present(), log_debug(), normalize_provider_binding_hosts(), normalize_vllm_rerank_binding_state(), persist_storage_deployment_choice(), select_storage_backends() (+1 more)
 
 ### Community 574 - "Community 574"
-Cohesion: 0.25
-Nodes (8): check_frontend_build(), Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R
+Cohesion: 0.22
+Nodes (9): check_frontend_build(), Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R, Check if frontend is built and optionally check if source is up-to-date      R (+1 more)
 
 ### Community 575 - "Community 575"
-Cohesion: 0.29
-Nodes (3): Close the Redis connection and release pool reference to prevent resource leaks., Get or create a connection pool for the given Redis URL, Release a reference to the connection pool
+Cohesion: 0.21
+Nodes (7): Return the live Faiss index, reloading from disk if needed.          Read path, Buffer vectors for deferred embedding; persistence is deferred too.          `, Return the first Faiss internal ID matching ``custom_id``, or ``None``., Shape a stored/pending record into the public read result., Get vector data by its ID (read-your-writes against the pending buffer)., Get multiple vector data by their IDs (read-your-writes), preserving order., Any
 
 ### Community 576 - "Community 576"
 Cohesion: 0.22
@@ -3394,8 +3396,8 @@ Cohesion: 0.25
 Nodes (4): AsyncDriver, Normalize workspace label for safe use in index names., Return a full-text index name derived from the normalized workspace label., Create a full-text index on the entity_id property with Chinese tokenizer suppor
 
 ### Community 582 - "Community 582"
-Cohesion: 0.18
-Nodes (6): _canonical_edge_endpoints(), Check if there's a direct single-hop edge between source_node_id and target_node, Insert or update a node document., Upsert the undirected edge between source_node_id and target_node_id., Delete multiple edges          Args:             edges: List of edges to be d, Direction-independent ``(edge_lo, edge_hi)`` endpoints for an undirected edge.
+Cohesion: 0.11
+Nodes (10): _canonical_edge_endpoints(), Check if node_id is present in the collection by looking up its doc.         No, Check if there's a direct single-hop edge between source_node_id and target_node, Insert or update a node document., Upsert the undirected edge between source_node_id and target_node_id., Delete multiple edges          Args:             edges: List of edges to be d, Check if the storage is empty for the current workspace and namespace, Check if the storage is empty for the current workspace and namespace (+2 more)
 
 ### Community 583 - "Community 583"
 Cohesion: 0.25
@@ -3408,10 +3410,6 @@ Nodes (8): content, copyButton, copyFailed, copySuccess, copyTooltip, openToolti
 ### Community 585 - "Community 585"
 Cohesion: 0.27
 Nodes (9): extract_paragraph_content_table(), Extract text and equations from a table cell paragraph in document order., Extract table content handling merged cells correctly.      Merged cells in DO, Extract table to 2D string array.          Args:             table: python-do, Extract table to 2D string array with metadata (paraIds, header info)., TableExtractor, DrawingExtractionContext, str (+1 more)
-
-### Community 586 - "Community 586"
-Cohesion: 0.25
-Nodes (8): pagination, firstPage, lastPage, nextPage, page, pageSize, prevPage, showing
 
 ### Community 587 - "Community 587"
 Cohesion: 0.25
@@ -3426,8 +3424,8 @@ Cohesion: 0.25
 Nodes (8): content, copyButton, copyFailed, copySuccess, copyTooltip, openTooltip, title, details
 
 ### Community 591 - "Community 591"
-Cohesion: 0.12
-Nodes (16): _PendingVectorDoc, Recover from a crash/disconnect inside the in-place migration commit window., Ensure the collection is loaded into memory for search operations, Buffer vector docs for embedding and batched flush.          Embedding deliber, Similarity search against the persisted Milvus collection.          Note: buff, Split upsert records into batches by estimated payload size and count., Delete all relation vectors where entity appears as src or tgt.          The w, Get vector data by its ID, with read-your-writes against the buffer. (+8 more)
+Cohesion: 0.22
+Nodes (7): Ensure the collection is loaded into memory for search operations, Similarity search against the persisted Milvus collection.          Note: buff, Delete all relation vectors where entity appears as src or tgt.          The w, Get vector data by its ID, with read-your-writes against the buffer., Get multiple vector data by their IDs (read-your-writes), preserving order., Get vector embeddings for given IDs, with read-your-writes.          Pending d, float
 
 ### Community 592 - "Community 592"
 Cohesion: 0.25
@@ -3459,7 +3457,7 @@ Nodes (8): content, copyButton, copyFailed, copySuccess, copyTooltip, openToolti
 
 ### Community 599 - "Community 599"
 Cohesion: 0.06
-Nodes (63): actions, allImageNames, allPlayableAnimations, animate(), animatePetTo(), autoBehavior(), beginRaise(), boot() (+55 more)
+Nodes (66): actions, allImageNames, allPlayableAnimations, animate(), animatePetTo(), autoBehavior(), beginRaise(), boot() (+58 more)
 
 ### Community 600 - "Community 600"
 Cohesion: 0.25
@@ -3482,8 +3480,8 @@ Cohesion: 0.25
 Nodes (8): Programming With LightRAG Core, QueryParam class, Base LLM_* configuration, Bedrock SigV4 / bearer token auth, Role-Specific LLM/VLM Configuration Guide, EXTRACT/KEYWORD/QUERY/VLM roles, VLM_PROCESS_ENABLE multimodal switch, Role-Specific LLM/VLM Configuration Guide - zh
 
 ### Community 606 - "Community 606"
-Cohesion: 0.09
-Nodes (36): AppConfig, appendDesktopLog(), applyMainWindowShape(), bundledPetAssetRoot(), collectPetAnimations(), configPath(), createMainWindow(), createPetWindow() (+28 more)
+Cohesion: 0.08
+Nodes (40): AppConfig, appendDesktopLog(), appLogoDir(), applyMainWindowShape(), appTrayIconPath(), appWindowIconPath(), bundledPetAssetRoot(), collectPetAnimations() (+32 more)
 
 ### Community 607 - "Community 607"
 Cohesion: 0.25
@@ -3802,8 +3800,8 @@ Cohesion: 0.25
 Nodes (8): pagination, firstPage, lastPage, nextPage, page, pageSize, prevPage, showing
 
 ### Community 687 - "Community 687"
-Cohesion: 0.25
-Nodes (6): Scan input directory for new, routable files.          Globs over every *avail, Scan input directory for new, routable files.          Globs over every *avail, Scan input directory for new, routable files.          Globs over every *avail, True when THIS filename routes to an engine that can parse it.          Resolv, True when THIS filename routes to an engine that can parse it.          Resolv, True when THIS filename routes to an engine that can parse it.          Resolv
+Cohesion: 0.15
+Nodes (24): bool, str, available_engine_suffixes(), engine_endpoint_configured(), engine_endpoint_requirement(), _env_endpoint_configured(), get_parser(), _mineru_endpoint_configured() (+16 more)
 
 ### Community 689 - "Community 689"
 Cohesion: 0.33
@@ -3866,8 +3864,8 @@ Cohesion: 0.40
 Nodes (6): create_rag_with_rerank, embedding_func (rerank example), main (rerank example), rerank_model_func (partial cohere_rerank), test_direct_rerank, test_rerank_with_different_settings
 
 ### Community 705 - "Community 705"
-Cohesion: 0.11
-Nodes (17): _coerce_weight(), _edge_source_id_list(), _merge_edge_payloads(), _mget_optional_doc(), Get a document status record by ID., Get multiple document status records by IDs., Merge legacy reverse-orientation doc(s)' payload into an existing         canon, Delete legacy reverse docs whose payload was just folded into the         canon (+9 more)
+Cohesion: 0.10
+Nodes (19): _coerce_weight(), _edge_source_id_list(), _merge_edge_payloads(), _mget_optional_doc(), Get a document status record by ID., Merge legacy reverse-orientation doc(s)' payload into an existing         canon, Delete legacy reverse docs whose payload was just folded into the         canon, Return an edge doc's source ids, from the ``source_ids`` array or by     splitt (+11 more)
 
 ### Community 706 - "Community 706"
 Cohesion: 0.33
@@ -3984,6 +3982,10 @@ Nodes (11): compilerOptions, esModuleInterop, module, moduleResolution, outDir, 
 ### Community 735 - "Community 735"
 Cohesion: 0.25
 Nodes (8): pagination, firstPage, lastPage, nextPage, page, pageSize, prevPage, showing
+
+### Community 736 - "Community 736"
+Cohesion: 0.12
+Nodes (14): FaissVectorDBStorage, Drop all vector data from storage and reinitialize the index.          This me, Flush any buffered upserts and persist before shutdown (safety net)., Reload ``self._index`` + ``self._id_to_meta`` if another process committed newer, Return a snapshot view of the materialized metadata dict for debugging., Faiss-backed vector storage for LightRAG.      Uses cosine similarity by stori, Delete every relation vector incident to ``entity_name``.          Scans both, Remove a list of internal Faiss IDs by rebuilding the index.          Precondi (+6 more)
 
 ### Community 738 - "Community 738"
 Cohesion: 0.40
@@ -4162,8 +4164,8 @@ Cohesion: 0.50
 Nodes (4): documentPanel, selectDocuments, deselectAll, selectCurrentPage
 
 ### Community 788 - "Community 788"
-Cohesion: 0.04
-Nodes (85): ABC, callable, Collection, Exception, BaseGraphStorage, BaseKVStorage, BaseVectorStorage, OllamaServerInfos (+77 more)
+Cohesion: 0.02
+Nodes (132): callable, Collection, Exception, QueryParam, Configuration parameters for query execution in LightRAG., apply_rerank_if_enabled(), check_storage_env_vars(), _child_source_span() (+124 more)
 
 ### Community 789 - "Community 789"
 Cohesion: 0.50
@@ -4177,10 +4179,6 @@ Nodes (6): BaseException, int, object, Request, str, Response
 Cohesion: 0.67
 Nodes (3): code:bash (### 使用 uv 安装 LightRAG 服务器（作为工具，推荐)), code:bash (# 克隆仓库), 安装
 
-### Community 798 - "Community 798"
-Cohesion: 0.50
-Nodes (4): documentPanel, selectDocuments, deselectAll, selectCurrentPage
-
 ### Community 801 - "Community 801"
 Cohesion: 0.50
 Nodes (4): documentPanel, selectDocuments, deselectAll, selectCurrentPage
@@ -4193,17 +4191,9 @@ Nodes (3): Milvus Configuration via vector_db_storage_cls_kwargs Guide, lightrag
 Cohesion: 0.50
 Nodes (4): DocStatus, GRAPH_FIELD_SEP, LightRAG.initialize_storages, check_and_migrate_data
 
-### Community 807 - "Community 807"
-Cohesion: 0.08
-Nodes (18): _estimate_record_bytes(), namespace_to_table_name(), PGKVStorage, Resolve flush-time batching limits from env, with module defaults.      Shared, Filter out duplicated content, Check if the storage is empty for the current workspace and namespace, Delete specific records from storage by their IDs          Args:, # NOTE: Table creation is handled by PostgreSQLDB.initdb() during initialization (+10 more)
-
 ### Community 808 - "Community 808"
-Cohesion: 0.33
-Nodes (5): int, str, Shared markdown rendering helpers for parser engines.  Used by the native docx, Render a heading as a markdown-prefixed content line.      Args:         leve, render_heading_line()
-
-### Community 809 - "Community 809"
-Cohesion: 0.50
-Nodes (4): responseFormatOptions, bulletPoints, multipleParagraphs, singleParagraph
+Cohesion: 0.29
+Nodes (7): int, str, Shared markdown rendering helpers for parser engines.  Used by the native docx, Return heading metadata without an existing markdown heading prefix.      The, Render a heading as a markdown-prefixed content line.      Args:         leve, render_heading_line(), strip_heading_markdown_prefix()
 
 ### Community 810 - "Community 810"
 Cohesion: 0.50
@@ -4289,6 +4279,30 @@ Nodes (3): DocProcessingStatus, normalize_document_file_path, resolve_doc_file_p
 Cohesion: 0.67
 Nodes (3): LayoutsControl, WorkerLayoutControl, ZoomControl
 
+### Community 870 - "Community 870"
+Cohesion: 0.14
+Nodes (12): Any, bool, str, _project_list_answer(), QueryRequest, Converts a QueryRequest instance into a QueryParam instance., Converts a QueryRequest instance into a QueryParam instance., Converts a QueryRequest instance into a QueryParam instance. (+4 more)
+
+### Community 871 - "Community 871"
+Cohesion: 0.27
+Nodes (5): _PendingVectorDoc, Buffer vector docs for embedding and batched flush.          Embedding deliber, Build search parameters          Returns:             Search parameters dicti, Buffered vector upsert waiting for embedding and/or bulk flush., Any
+
+### Community 873 - "Community 873"
+Cohesion: 0.22
+Nodes (9): _log_role_provider_options(), Log sanitized provider options for every role LLM., Log sanitized provider options for every role LLM., Log sanitized provider options for every role LLM., Log sanitized provider options for every role LLM., Log sanitized provider options for every role LLM., Log sanitized provider options for every role LLM., Log sanitized provider options for every role LLM. (+1 more)
+
+### Community 1067 - "Community 1067"
+Cohesion: 0.22
+Nodes (9): _normalize_api_prefix(), Canonicalize an API prefix before handing it to FastAPI's ``root_path``., Canonicalize an API prefix before handing it to FastAPI's ``root_path``., Canonicalize an API prefix before handing it to FastAPI's ``root_path``., Canonicalize an API prefix before handing it to FastAPI's ``root_path``., Canonicalize an API prefix before handing it to FastAPI's ``root_path``., Canonicalize an API prefix before handing it to FastAPI's ``root_path``., Canonicalize an API prefix before handing it to FastAPI's ``root_path``. (+1 more)
+
+### Community 1068 - "Community 1068"
+Cohesion: 0.25
+Nodes (7): Shared zip-bundle extraction for external parser engines.  Engines like doclin, Extract a zip archive into ``dest_dir``, refusing unsafe paths.      Raises ``, safe_extract_zip(), bytes, int, Path, str
+
+### Community 1069 - "Community 1069"
+Cohesion: 0.25
+Nodes (8): pagination, firstPage, lastPage, nextPage, page, pageSize, prevPage, showing
+
 ### Community 1071 - "Community 1071"
 Cohesion: 0.50
 Nodes (4): documentPanel, selectDocuments, deselectAll, selectCurrentPage
@@ -4301,6 +4315,10 @@ Nodes (4): responseFormatOptions, bulletPoints, multipleParagraphs, singleParagr
 Cohesion: 0.50
 Nodes (4): documentPanel, selectDocuments, deselectAll, selectCurrentPage
 
+### Community 1074 - "Community 1074"
+Cohesion: 0.25
+Nodes (8): pagination, firstPage, lastPage, nextPage, page, pageSize, prevPage, showing
+
 ### Community 1075 - "Community 1075"
 Cohesion: 0.50
 Nodes (4): responseFormatOptions, bulletPoints, multipleParagraphs, singleParagraph
@@ -4311,7 +4329,31 @@ Nodes (8): pagination, firstPage, lastPage, nextPage, page, pageSize, prevPage, 
 
 ### Community 1082 - "Community 1082"
 Cohesion: 0.10
-Nodes (14): _canonical_edge_id(), Delete document status records by IDs., Initialize client, create indices, and detect PPL graphlookup support., Recreate graph indices after drop before the next write., Detect whether PPL graphlookup command is available on this cluster., One-time reindex of edge docs onto canonical (sorted-pair) ``_id``s., Run ``helpers.async_bulk`` with payload-size/record-count bounded chunks., Insert or update a node. Adds entity_id for PPL compatibility. (+6 more)
+Nodes (14): _canonical_edge_id(), Initialize client, create indices, and detect PPL graphlookup support., Recreate graph indices after drop before the next write., Detect whether PPL graphlookup command is available on this cluster., One-time reindex of edge docs onto canonical (sorted-pair) ``_id``s., Run ``helpers.async_bulk`` with payload-size/record-count bounded chunks., Insert or update a node. Adds entity_id for PPL compatibility., Insert or update an edge keyed by a canonical (sorted-pair) ``_id``. (+6 more)
+
+### Community 1084 - "Community 1084"
+Cohesion: 0.40
+Nodes (5): A single reference item in query responses., A single reference item in query responses., A single reference item in query responses., A single reference item in query responses., ReferenceItem
+
+### Community 1085 - "Community 1085"
+Cohesion: 0.50
+Nodes (4): documentPanel, selectDocuments, deselectAll, selectCurrentPage
+
+### Community 1086 - "Community 1086"
+Cohesion: 0.50
+Nodes (4): responseFormatOptions, bulletPoints, multipleParagraphs, singleParagraph
+
+### Community 1087 - "Community 1087"
+Cohesion: 0.50
+Nodes (4): documentPanel, selectDocuments, deselectAll, selectCurrentPage
+
+### Community 1088 - "Community 1088"
+Cohesion: 0.50
+Nodes (4): responseFormatOptions, bulletPoints, multipleParagraphs, singleParagraph
+
+### Community 1091 - "Community 1091"
+Cohesion: 0.67
+Nodes (3): Local Cohere-compatible rerank server using BAAI/bge-reranker-v2-m3. Run: python, rerank(), RerankRequest
 
 ### Community 1097 - "Community 1097"
 Cohesion: 0.50
@@ -4321,13 +4363,9 @@ Nodes (4): documentPanel, selectDocuments, deselectAll, selectCurrentPage
 Cohesion: 0.50
 Nodes (4): responseFormatOptions, bulletPoints, multipleParagraphs, singleParagraph
 
-### Community 1099 - "Community 1099"
-Cohesion: 0.50
-Nodes (4): _project_list_answer(), Deterministic answer for bare enumeration-style project questions.      Retrie, Deterministic answer for bare enumeration-style project questions.      Retrie, Deterministic answer for bare enumeration-style project questions.      Retrie
-
 ### Community 1100 - "Community 1100"
-Cohesion: 0.09
-Nodes (23): _parse_doc_status_datetime(), PGDocStatusStorage, Get vector data by its ID with read-your-writes against the buffer.          T, Get multiple vector docs by ID, preserving caller order.          Pending dele, Convert a datetime value to a naive UTC datetime for database storage.      Ac, Convert datetime to ISO format string with timezone info, Get doc_chunks data by multiple IDs., Get document by file path          Args:             file_path: The file path (+15 more)
+Cohesion: 0.08
+Nodes (26): _parse_doc_status_datetime(), PGDocStatusStorage, Get vector data by its ID with read-your-writes against the buffer.          T, Get multiple vector docs by ID, preserving caller order.          Pending dele, Convert a datetime value to a naive UTC datetime for database storage.      Ac, Convert datetime to ISO format string with timezone info, Get doc_chunks data by multiple IDs., Get document by file path          Args:             file_path: The file path (+18 more)
 
 ### Community 1101 - "Community 1101"
 Cohesion: 0.67
@@ -4374,9 +4412,9 @@ Nodes (3): embedding_func (LlamaIndex direct demo), get_embedding_dim (LlamaInde
   resources/skill/skill.md · relation: semantically_similar_to
 
 ## Knowledge Gaps
-- **6617 isolated node(s):** `symbol_name_regex`, `allowed_sympy_builtins`, `force`, `moment`, `area` (+6612 more)
+- **6624 isolated node(s):** `symbol_name_regex`, `allowed_sympy_builtins`, `force`, `moment`, `area` (+6619 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **198 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **176 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_

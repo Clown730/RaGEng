@@ -136,6 +136,7 @@ async def _ollama_model_if_cache(
         kwargs.pop("keyword_extraction", None)
 
     _normalize_ollama_response_format(kwargs)
+    kwargs.pop("_priority", None)
     host = kwargs.pop("host", None)
     timeout = kwargs.pop("timeout", None)
     if timeout == 0:

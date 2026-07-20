@@ -7,26 +7,24 @@ import { clearAccessToken, getRefreshToken, setRefreshToken } from '@/lib/authTo
 import { isElectronRuntime } from '@/lib/runtimeConfig'
 import { toast } from 'sonner'
 import { useTranslation } from 'react-i18next'
-import { Card, CardContent, CardHeader } from '@/components/ui/Card'
 import Input from '@/components/ui/Input'
 import Button from '@/components/ui/Button'
-import { LoaderCircle, ZapIcon } from 'lucide-react'
+import { LoaderCircle, LockKeyholeIcon, UserIcon } from 'lucide-react'
 import AppSettings from '@/components/AppSettings'
 import { backendBaseUrl } from '@/lib/constants'
+import logoUrl from '../../../resources/Logo/9e_Logo_square.png'
 
 const LoginStartupScreen = () => (
-  <div className="flex h-screen w-screen items-center justify-center bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-slate-50">
-    <Card className="mx-4 w-full max-w-sm rounded-lg">
-      <CardContent className="flex flex-col items-center gap-3 px-6 py-6 text-center">
-        <LoaderCircle className="size-5 animate-spin text-emerald-500" aria-hidden="true" />
-        <div className="space-y-1">
-          <p className="text-sm font-semibold">Connecting to LightRAG</p>
-          <p className="text-xs text-muted-foreground">
-            {backendBaseUrl || 'No backend URL is configured.'}
-          </p>
-        </div>
-      </CardContent>
-    </Card>
+  <div className="bg-background text-foreground flex h-screen w-screen items-center justify-center">
+    <div className="neo-raised flex flex-col items-center gap-3 rounded-3xl px-8 py-7 text-center">
+      <LoaderCircle className="size-5 animate-spin text-emerald-500" aria-hidden="true" />
+      <div className="space-y-1">
+        <p className="text-sm font-semibold">Connecting to 9E</p>
+        <p className="text-muted-foreground text-xs">
+          {backendBaseUrl || 'No backend URL is configured.'}
+        </p>
+      </div>
+    </div>
   </div>
 )
 
@@ -186,64 +184,106 @@ const LoginPage = () => {
   }
 
   return (
-    <div className="fixed right-3 bottom-3 flex h-[min(calc(100vh-1.5rem),660px)] w-[min(calc(100vw-1.5rem),380px)] items-start justify-center overflow-y-auto rounded-b-lg rounded-t-[20px] bg-gradient-to-br from-emerald-50 to-teal-100 p-4 dark:from-gray-900 dark:to-gray-800 sm:right-4 sm:bottom-4 sm:w-[380px] sm:p-5">
-      <div className="absolute top-3 right-3 flex items-center gap-2">
-        <AppSettings className="bg-white/30 dark:bg-gray-800/30 backdrop-blur-sm rounded-md" />
+    <div className="bg-background text-foreground relative min-h-screen w-screen">
+      <div className="absolute top-4 right-4 z-20">
+        <AppSettings className="neo-raised text-foreground rounded-full border-none bg-transparent hover:bg-transparent" />
       </div>
-      <Card className="mt-6 w-full rounded-lg shadow-md">
-        <CardHeader className="flex items-center justify-center space-y-2 px-5 pt-5 pb-5">
-          <div className="flex flex-col items-center space-y-3">
-            <div className="flex items-center gap-2">
-              <img src="logo.svg" alt="LightRAG Logo" className="h-10 w-10" />
-              <ZapIcon className="size-8 text-emerald-400" aria-hidden="true" />
+
+      <main className="flex min-h-screen min-w-0 items-center justify-center px-4 py-10 sm:px-6">
+        <section className="grid w-full min-w-0 max-w-5xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_400px]">
+          <div className="hidden max-w-xl lg:block">
+            <div className="mb-8 flex items-center gap-3">
+              <div className="neo-flat flex size-12 items-center justify-center rounded-2xl p-2">
+                <img src={logoUrl} alt="" className="h-full w-full object-contain" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-emerald-500">9E Avatar</p>
+                <p className="text-muted-foreground text-xs">Private retrieval workspace</p>
+              </div>
             </div>
-            <div className="text-center space-y-2">
-              <h1 className="text-2xl font-bold tracking-tight">LightRAG</h1>
-              <p className="text-muted-foreground text-xs leading-5">
+            <h1 className="max-w-lg text-5xl font-semibold leading-tight tracking-normal">
+              Sign in to your 9E knowledge graph.
+            </h1>
+            <p className="text-muted-foreground mt-5 max-w-md text-sm leading-6">
+              Use your backend account to continue into retrieval, documents, graph inspection, and calculations.
+            </p>
+            <div className="text-muted-foreground mt-8 flex items-center gap-3 text-xs">
+              <span className="size-2 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span>{backendBaseUrl || 'Backend URL not configured'}</span>
+            </div>
+          </div>
+
+          <div className="neo-raised mx-auto w-[342px] max-w-[calc(100vw-2rem)] min-w-0 rounded-[2rem] p-7 sm:p-8 lg:w-[400px]">
+            <div className="mb-7 flex flex-col items-center text-center">
+              <div className="neo-flat mb-4 flex size-20 items-center justify-center rounded-2xl p-2">
+                <img src={logoUrl} alt="9E logo" className="h-full w-full object-contain" />
+              </div>
+              <h1 className="text-2xl font-semibold tracking-normal">9E Avatar</h1>
+              <p className="text-muted-foreground mt-2 max-w-[19rem] text-sm leading-5">
                 {t('login.description')}
               </p>
             </div>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="space-y-2">
+                <label htmlFor="username-input" className="text-foreground text-sm font-medium">
+                  {t('login.username')}
+                </label>
+                <div className="neo-inset flex items-center gap-2 rounded-full px-4">
+                  <UserIcon className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
+                  <Input
+                    id="username-input"
+                    placeholder={t('login.usernamePlaceholder')}
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    required
+                    className="h-11 w-full border-none bg-transparent px-0 shadow-none focus-visible:ring-0"
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="password-input" className="text-foreground text-sm font-medium">
+                  {t('login.password')}
+                </label>
+                <div className="neo-inset flex items-center gap-2 rounded-full px-4">
+                  <LockKeyholeIcon className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
+                  <Input
+                    id="password-input"
+                    type="password"
+                    placeholder={t('login.passwordPlaceholder')}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    className="h-11 w-full border-none bg-transparent px-0 shadow-none focus-visible:ring-0"
+                  />
+                </div>
+              </div>
+              <Button
+                type="submit"
+                variant="ghost"
+                className="neo-raised mt-2 h-11 w-full rounded-full bg-emerald-500 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 hover:text-zinc-950 focus-visible:ring-emerald-300 disabled:bg-emerald-500/70"
+                disabled={loading}
+              >
+                {loading ? (
+                  <>
+                    <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+                    {t('login.loggingIn')}
+                  </>
+                ) : (
+                  <>
+                    <LockKeyholeIcon className="size-4" aria-hidden="true" />
+                    {t('login.loginButton')}
+                  </>
+                )}
+              </Button>
+            </form>
+
+            <p className="text-muted-foreground mt-5 text-center text-xs leading-5">
+              {backendBaseUrl || 'Set a backend URL before signing in.'}
+            </p>
           </div>
-        </CardHeader>
-        <CardContent className="px-5 pb-5">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <label htmlFor="username-input" className="text-sm font-medium">
-                {t('login.username')}
-              </label>
-              <Input
-                id="username-input"
-                placeholder={t('login.usernamePlaceholder')}
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-                className="h-10 w-full"
-              />
-            </div>
-            <div className="space-y-2">
-              <label htmlFor="password-input" className="text-sm font-medium">
-                {t('login.password')}
-              </label>
-              <Input
-                id="password-input"
-                type="password"
-                placeholder={t('login.passwordPlaceholder')}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="h-10 w-full"
-              />
-            </div>
-            <Button
-              type="submit"
-              className="mt-1 h-10 w-full text-sm font-medium"
-              disabled={loading}
-            >
-              {loading ? t('login.loggingIn') : t('login.loginButton')}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+        </section>
+      </main>
     </div>
   )
 }
