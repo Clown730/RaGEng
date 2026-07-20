@@ -50,6 +50,9 @@ function TabsNavigation() {
         <NavigationTab value="api" currentTab={currentTab}>
           {t('header.api')}
         </NavigationTab>
+        <NavigationTab value="calculate" currentTab={currentTab}>
+          Calculate
+        </NavigationTab>
       </TabsList>
     </div>
   )

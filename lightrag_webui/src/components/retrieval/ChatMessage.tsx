@@ -10,6 +10,7 @@ import rehypeRaw from 'rehype-raw'
 import remarkMath from 'remark-math'
 import mermaid from 'mermaid'
 import { remarkFootnotes } from '@/utils/remarkFootnotes'
+import { stripLatex } from '@/utils/preprocessMath'
 
 
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
@@ -81,9 +82,12 @@ export const ChatMessage = ({
   const finalThinkingContent = thinkingContent
   // For user messages, displayContent will be undefined, so we fall back to content.
   // For assistant messages, we prefer displayContent but fallback to content for backward compatibility
-  const finalDisplayContent = message.role === 'user'
+  const rawDisplayContent = message.role === 'user'
     ? message.content
     : (displayContent !== undefined ? displayContent : (message.content || ''))
+  const finalDisplayContent = message.role === 'assistant'
+    ? stripLatex(rawDisplayContent)
+    : rawDisplayContent
 
   // Load KaTeX rehype plugin dynamically
   // Note: KaTeX extensions (mhchem, copy-tex) are imported statically in main.tsx

@@ -1,0 +1,122 @@
+{
+  "symbol_name_regex": "^[A-Za-z][A-Za-z0-9_]{0,19}'{0,2}$",
+
+  "allowed_sympy_builtins": ["pi", "E", "sqrt", "Min", "Max"],
+
+  "unit_dimension_map": {
+    "force": "kN",
+    "moment": "kN*m",
+    "area": "mm2",
+    "stress": "kN/mm2",
+    "length": "mm",
+    "dimensionless": "dimensionless"
+  },
+
+  "calculation_modes": {
+    "solve_unknown": {
+      "description": "Solve any equation for one unknown",
+      "required_fields": ["symbols", "sympy_expr", "unknown_symbol", "known"],
+      "optional_fields": ["capacity_expr", "demand_symbol"],
+      "postprocessors": []
+    },
+    "capacity_check": {
+      "description": "Compare demand against capacity expression",
+      "required_fields": ["symbols", "capacity_expr", "demand_symbol", "known"],
+      "postprocessors": ["utilization"]
+    },
+    "member_preliminary_sizing": {
+      "description": "Solve required area, then check candidate sizes",
+      "required_fields": ["symbols", "sympy_expr", "unknown_symbol", "capacity_expr", "demand_symbol"],
+      "postprocessors": ["candidate_size_loop"]
+    }
+  },
+
+  "element_configs": {
+    "generic": {
+      "description": "Fallback for any element type not explicitly configured",
+      "allowed_dynamic_symbols": true,
+      "assumptions": {},
+      "postprocessors": []
+    },
+    "column": {
+      "allowed_dynamic_symbols": false,
+      "input_symbols":   ["Pu", "phi", "fc", "fy", "rho"],
+      "unknown_symbol":  "Ag",
+      "derived_symbols": ["Ast"],
+
+      "post_solve_derived": { "Ast": "rho * Ag" },
+      "candidate_geometry": { "Ag": "b * h" },
+
+      "allowed_symbols": ["Pu", "phi", "fc", "fy", "rho", "Ag", "Ast", "b", "h", "Ast_provided"],
+
+      "assumptions": {
+        "phi": "0.65",
+        "fc": "25 MPa",
+        "fy": "420 MPa",
+        "rho": "0.02",
+        "column_type": "tied"
+      },
+
+      "candidate_params": [
+        {"b": 300, "h": 300},
+        {"b": 350, "h": 350},
+        {"b": 400, "h": 400},
+        {"b": 450, "h": 450},
+        {"b": 500, "h": 500},
+        {"b": 550, "h": 550},
+        {"b": 600, "h": 600}
+      ],
+      "candidate_param_units": { "b": "mm", "h": "mm" },
+
+      "selection_rule": "first_passing_in_config_order",
+
+      "rebar_target_symbol": "Ast",
+      "rebar_ratio_output": {
+        "name": "rho_actual",
+        "numerator": "Ast_provided",
+        "denominator": "Ag"
+      },
+
+      "postprocessors": ["candidate_size_loop", "rebar_selection"]
+    }
+  },
+
+  "postprocessors": {
+    "utilization": {
+      "description": "Compute demand/capacity ratio",
+      "required_config_fields": []
+    },
+    "candidate_size_loop": {
+      "description": "Iterate candidate_params; per candidate eval candidate_geometry then post_solve_derived then capacity_expr; compute utilization",
+      "required_config_fields": ["candidate_params", "candidate_geometry", "selection_rule"]
+    },
+    "rebar_selection": {
+      "description": "Select rebar arrangement meeting target symbol at recommended size",
+      "required_config_fields": ["rebar_target_symbol", "rebar_ratio_output"]
+    }
+  },
+
+  "selection_rules": {
+    "first_passing_in_config_order": {
+      "description": "Return first candidate (in config order) with utilization <= 1.0"
+    }
+  },
+
+  "bar_table_mm2": {
+    "Φ12": 113,
+    "Φ16": 201,
+    "Φ20": 314,
+    "Φ25": 491,
+    "Φ32": 804
+  },
+
+  "rebar_rules": {
+    "uniform_bar_only": true,
+    "count_even": true,
+    "count_min": 4,
+    "count_max": 12,
+    "selection": "smallest_Ast_provided_gte_target"
+  },
+
+  "safety_disclaimer": "PRELIMINARY SIZING ONLY — Not for construction. Verify with licensed structural engineer per applicable design code."
+}

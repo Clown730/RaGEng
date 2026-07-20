@@ -1,0 +1,3378 @@
+{
+  "schema_version": 1,
+  "name": "ACI 318M-25 notation dictionary",
+  "source_file": "resources/ACI318M25_Notation_Extract.txt",
+  "notes": [
+    "Manual entries cover high-value calculator symbols.",
+    "ocr_heuristic entries are generated from OCR text and should be reviewed before safety-critical use.",
+    "canonical names are ASCII-safe for SymPy/calculator expressions."
+  ],
+  "symbols": [
+    {
+      "display": "A_g",
+      "canonical": "Ag",
+      "raw_symbols": [
+        "A_g",
+        "Ag",
+        "A_{g}"
+      ],
+      "meaning": "gross area of concrete section",
+      "unit": "mm2",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "α",
+      "canonical": "alpha",
+      "raw_symbols": [
+        "α"
+      ],
+      "meaning": "constant used to calculate V in slabs and footings s c",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L950",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "α_1",
+      "canonical": "alpha_1",
+      "raw_symbols": [
+        "α",
+        "α_1"
+      ],
+      "meaning": "minimum angle between unidirectional distributed reinforcement and a strut",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L936",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "α_c",
+      "canonical": "alpha_c",
+      "raw_symbols": [
+        "α",
+        "α_c"
+      ],
+      "meaning": "coefficient defining the relative contribution of concrete strength to nominal wall shear strength",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L939",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "α_sh",
+      "canonical": "alpha_sh",
+      "raw_symbols": [
+        "α",
+        "α_sh"
+      ],
+      "meaning": "shape factor to define the shear stress limit for walls",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L952",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "A_s",
+      "canonical": "As",
+      "raw_symbols": [
+        "A_s",
+        "As",
+        "A_{s}"
+      ],
+      "meaning": "area of nonprestressed longitudinal tension reinforcement",
+      "unit": "mm2",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "A_{s,min}",
+      "canonical": "As_min",
+      "raw_symbols": [
+        "A_{s,min}",
+        "A_s,min",
+        "As_min",
+        "A_{s\\min}"
+      ],
+      "meaning": "minimum area of flexural reinforcement",
+      "unit": "mm2",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "A_st",
+      "canonical": "Ast",
+      "raw_symbols": [
+        "A_st",
+        "Ast",
+        "A_{st}"
+      ],
+      "meaning": "total area of longitudinal reinforcement",
+      "unit": "mm2",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "β",
+      "canonical": "beta",
+      "raw_symbols": [
+        "β"
+      ],
+      "meaning": "ratio of long to short dimensions: clear spans for two-way slabs, sides of column, concentrated load or reaction area; or sides of a footing",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L954",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "β_1",
+      "canonical": "beta_1",
+      "raw_symbols": [
+        "\\beta_1",
+        "beta_1",
+        "β",
+        "β_1",
+        "β_{1}"
+      ],
+      "meaning": "factor relating depth of equivalent rectangular compressive stress block to depth of neutral axis",
+      "unit": "dimensionless",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "β_b",
+      "canonical": "beta_b",
+      "raw_symbols": [
+        "β",
+        "β_b"
+      ],
+      "meaning": "ratio of area of reinforcement cut off to total area of tension reinforcement at section",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L960",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "β_c",
+      "canonical": "beta_c",
+      "raw_symbols": [
+        "β",
+        "β_c"
+      ],
+      "meaning": "confinement modification factor for struts and nodes in a strut-and-tie model",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L963",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "β_dns",
+      "canonical": "beta_dns",
+      "raw_symbols": [
+        "β",
+        "β_dns"
+      ],
+      "meaning": "ratio used to account for reduction of stiffness of columns due to sustained axial loads",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L966",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "β_ds",
+      "canonical": "beta_ds",
+      "raw_symbols": [
+        "β",
+        "β_ds"
+      ],
+      "meaning": "the ratio of maximum factored sustained shear within a story to the maximum factored shear in that story associated with the same load combination",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L969",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "β_n",
+      "canonical": "beta_n",
+      "raw_symbols": [
+        "β",
+        "β_n"
+      ],
+      "meaning": "factor used to account for the effect of the anchorage of ties on the effective compressive strength of a nodal zone",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L973",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "β_s",
+      "canonical": "beta_s",
+      "raw_symbols": [
+        "β",
+        "β_s"
+      ],
+      "meaning": "factor used to account for the effect of cracking and confining reinforcement on the effective compres- sive strength of the concrete in a strut",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L977",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "b_f",
+      "canonical": "bf",
+      "raw_symbols": [
+        "b_f",
+        "bf",
+        "b_{f}"
+      ],
+      "meaning": "effective flange width",
+      "unit": "mm",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "b_w",
+      "canonical": "bw",
+      "raw_symbols": [
+        "b_w",
+        "bw",
+        "b_{w}"
+      ],
+      "meaning": "web width or diameter of circular section",
+      "unit": "mm",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "d",
+      "canonical": "d",
+      "raw_symbols": [
+        "d"
+      ],
+      "meaning": "distance from the anchorage device to the centroid burst of the bursting force, T, mm burst",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L12",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "D",
+      "canonical": "D",
+      "raw_symbols": [
+        "D"
+      ],
+      "meaning": "effect of service dead load",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L20",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "d_b",
+      "canonical": "d_b",
+      "raw_symbols": [
+        "d",
+        "d_b"
+      ],
+      "meaning": "nominal diameter of bar, wire, or prestressing strand, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L9",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "D_i",
+      "canonical": "D_i",
+      "raw_symbols": [
+        "D",
+        "D_i"
+      ],
+      "meaning": "diagonal compression component of shear flow resistance in concrete, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L21",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "d_p",
+      "canonical": "d_p",
+      "raw_symbols": [
+        "d",
+        "d_p"
+      ],
+      "meaning": "distance from extreme compression fiber to centroid of prestressed reinforcement, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L15",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "d_pile",
+      "canonical": "d_pile",
+      "raw_symbols": [
+        "d",
+        "d_pile"
+      ],
+      "meaning": "diameter of pile at footing base, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L18",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "D_s",
+      "canonical": "D_s",
+      "raw_symbols": [
+        "D",
+        "D_s"
+      ],
+      "meaning": "effect of superimposed dead load",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L24",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "D_u",
+      "canonical": "D_u",
+      "raw_symbols": [
+        "D",
+        "D_u"
+      ],
+      "meaning": "ultimate deformation capacity; the largest deforma- tion at which the hysteresis model is deemed valid given available laboratory data or other substanti- ating evidence (Appendix A)",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L26",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "D_w",
+      "canonical": "D_w",
+      "raw_symbols": [
+        "D",
+        "D_w"
+      ],
+      "meaning": "effect of self-weight dead load of the concrete structural system",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L31",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "δ",
+      "canonical": "delta",
+      "raw_symbols": [
+        "δ"
+      ],
+      "meaning": "moment magnification factor used to reflect effects of member curvature between ends of a compres- sion member",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L993",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "δ_c",
+      "canonical": "delta_c",
+      "raw_symbols": [
+        "δ",
+        "δ_c"
+      ],
+      "meaning": "wall displacement capacity at top of wall, mm AAmmeerriiccaann CCoonnccrreettee IInnssttiittuuttee –– CCooppyyrriigghhtteedd ©© MMaatteerriiaall –– wwwwww..ccoonnccrreettee..oorrgg",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L996",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "E",
+      "canonical": "E",
+      "raw_symbols": [
+        "E"
+      ],
+      "meaning": "expected modulus of elasticity of concrete, MPa E = expected modulus of elasticity of concrete is ce ce (Appendix B) calculated using expected compressive strength of concrete. (Appendix B)",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L59",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "e_anc",
+      "canonical": "e_anc",
+      "raw_symbols": [
+        "e",
+        "e_anc"
+      ],
+      "meaning": "eccentricity of the anchorage device or group of devices with respect to the centroid of the cross section, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L34",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "E_c",
+      "canonical": "E_c",
+      "raw_symbols": [
+        "E",
+        "E_c"
+      ],
+      "meaning": "modulus of elasticity of concrete, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L55",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "E_cb",
+      "canonical": "E_cb",
+      "raw_symbols": [
+        "E",
+        "E_cb"
+      ],
+      "meaning": "modulus of elasticity of beam concrete, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L57",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "E_cs",
+      "canonical": "E_cs",
+      "raw_symbols": [
+        "E",
+        "E_cs"
+      ],
+      "meaning": "modulus of elasticity of slab concrete, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L63",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "E_forces",
+      "canonical": "E_forces",
+      "raw_symbols": [
+        "E",
+        "E_forces"
+      ],
+      "meaning": "effect of horizontal and vertical earthquake-induced",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L53",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "e_h",
+      "canonical": "e_h",
+      "raw_symbols": [
+        "e",
+        "e_h"
+      ],
+      "meaning": "distance from the inner surface of the shaft of a J- or L-bolt to the outer tip of the J- or L-bolt, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L38",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "E_h",
+      "canonical": "E_h",
+      "raw_symbols": [
+        "E",
+        "E_h"
+      ],
+      "meaning": "effect of horizontal earthquake-induced forces",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L65",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "E_mh",
+      "canonical": "E_mh",
+      "raw_symbols": [
+        "E",
+        "E_mh"
+      ],
+      "meaning": "load effect due to the horizontal seismic force including overstrength, Ω, as defined in ASCE/SEI 7 o",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L70",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "E_p",
+      "canonical": "E_p",
+      "raw_symbols": [
+        "E",
+        "E_p"
+      ],
+      "meaning": "modulus of elasticity of prestressing reinforcement, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L74",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "E_s",
+      "canonical": "E_s",
+      "raw_symbols": [
+        "E",
+        "E_s"
+      ],
+      "meaning": "modulus of elasticity of reinforcement and structural steel, excluding prestressing reinforcement, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L77",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "E_c",
+      "canonical": "Ec",
+      "raw_symbols": [
+        "E_c",
+        "Ec",
+        "E_{c}"
+      ],
+      "meaning": "modulus of elasticity of concrete",
+      "unit": "MPa",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "EI",
+      "canonical": "EI",
+      "raw_symbols": [
+        "EI"
+      ],
+      "meaning": "flexural stiffness of member, mm2-N",
+      "unit": "mm2",
+      "source": "ACI318M25_Notation_Extract.txt:L67",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "(EI)_eff",
+      "canonical": "EI_eff",
+      "raw_symbols": [
+        "(EI)",
+        "(EI)_eff"
+      ],
+      "meaning": "effective flexural stiffness of member, mm2-N",
+      "unit": "mm2",
+      "source": "ACI318M25_Notation_Extract.txt:L68",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ",
+      "canonical": "ell",
+      "raw_symbols": [
+        "ℓ"
+      ],
+      "meaning": "compression lap splice length, mm sc",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L374",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_1",
+      "canonical": "ell_1",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_1"
+      ],
+      "meaning": "length of span in direction that moments are being determined, measured center-to-center of supports, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L306",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_a",
+      "canonical": "ell_a",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_a"
+      ],
+      "meaning": "additional embedment length beyond centerline of support or point of inflection, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L312",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_anc",
+      "canonical": "ell_anc",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_anc"
+      ],
+      "meaning": "length along which anchorage of a tie must occur, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L315",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_b",
+      "canonical": "ell_b",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_b"
+      ],
+      "meaning": "width of bearing, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L317",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_be",
+      "canonical": "ell_be",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_be"
+      ],
+      "meaning": "length of boundary element from compression face of member, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L319",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_c",
+      "canonical": "ell_c",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_c"
+      ],
+      "meaning": "length of compression member, measured center- to-center of the joints, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L322",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_d",
+      "canonical": "ell_d",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_d"
+      ],
+      "meaning": "development length in tension of deformed bar, deformed wire, plain and deformed welded wire reinforcement, or pretensioned strand, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L325",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_db",
+      "canonical": "ell_db",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_db"
+      ],
+      "meaning": "debonded length of prestressed reinforcement at end of member, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L330",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_dc",
+      "canonical": "ell_dc",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_dc"
+      ],
+      "meaning": "development length in compression of deformed bars and deformed wire, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L333",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_dh",
+      "canonical": "ell_dh",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_dh"
+      ],
+      "meaning": "development length in tension of deformed bar or deformed wire with a standard hook, measured from outside end of hook, point of tangency, toward critical section, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L336",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_dm",
+      "canonical": "ell_dm",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_dm"
+      ],
+      "meaning": "required development length if bar is not entirely embedded in confined concrete, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L341",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_dt",
+      "canonical": "ell_dt",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_dt"
+      ],
+      "meaning": "development length in tension of headed deformed bar, measured from the bearing face of the head toward the critical section, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L344",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_e",
+      "canonical": "ell_e",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_e"
+      ],
+      "meaning": "load bearing length of anchor for shear, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L348",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_ext",
+      "canonical": "ell_ext",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_ext"
+      ],
+      "meaning": "straight extension at the end of a standard hook, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L350",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_n",
+      "canonical": "ell_n",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_n"
+      ],
+      "meaning": "length of clear span measured face-to-face of supports, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L352",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_o",
+      "canonical": "ell_o",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_o"
+      ],
+      "meaning": "length, measured from joint face along axis of member, over which special transverse reinforce- ment must be provided, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L355",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_p",
+      "canonical": "ell_p",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_p"
+      ],
+      "meaning": "plastic-hinge length for analysis purposes, mm (Appendix A) AAmmeerriiccaann CCoonnccrreettee IInnssttiittuuttee –– CCooppyyrriigghhtteedd ©© MMaatteerriiaall –– wwwwww..ccoonnccrreettee..oorrgg",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L359",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_st",
+      "canonical": "ell_st",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_st"
+      ],
+      "meaning": "tension lap splice length, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L375",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_t",
+      "canonical": "ell_t",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_t"
+      ],
+      "meaning": "span of member under load test, taken as the shorter span for two-way slab systems, mm. Span is the lesser of: (a) distance between centers of supports, and (b) clear distance between supports plus thick- ness h of member. Span for a cantilever shall be taken as twice the distance from face of support to cantilever end",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L377",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_tr",
+      "canonical": "ell_tr",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_tr"
+      ],
+      "meaning": "transfer length of prestressed reinforcement, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L385",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_u",
+      "canonical": "ell_u",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_u"
+      ],
+      "meaning": "unsupported length of column or wall, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L387",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_vh",
+      "canonical": "ell_vh",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_vh"
+      ],
+      "meaning": "distance between points of zero and maximum moment along which horizontal shear is transferred across the interface, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L389",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ℓ_w",
+      "canonical": "ell_w",
+      "raw_symbols": [
+        "ℓ",
+        "ℓ_w"
+      ],
+      "meaning": "length of entire wall, or length of wall segment or wall pier considered in direction of shear force, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L393",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "e′_N",
+      "canonical": "eprime_N",
+      "raw_symbols": [
+        "e′",
+        "e′_N"
+      ],
+      "meaning": "distance between resultant tension load on a group of anchors loaded in tension and the centroid of the group of anchors loaded in tension, mm; e′ is N always positive",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L41",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "e′_V",
+      "canonical": "eprime_V",
+      "raw_symbols": [
+        "e′",
+        "e′_V"
+      ],
+      "meaning": "distance between resultant shear load on a group of anchors loaded in shear in the same direction, and the centroid of the group of anchors loaded in shear in the same direction, mm; e′ is always positive V",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L47",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "E_s",
+      "canonical": "Es",
+      "raw_symbols": [
+        "E_s",
+        "Es",
+        "E_{s}"
+      ],
+      "meaning": "modulus of elasticity of reinforcement and structural steel, excluding prestressing reinforcement",
+      "unit": "MPa",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "f",
+      "canonical": "f",
+      "raw_symbols": [
+        "f"
+      ],
+      "meaning": "expected yield strength for nonprestressed rein- ye forcement, MPa (Appendix A, B)",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L190",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "F",
+      "canonical": "F",
+      "raw_symbols": [
+        "F"
+      ],
+      "meaning": "effect of service load due to fluids with well-defined pressures and maximum heights",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L195",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_ce",
+      "canonical": "f_ce",
+      "raw_symbols": [
+        "f",
+        "f_ce"
+      ],
+      "meaning": "effective compressive strength of the concrete in a strut or a nodal zone, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L83",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_ct",
+      "canonical": "f_ct",
+      "raw_symbols": [
+        "f",
+        "f_ct"
+      ],
+      "meaning": "measured average splitting tensile strength of light- weightconcrete, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L109",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_d",
+      "canonical": "f_d",
+      "raw_symbols": [
+        "f",
+        "f_d"
+      ],
+      "meaning": "stress due to unfactored dead load, at extreme fiber of section where tensile stress is caused by exter- nally applied loads, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L112",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_dc",
+      "canonical": "f_dc",
+      "raw_symbols": [
+        "f",
+        "f_dc"
+      ],
+      "meaning": "decompression stress; stress in the prestressed reinforcement if stress is zero in the concrete at the same level as the centroid of the prestressed reinforcement, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L116",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "F_nn",
+      "canonical": "F_nn",
+      "raw_symbols": [
+        "F",
+        "F_nn"
+      ],
+      "meaning": "nominal strength at face of a nodal zone, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L197",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "F_ns",
+      "canonical": "F_ns",
+      "raw_symbols": [
+        "F",
+        "F_ns"
+      ],
+      "meaning": "nominal strength of a strut, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L199",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "F_nt",
+      "canonical": "F_nt",
+      "raw_symbols": [
+        "F",
+        "F_nt"
+      ],
+      "meaning": "nominal strength of a tie, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L201",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_pc",
+      "canonical": "f_pc",
+      "raw_symbols": [
+        "f",
+        "f_pc"
+      ],
+      "meaning": "compressive stress in concrete, after allowance for all prestress losses, at centroid of cross section resisting externally applied loads or at junction of web and flange where the centroid lies within the flange, MPa. In a composite concrete member, f pc is the resultant compressive stress at centroid of composite section, or at junction of web and flange where the centroid lies within the flange, due to both prestress and moments resisted by precast member acting alone",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L121",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_pe",
+      "canonical": "f_pe",
+      "raw_symbols": [
+        "f",
+        "f_pe"
+      ],
+      "meaning": "compressive stress in concrete due only to effective prestress forces, after allowance for all prestress losses, at extreme fiber of section if tensile stress is caused by externally applied loads, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L133",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_ps",
+      "canonical": "f_ps",
+      "raw_symbols": [
+        "f",
+        "f_ps"
+      ],
+      "meaning": "stress in prestressed reinforcement at nominal flex- ural strength, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L138",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_pu",
+      "canonical": "f_pu",
+      "raw_symbols": [
+        "f",
+        "f_pu"
+      ],
+      "meaning": "specified tensile strength of prestressing reinforce- ment, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L141",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_py",
+      "canonical": "f_py",
+      "raw_symbols": [
+        "f",
+        "f_py"
+      ],
+      "meaning": "specified yield strength of prestressing reinforce- ment, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L144",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_r",
+      "canonical": "f_r",
+      "raw_symbols": [
+        "f",
+        "f_r"
+      ],
+      "meaning": "modulus of rupture of concrete, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L147",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_s",
+      "canonical": "f_s",
+      "raw_symbols": [
+        "f",
+        "f_s"
+      ],
+      "meaning": "tensile stress in reinforcement at service loads, excluding prestressed reinforcement, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L149",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_se",
+      "canonical": "f_se",
+      "raw_symbols": [
+        "f",
+        "f_se"
+      ],
+      "meaning": "effective stress in prestressed reinforcement, after allowance for all prestress losses, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L155",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_si",
+      "canonical": "f_si",
+      "raw_symbols": [
+        "f",
+        "f_si"
+      ],
+      "meaning": "stress in the i-th layer of surface reinforcement, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L158",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_t",
+      "canonical": "f_t",
+      "raw_symbols": [
+        "f",
+        "f_t"
+      ],
+      "meaning": "extreme fiber stress in the precompressed tension zone calculated at service loads using gross section properties after allowance of all prestress losses, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L160",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_u",
+      "canonical": "f_u",
+      "raw_symbols": [
+        "f",
+        "f_u"
+      ],
+      "meaning": "specified tensile strength of nonprestressed reinforcement, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L164",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_ue",
+      "canonical": "f_ue",
+      "raw_symbols": [
+        "f",
+        "f_ue"
+      ],
+      "meaning": "expected tensile strength for nonprestressed reinforcement, MPa (Appendix A, B)",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L167",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "F_un",
+      "canonical": "F_un",
+      "raw_symbols": [
+        "F",
+        "F_un"
+      ],
+      "meaning": "factored force on the face of a node, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L203",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "F_us",
+      "canonical": "F_us",
+      "raw_symbols": [
+        "F",
+        "F_us"
+      ],
+      "meaning": "factored compressive force in a strut, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L205",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "F_ut",
+      "canonical": "F_ut",
+      "raw_symbols": [
+        "F",
+        "F_ut"
+      ],
+      "meaning": "factored tensile force in a tie, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L207",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_uta",
+      "canonical": "f_uta",
+      "raw_symbols": [
+        "f",
+        "f_uta"
+      ],
+      "meaning": "specified tensile strength of anchor steel, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L170",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_y",
+      "canonical": "f_y",
+      "raw_symbols": [
+        "f",
+        "f_y"
+      ],
+      "meaning": "specified yield strength for nonprestressed reinforcement, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L172",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_ya",
+      "canonical": "f_ya",
+      "raw_symbols": [
+        "f",
+        "f_ya"
+      ],
+      "meaning": "specified yield strength of anchor steel, MPa AAmmeerriiccaann CCoonnccrreettee IInnssttiittuuttee –– CCooppyyrriigghhtteedd ©© MMaatteerriiaall –– wwwwww..ccoonnccrreettee..oorrgg ---,,,,`,,``-,,,,`,,``-`,``,`,,`,,```````,,,```,``--",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L175",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_yt",
+      "canonical": "f_yt",
+      "raw_symbols": [
+        "f",
+        "f_yt"
+      ],
+      "meaning": "specified yield strength of transverse reinforce- ment, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L192",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f'_c",
+      "canonical": "fc",
+      "raw_symbols": [
+        "f'_c",
+        "f’c",
+        "f′c",
+        "f c ′_ _",
+        "f_{c}'",
+        "f'_{c}"
+      ],
+      "meaning": "specified compressive strength of concrete",
+      "unit": "MPa",
+      "source": "manual cleanup from OCR notation extract",
+      "confidence": "manual"
+    },
+    {
+      "display": "fc′_",
+      "canonical": "fcprime",
+      "raw_symbols": [
+        "f c ′_ _",
+        "fc′_"
+      ],
+      "meaning": "specified compressive strength of concrete, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L80",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f′_ce",
+      "canonical": "fprime_ce",
+      "raw_symbols": [
+        "f ′",
+        "f′_ce"
+      ],
+      "meaning": "expected compressive strength of concrete, MPa (Appendix A, B) AAmmeerriiccaann CCoonnccrreettee IInnssttiittuuttee –– CCooppyyrriigghhtteedd ©© MMaatteerriiaall –– wwwwww..ccoonnccrreettee..oorrgg 20 ACI CODE-318-25: BUILDING CODE FOR STRUCTURAL CONCRETE—CODE REQUIREMENTS AND COMMENTARY",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L86",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f′_ci",
+      "canonical": "fprime_ci",
+      "raw_symbols": [
+        "f′",
+        "f′_ci"
+      ],
+      "meaning": "specified compressive strength of concrete at __ transfer of prestress, MPa √ f c ′ i",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L100",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f′_s",
+      "canonical": "fprime_s",
+      "raw_symbols": [
+        "f′",
+        "f′_s"
+      ],
+      "meaning": "compressive stress in reinforcement under factored loads, excluding prestressed reinforcement, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L152",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "f_y",
+      "canonical": "fy",
+      "raw_symbols": [
+        "f_y",
+        "fy",
+        "f = ... y",
+        "f_{y}"
+      ],
+      "meaning": "specified yield strength for nonprestressed reinforcement",
+      "unit": "MPa",
+      "source": "manual cleanup from OCR notation extract",
+      "confidence": "manual"
+    },
+    {
+      "display": "γ",
+      "canonical": "gamma",
+      "raw_symbols": [
+        "γ"
+      ],
+      "meaning": "factor used to determine the fraction of M trans- v sc ferred by eccentricity of shear at slab-column connections",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L989",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "γ_p",
+      "canonical": "gamma_p",
+      "raw_symbols": [
+        "γ",
+        "γ_p"
+      ],
+      "meaning": "factor used for type of prestressing reinforcement",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L984",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "γ_s",
+      "canonical": "gamma_s",
+      "raw_symbols": [
+        "γ",
+        "γ_s"
+      ],
+      "meaning": "factor used to determine the portion of reinforce- ment located in center band of footing",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L986",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h",
+      "canonical": "h",
+      "raw_symbols": [
+        "h"
+      ],
+      "meaning": "effective embedment depth of shear lug, mm ef,sl",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L226",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "H",
+      "canonical": "H",
+      "raw_symbols": [
+        "H"
+      ],
+      "meaning": "effect of service load due to lateral earth pressure, ground water pressure, or pressure of bulk mate- rials, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L254",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h_a",
+      "canonical": "h_a",
+      "raw_symbols": [
+        "h",
+        "h_a"
+      ],
+      "meaning": "thickness of member in which an anchor is located, measured parallel to anchor axis, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L210",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h_anc",
+      "canonical": "h_anc",
+      "raw_symbols": [
+        "h",
+        "h_anc"
+      ],
+      "meaning": "dimension of anchorage device or single group of closely spaced devices in the direction of bursting being considered, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L213",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h_ef",
+      "canonical": "h_ef",
+      "raw_symbols": [
+        "h",
+        "h_ef"
+      ],
+      "meaning": "effective embedment depth of anchor or reinforcing bar, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L223",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h_n",
+      "canonical": "h_n",
+      "raw_symbols": [
+        "h",
+        "h_n"
+      ],
+      "meaning": "structural height from the base to the highest level of the seismic-force-resisting system of the struc- ture, ft, where the base is the level at which the horizontal earthquake ground motions are consid- ered to be imparted to the structure",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L228",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h_sl",
+      "canonical": "h_sl",
+      "raw_symbols": [
+        "h",
+        "h_sl"
+      ],
+      "meaning": "embedment depth of shear lug, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L234",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h_sx",
+      "canonical": "h_sx",
+      "raw_symbols": [
+        "h",
+        "h_sx"
+      ],
+      "meaning": "story height for story x, mm (Appendix A, B)",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L236",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h_u",
+      "canonical": "h_u",
+      "raw_symbols": [
+        "h",
+        "h_u"
+      ],
+      "meaning": "laterally unsupported height at extreme compres- sion fiber of wall or wall pier, mm, equivalent to ℓ u for compression members",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L238",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h_w",
+      "canonical": "h_w",
+      "raw_symbols": [
+        "h",
+        "h_w"
+      ],
+      "meaning": "height of entire wall from base to top, or clear height of wall segment or wall pier considered, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L243",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h_wcs",
+      "canonical": "h_wcs",
+      "raw_symbols": [
+        "h",
+        "h_wcs"
+      ],
+      "meaning": "height of entire structural wall above the critical section for flexural and axial loads, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L246",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h_x",
+      "canonical": "h_x",
+      "raw_symbols": [
+        "h",
+        "h_x"
+      ],
+      "meaning": "maximum center-to-center spacing of longitudinal bars laterally supported by corners of crossties or hoop legs around the perimeter of a column or wall boundary element, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L249",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "h′",
+      "canonical": "hprime",
+      "raw_symbols": [
+        "h′"
+      ],
+      "meaning": "limiting value of h where anchors are located less ef ef than 1.5h from three or more edges, mm; refer to ef Fig. R17.6.2.1.2.",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L218",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "I_b",
+      "canonical": "I_b",
+      "raw_symbols": [
+        "I",
+        "I_b"
+      ],
+      "meaning": "moment of inertia of gross section of beam about centroidal axis, mm4",
+      "unit": "mm4",
+      "source": "ACI318M25_Notation_Extract.txt:L259",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "I_cr",
+      "canonical": "I_cr",
+      "raw_symbols": [
+        "I",
+        "I_cr"
+      ],
+      "meaning": "moment of inertia of cracked section transformed to concrete, mm4",
+      "unit": "mm4",
+      "source": "ACI318M25_Notation_Extract.txt:L262",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "I_e",
+      "canonical": "I_e",
+      "raw_symbols": [
+        "I",
+        "I_e"
+      ],
+      "meaning": "effective moment of inertia for calculation of deflection, mm4",
+      "unit": "mm4",
+      "source": "ACI318M25_Notation_Extract.txt:L265",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "I_g",
+      "canonical": "I_g",
+      "raw_symbols": [
+        "I",
+        "I_g"
+      ],
+      "meaning": "moment of inertia of gross concrete section about centroidal axis, neglecting reinforcement, mm4 AAmmeerriiccaann CCoonnccrreettee IInnssttiittuuttee –– CCooppyyrriigghhtteedd ©© MMaatteerriiaall –– wwwwww..ccoonnccrreettee..oorrgg 22 ACI CODE-318-25: BUILDING CODE FOR STRUCTURAL CONCRETE—CODE REQUIREMENTS AND COMMENTARY",
+      "unit": "mm4",
+      "source": "ACI318M25_Notation_Extract.txt:L268",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "I_mm4",
+      "canonical": "I_mm4",
+      "raw_symbols": [
+        "I",
+        "I_mm4"
+      ],
+      "meaning": "moment of inertia of section about centroidal axis,",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L257",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "I_s",
+      "canonical": "I_s",
+      "raw_symbols": [
+        "I",
+        "I_s"
+      ],
+      "meaning": "moment of inertia of gross section of slab about centroidal axis, mm4",
+      "unit": "mm4",
+      "source": "ACI318M25_Notation_Extract.txt:L278",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "I_se",
+      "canonical": "I_se",
+      "raw_symbols": [
+        "I",
+        "I_se"
+      ],
+      "meaning": "moment of inertia of reinforcement about centroidal axis of member cross section, mm4",
+      "unit": "mm4",
+      "source": "ACI318M25_Notation_Extract.txt:L281",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "k",
+      "canonical": "k",
+      "raw_symbols": [
+        "k"
+      ],
+      "meaning": "effective length factor for compression members",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L284",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "K_05",
+      "canonical": "K_05",
+      "raw_symbols": [
+        "K",
+        "K_05"
+      ],
+      "meaning": "coefficient associated with the 5 percent fractile",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L294",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "k_c",
+      "canonical": "k_c",
+      "raw_symbols": [
+        "k",
+        "k_c"
+      ],
+      "meaning": "coefficient for basic concrete breakout strength in tension",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L285",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "k_cp",
+      "canonical": "k_cp",
+      "raw_symbols": [
+        "k",
+        "k_cp"
+      ],
+      "meaning": "coefficient for pryout strength",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L288",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "k_f",
+      "canonical": "k_f",
+      "raw_symbols": [
+        "k",
+        "k_f"
+      ],
+      "meaning": "concrete strength factor",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L290",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "k_n",
+      "canonical": "k_n",
+      "raw_symbols": [
+        "k",
+        "k_n"
+      ],
+      "meaning": "confinement effectiveness factor",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L292",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "K_t",
+      "canonical": "K_t",
+      "raw_symbols": [
+        "K",
+        "K_t"
+      ],
+      "meaning": "torsional stiffness of member; moment per unit rotation",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L296",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "K_tr",
+      "canonical": "K_tr",
+      "raw_symbols": [
+        "K",
+        "K_tr"
+      ],
+      "meaning": "transverse reinforcement index, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L299",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "L",
+      "canonical": "L",
+      "raw_symbols": [
+        "L"
+      ],
+      "meaning": "effect of service live load",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L301",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "L_r",
+      "canonical": "L_r",
+      "raw_symbols": [
+        "L",
+        "L_r"
+      ],
+      "meaning": "effect of service roof live load",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L302",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "λ",
+      "canonical": "lambda",
+      "raw_symbols": [
+        "λ",
+        "\\lambda",
+        "lambda"
+      ],
+      "meaning": "modification factor reflecting reduced mechanical properties of lightweight concrete",
+      "unit": "dimensionless",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "M",
+      "canonical": "M",
+      "raw_symbols": [
+        "M"
+      ],
+      "meaning": "minimum value of M, mm-N 2,min 2",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L420",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_1",
+      "canonical": "M_1",
+      "raw_symbols": [
+        "M",
+        "M_1"
+      ],
+      "meaning": "lesser factored end moment on a compression member, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L397",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_1ns",
+      "canonical": "M_1ns",
+      "raw_symbols": [
+        "M",
+        "M_1ns"
+      ],
+      "meaning": "factored end moment on a compression member at the end at which M acts, due to loads that cause no 1 appreciable sidesway, calculated using a first-order elastic frame analysis, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L400",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_1s",
+      "canonical": "M_1s",
+      "raw_symbols": [
+        "M",
+        "M_1s"
+      ],
+      "meaning": "factored end moment on compression member at the end at which M acts, due to loads that cause 1 appreciable sidesway, calculated using a first-order elastic frame analysis, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L406",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_2",
+      "canonical": "M_2",
+      "raw_symbols": [
+        "M",
+        "M_2"
+      ],
+      "meaning": "greater factored end moment on a compression member. If transverse loading occurs between supports, M is taken as the largest moment occur- ring in member. Value of M is always positive, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L412",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_2ns",
+      "canonical": "M_2ns",
+      "raw_symbols": [
+        "M",
+        "M_2ns"
+      ],
+      "meaning": "factored end moment on compression member at the end at which M acts, due to loads that cause no appreciable sidesway, calculated using a first-order elastic frame analysis, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L422",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_2s",
+      "canonical": "M_2s",
+      "raw_symbols": [
+        "M",
+        "M_2s"
+      ],
+      "meaning": "factored end moment on compression member at the end at which M acts, due to loads that cause appreciable sidesway, calculated using a first-order elastic frame analysis, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L428",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_a",
+      "canonical": "M_a",
+      "raw_symbols": [
+        "M",
+        "M_a"
+      ],
+      "meaning": "maximum moment in member due to service loads at stage deflection is calculated, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L434",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_c",
+      "canonical": "M_c",
+      "raw_symbols": [
+        "M",
+        "M_c"
+      ],
+      "meaning": "factored moment amplified for the effects of member curvature used for design of compression member, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L437",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_cr",
+      "canonical": "M_cr",
+      "raw_symbols": [
+        "M",
+        "M_cr"
+      ],
+      "meaning": "cracking moment, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L441",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_cre",
+      "canonical": "M_cre",
+      "raw_symbols": [
+        "M",
+        "M_cre"
+      ],
+      "meaning": "moment causing flexural cracking at section due to externally applied loads, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L443",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_d",
+      "canonical": "M_d",
+      "raw_symbols": [
+        "M",
+        "M_d"
+      ],
+      "meaning": "moment due to unfactored dead load, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L446",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_max",
+      "canonical": "M_max",
+      "raw_symbols": [
+        "M",
+        "M_max"
+      ],
+      "meaning": "maximum factored moment at section due to exter- nally applied loads, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L448",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_n",
+      "canonical": "M_n",
+      "raw_symbols": [
+        "M",
+        "M_n"
+      ],
+      "meaning": "nominal flexural strength at section, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L451",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_nb",
+      "canonical": "M_nb",
+      "raw_symbols": [
+        "M",
+        "M_nb"
+      ],
+      "meaning": "nominal flexural strength of beam including slab where in tension, framing into joint, mm-N AAmmeerriiccaann CCoonnccrreettee IInnssttiittuuttee –– CCooppyyrriigghhtteedd ©© MMaatteerriiaall –– wwwwww..ccoonnccrreettee..oorrgg ---,,,,`,,``-,,,,`,,``-`,``,`,,`,,```````,,,```,``-- 24 ACI CODE-318-25: BUILDING CODE FOR STRUCTURAL CONCRETE—CODE REQUIREMENTS AND COMMENTARY",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L453",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_nc",
+      "canonical": "M_nc",
+      "raw_symbols": [
+        "M",
+        "M_nc"
+      ],
+      "meaning": "nominal flexural strength of column framing into joint, calculated for factored axial force, consis- tent with the direction of lateral forces considered, resulting in lowest flexural strength, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L464",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_ne",
+      "canonical": "M_ne",
+      "raw_symbols": [
+        "M",
+        "M_ne"
+      ],
+      "meaning": "flexural strength at section, determined using expected material strengths, mm-N (Appendix B)",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L469",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_pr",
+      "canonical": "M_pr",
+      "raw_symbols": [
+        "M",
+        "M_pr"
+      ],
+      "meaning": "probable flexural strength of members, with or without axial load, determined using the proper- ties of the member at joint faces assuming a tensile stress in the longitudinal bars of at least 1.25f and y a strength reduction factor ϕ of 1.0, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L472",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_sa",
+      "canonical": "M_sa",
+      "raw_symbols": [
+        "M",
+        "M_sa"
+      ],
+      "meaning": "maximum moment in wall due to service loads, excluding PΔ effects, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L479",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_sc",
+      "canonical": "M_sc",
+      "raw_symbols": [
+        "M",
+        "M_sc"
+      ],
+      "meaning": "factored slab moment that is resisted by the column at a joint, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L482",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_u",
+      "canonical": "M_u",
+      "raw_symbols": [
+        "M",
+        "M_u"
+      ],
+      "meaning": "factored moment at section, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L485",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_ua",
+      "canonical": "M_ua",
+      "raw_symbols": [
+        "M",
+        "M_ua"
+      ],
+      "meaning": "moment at midheight of wall due to factored lateral and eccentric vertical loads, not including PΔ effects, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L487",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "M_n",
+      "canonical": "Mn",
+      "raw_symbols": [
+        "M_n",
+        "Mn",
+        "M_{n}"
+      ],
+      "meaning": "nominal flexural strength at section",
+      "unit": "N*mm",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "M_u",
+      "canonical": "Mu",
+      "raw_symbols": [
+        "M_u",
+        "Mu",
+        "M_{u}"
+      ],
+      "meaning": "factored moment at section",
+      "unit": "N*mm",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "n",
+      "canonical": "n",
+      "raw_symbols": [
+        "n"
+      ],
+      "meaning": "number of items, such as, bars, wires, monostrand anchorage devices, or anchors",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L491",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N",
+      "canonical": "N",
+      "raw_symbols": [
+        "N"
+      ],
+      "meaning": "maximum restraint force that can be transmitted uc,max through the load path of a bearing connection multiplied by the load factor used for live loads in combinations with other factored load effects",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L597",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_a",
+      "canonical": "N_a",
+      "raw_symbols": [
+        "N",
+        "N_a"
+      ],
+      "meaning": "nominal bond strength in tension of a single adhe- sive anchor, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L503",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_ag",
+      "canonical": "N_ag",
+      "raw_symbols": [
+        "N",
+        "N_ag"
+      ],
+      "meaning": "nominal bond strength in tension of a group of adhesive anchors, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L506",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_b",
+      "canonical": "N_b",
+      "raw_symbols": [
+        "N",
+        "N_b"
+      ],
+      "meaning": "basic concrete breakout strength in tension of a single anchor in cracked concrete, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L509",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_ba",
+      "canonical": "N_ba",
+      "raw_symbols": [
+        "N",
+        "N_ba"
+      ],
+      "meaning": "basic bond strength in tension of a single adhesive anchor, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L512",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_c",
+      "canonical": "N_c",
+      "raw_symbols": [
+        "N",
+        "N_c"
+      ],
+      "meaning": "resultant tensile force acting on the portion of the concrete cross section that is subjected t-o-` `,t`e``n,,s,`i`l`e`` ``,,`,,`,``,`-``,,`,,,,-``,,`,,,,--- stresses due to the combined effects of service loads and effective prestress, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L515",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_cb",
+      "canonical": "N_cb",
+      "raw_symbols": [
+        "N",
+        "N_cb"
+      ],
+      "meaning": "nominal concrete breakout strength in tension of a single anchor, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L520",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_cbg",
+      "canonical": "N_cbg",
+      "raw_symbols": [
+        "N",
+        "N_cbg"
+      ],
+      "meaning": "nominal concrete breakout strength in tension of a group of anchors, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L523",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_cp",
+      "canonical": "N_cp",
+      "raw_symbols": [
+        "N",
+        "N_cp"
+      ],
+      "meaning": "basic concrete pryout strength of a single anchor, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L526",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_cpg",
+      "canonical": "N_cpg",
+      "raw_symbols": [
+        "N",
+        "N_cpg"
+      ],
+      "meaning": "basic concrete pryout strength of a group of anchors, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L528",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "n_ℓ",
+      "canonical": "n_ell",
+      "raw_symbols": [
+        "n",
+        "n_ℓ"
+      ],
+      "meaning": "number of longitudinal bars around the perimeter of a column core with rectilinear hoops that are later- ally supported by the corner of hoops or by seismic hooks. A bundle of bars is counted as a single bar",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L493",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_i",
+      "canonical": "N_i",
+      "raw_symbols": [
+        "N",
+        "N_i"
+      ],
+      "meaning": "axial tension component of shear flow resistance in longitudinal reinforcement, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L530",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_n",
+      "canonical": "N_n",
+      "raw_symbols": [
+        "N",
+        "N_n"
+      ],
+      "meaning": "nominal strength in tension, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L533",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_pn",
+      "canonical": "N_pn",
+      "raw_symbols": [
+        "N",
+        "N_pn"
+      ],
+      "meaning": "nominal pullout strength in tension of a single anchor, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L557",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_rg",
+      "canonical": "N_rg",
+      "raw_symbols": [
+        "N",
+        "N_rg"
+      ],
+      "meaning": "nominal concrete breakout strength of reinforcing bar group, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L560",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "n_s",
+      "canonical": "n_s",
+      "raw_symbols": [
+        "n",
+        "n_s"
+      ],
+      "meaning": "number of stories above the critical section",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L498",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_sa",
+      "canonical": "N_sa",
+      "raw_symbols": [
+        "N",
+        "N_sa"
+      ],
+      "meaning": "nominal strength of a single anchor or individual anchor in a group of anchors in tension as governed by the steel strength, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L563",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_sb",
+      "canonical": "N_sb",
+      "raw_symbols": [
+        "N",
+        "N_sb"
+      ],
+      "meaning": "side-face blowout strength of a single anchor, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L567",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_sbg",
+      "canonical": "N_sbg",
+      "raw_symbols": [
+        "N",
+        "N_sbg"
+      ],
+      "meaning": "side-face blowout strength of a group of anchors, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L569",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_srg",
+      "canonical": "N_srg",
+      "raw_symbols": [
+        "N",
+        "N_srg"
+      ],
+      "meaning": "contribution of parallel reinforcement to the nominal breakout strength of a reinforcing bar group, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L571",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "n_t",
+      "canonical": "n_t",
+      "raw_symbols": [
+        "n",
+        "n_t"
+      ],
+      "meaning": "number of threads per millimeter",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L500",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_u",
+      "canonical": "N_u",
+      "raw_symbols": [
+        "N",
+        "N_u"
+      ],
+      "meaning": "factored axial force normal to cross section occur- ring simultaneously with V or T; to be taken as u u positive for compression and negative for tension, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L575",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_ua",
+      "canonical": "N_ua",
+      "raw_symbols": [
+        "N",
+        "N_ua"
+      ],
+      "meaning": "factored tensile force applied to anchor or indi- vidual anchor in a group of anchors, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L581",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "N_uc",
+      "canonical": "N_uc",
+      "raw_symbols": [
+        "N",
+        "N_uc"
+      ],
+      "meaning": "factored restraint force applied to a bearing connec- tion acting perpendicular to and simultaneously with V, to be taken as positive for tension, N u",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L592",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "p",
+      "canonical": "p",
+      "raw_symbols": [
+        "p"
+      ],
+      "meaning": "perimeter of area A, mm o o",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L607",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "P",
+      "canonical": "P",
+      "raw_symbols": [
+        "P",
+        "PΔ"
+      ],
+      "meaning": "secondary moment due to lateral deflection, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L652",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "P_a",
+      "canonical": "P_a",
+      "raw_symbols": [
+        "P",
+        "P_a"
+      ],
+      "meaning": "maximum allowable compressive strength of a deep foundation member, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L609",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "P_c",
+      "canonical": "P_c",
+      "raw_symbols": [
+        "P",
+        "P_c"
+      ],
+      "meaning": "critical buckling load, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L612",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "p_cp",
+      "canonical": "p_cp",
+      "raw_symbols": [
+        "p",
+        "p_cp"
+      ],
+      "meaning": "outside perimeter of concrete cross section, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L602",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "p_h",
+      "canonical": "p_h",
+      "raw_symbols": [
+        "p",
+        "p_h"
+      ],
+      "meaning": "perimeter of centerline of outermost closed trans- verse torsional reinforcement, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L604",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "P_n",
+      "canonical": "P_n",
+      "raw_symbols": [
+        "P",
+        "P_n"
+      ],
+      "meaning": "nominal axial compressive strength of member, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L614",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "P_ne",
+      "canonical": "P_ne",
+      "raw_symbols": [
+        "P",
+        "P_ne"
+      ],
+      "meaning": "axial compressive strength of member, determined using expected material strengths, N (Appendix B)",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L616",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "P_nt",
+      "canonical": "P_nt",
+      "raw_symbols": [
+        "P",
+        "P_nt"
+      ],
+      "meaning": "nominal axial tensile strength of member, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L629",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "P_nte",
+      "canonical": "P_nte",
+      "raw_symbols": [
+        "P",
+        "P_nte"
+      ],
+      "meaning": "axial tensile strength of member, determined using expected material strengths, N (Appendix B)",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L625",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "P_o",
+      "canonical": "P_o",
+      "raw_symbols": [
+        "P",
+        "P_o"
+      ],
+      "meaning": "nominal axial strength at zero eccentricity, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L633",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "P_pu",
+      "canonical": "P_pu",
+      "raw_symbols": [
+        "P",
+        "P_pu"
+      ],
+      "meaning": "factored prestressing force at anchorage device, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L635",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "P_s",
+      "canonical": "P_s",
+      "raw_symbols": [
+        "P",
+        "P_s"
+      ],
+      "meaning": "unfactored axial load at the design, midheight section including effects of self-weight, N AAmmeerriiccaann CCoonnccrreettee IInnssttiittuuttee –– CCooppyyrriigghhtteedd ©© MMaatteerriiaall –– wwwwww..ccoonnccrreettee..oorrgg 26 ACI CODE-318-25: BUILDING CODE FOR STRUCTURAL CONCRETE—CODE REQUIREMENTS AND COMMENTARY",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L637",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "P_u",
+      "canonical": "P_u",
+      "raw_symbols": [
+        "P",
+        "P_u"
+      ],
+      "meaning": "factored axial force; to be taken as positive for compression and negative for tension, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L647",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "Pδ",
+      "canonical": "Pdelta",
+      "raw_symbols": [
+        "Pδ"
+      ],
+      "meaning": "secondary moment due to individual member slen- derness, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L650",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "φ",
+      "canonical": "phi",
+      "raw_symbols": [
+        "φ",
+        "\\phi",
+        "ϕ",
+        "phi"
+      ],
+      "meaning": "strength reduction factor",
+      "unit": "dimensionless",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "P_n",
+      "canonical": "Pn",
+      "raw_symbols": [
+        "P_n",
+        "Pn",
+        "P_{n}"
+      ],
+      "meaning": "nominal axial compressive strength of member",
+      "unit": "N",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "P_o",
+      "canonical": "Po",
+      "raw_symbols": [
+        "P_o",
+        "Po",
+        "P_{o}"
+      ],
+      "meaning": "nominal axial strength at zero eccentricity",
+      "unit": "N",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "P_u",
+      "canonical": "Pu",
+      "raw_symbols": [
+        "P_u",
+        "Pu",
+        "P_{u}"
+      ],
+      "meaning": "factored axial force; positive for compression and negative for tension",
+      "unit": "N",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "q",
+      "canonical": "q",
+      "raw_symbols": [
+        "q"
+      ],
+      "meaning": "shear flow, N/mm",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L653",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "Q",
+      "canonical": "Q",
+      "raw_symbols": [
+        "Q"
+      ],
+      "meaning": "stability index for a story",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L656",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "q_u",
+      "canonical": "q_u",
+      "raw_symbols": [
+        "q",
+        "q_u"
+      ],
+      "meaning": "factored load per unit area, kg/m2",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L654",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "r",
+      "canonical": "r",
+      "raw_symbols": [
+        "r"
+      ],
+      "meaning": "radius of gyration of cross section, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L657",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "R",
+      "canonical": "R",
+      "raw_symbols": [
+        "R"
+      ],
+      "meaning": "expected strength of reinforced concrete member ne,w using f ′ and f (Appendix B) ce ye",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L665",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "r_b",
+      "canonical": "r_b",
+      "raw_symbols": [
+        "r",
+        "r_b"
+      ],
+      "meaning": "bend radius at the inside of a bar, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L658",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "R_n",
+      "canonical": "R_n",
+      "raw_symbols": [
+        "R",
+        "R_n"
+      ],
+      "meaning": "nominal strength (Appendix B)",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L661",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "R_ne",
+      "canonical": "R_ne",
+      "raw_symbols": [
+        "R",
+        "R_ne"
+      ],
+      "meaning": "expected yield strength (Appendix A)",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L663",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "ρ",
+      "canonical": "rho",
+      "raw_symbols": [
+        "ρ",
+        "\\rho",
+        "rho"
+      ],
+      "meaning": "ratio of reinforcement area to gross concrete area or effective concrete area, depending on context",
+      "unit": "dimensionless",
+      "source": "common ACI notation",
+      "confidence": "manual"
+    },
+    {
+      "display": "s",
+      "canonical": "s",
+      "raw_symbols": [
+        "s"
+      ],
+      "meaning": "center-to-center spacing of items, such as longi- tudinal reinforcement, transverse reinforcement, tendons, or anchors, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L669",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "S",
+      "canonical": "S",
+      "raw_symbols": [
+        "S"
+      ],
+      "meaning": "yield strength of connection, based on f of the y y connected part, for moment, shear, torsion, or axial force, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L715",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "s_2",
+      "canonical": "s_2",
+      "raw_symbols": [
+        "s",
+        "s_2"
+      ],
+      "meaning": "center-to-center spacing of longitudinal shear or torsional reinforcement, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L672",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "S_DS",
+      "canonical": "S_DS",
+      "raw_symbols": [
+        "S",
+        "S_DS"
+      ],
+      "meaning": "5% damped, spectral response acceleration param- eter at short periods determined in accordance with the general building code",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L700",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "S_e",
+      "canonical": "S_e",
+      "raw_symbols": [
+        "S",
+        "S_e"
+      ],
+      "meaning": "moment, shear, or axial force at connection corre- sponding to development of probable strength at intended yield locations, based on the governing mechanism of inelastic lateral deformation, consid- ering both gravity and earthquake effects",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L704",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "s_ℓd",
+      "canonical": "s_elld",
+      "raw_symbols": [
+        "s",
+        "s_ℓd"
+      ],
+      "meaning": "center-to-center spacing of longitudinal distrib- uted reinforcement measured over the height of the member, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L678",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "s_i",
+      "canonical": "s_i",
+      "raw_symbols": [
+        "s",
+        "s_i"
+      ],
+      "meaning": "center-to-center spacing of reinforcement in the i-th direction adjacent to the surface of the member, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L675",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "S_m",
+      "canonical": "S_m",
+      "raw_symbols": [
+        "S",
+        "S_m"
+      ],
+      "meaning": "elastic section modulus, mm3",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L710",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "S_n",
+      "canonical": "S_n",
+      "raw_symbols": [
+        "S",
+        "S_n"
+      ],
+      "meaning": "nominal moment, shear, axial, torsion, or bearing strength",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L712",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "s_o",
+      "canonical": "s_o",
+      "raw_symbols": [
+        "s",
+        "s_o"
+      ],
+      "meaning": "center-to-center spacing of transverse reinforce- ment within the length ℓ, mm o",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L682",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "s_s",
+      "canonical": "s_s",
+      "raw_symbols": [
+        "s",
+        "s_s"
+      ],
+      "meaning": "sample standard deviation, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L686",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "s_td",
+      "canonical": "s_td",
+      "raw_symbols": [
+        "s",
+        "s_td"
+      ],
+      "meaning": "center-to-center spacing of transverse distributed reinforcement measured in the longitudinal direc- tion of the member, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L688",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "s_w",
+      "canonical": "s_w",
+      "raw_symbols": [
+        "s",
+        "s_w"
+      ],
+      "meaning": "clear distance between adjacent webs, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L692",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "s_wd",
+      "canonical": "s_wd",
+      "raw_symbols": [
+        "s",
+        "s_wd"
+      ],
+      "meaning": "center-to-center spacing of curtains or planes of longitudinal or transverse distributed reinforce- ment measured across the width or thickness of the member, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L694",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "sqrt(f'_c)",
+      "canonical": "sqrt_fc",
+      "raw_symbols": [
+        "√ f'_c",
+        "sqrt(f'_c)",
+        "\\sqrt{f'_c}",
+        "√ f c ′"
+      ],
+      "meaning": "square root of specified compressive strength of concrete",
+      "unit": "MPa",
+      "source": "manual cleanup from OCR notation extract",
+      "confidence": "manual"
+    },
+    {
+      "display": "√fc′",
+      "canonical": "sqrt_fcprime",
+      "raw_symbols": [
+        "√ f c ′",
+        "√fc′"
+      ],
+      "meaning": "s-q-`u`,a``r`,e,, `r``o``o``t,,`o,,f`, `s`,p`-e``c,,i`fi,,e,,d-` `,c,`o,,m,,-p--ressive strength of concrete, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L81",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "√f′_ce",
+      "canonical": "sqrt_fprime_ce",
+      "raw_symbols": [
+        "√ f ′",
+        "√f′_ce"
+      ],
+      "meaning": "square root of expected compressive strength of concrete, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L97",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "t",
+      "canonical": "t",
+      "raw_symbols": [
+        "t"
+      ],
+      "meaning": "thickness of shear lug, mm sl",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L737",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "T",
+      "canonical": "T",
+      "raw_symbols": [
+        "T"
+      ],
+      "meaning": "cumulative effects of service temperature, creep, T = tension force acting on a nodal zone in a strut-and- shrinkage, differential settlement, and shrinkage tie model, N (T is also used to define the cumulative compensating concrete effects of service temperature, creep, shrinkage, differential settlement, and shrinkage-compen- sating concrete in the load combinations defined in 5.3.6)",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L738",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "T_burst",
+      "canonical": "T_burst",
+      "raw_symbols": [
+        "T",
+        "T_burst"
+      ],
+      "meaning": "tensile force in general zone acting ahead of the anchorage device caused by spreading of the anchorage force, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L744",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "t_cf",
+      "canonical": "t_cf",
+      "raw_symbols": [
+        "t",
+        "t_cf"
+      ],
+      "meaning": "effective compression flange thickness, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L720",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "T_cr",
+      "canonical": "T_cr",
+      "raw_symbols": [
+        "T",
+        "T_cr"
+      ],
+      "meaning": "cracking torsional moment, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L748",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "t_f",
+      "canonical": "t_f",
+      "raw_symbols": [
+        "t",
+        "t_f"
+      ],
+      "meaning": "thickness of flange, mm AAmmeerriiccaann CCoonnccrreettee IInnssttiittuuttee –– CCooppyyrriigghhtteedd ©© MMaatteerriiaall –– wwwwww..ccoonnccrreettee..oorrgg ---,,,,`,,``-,,,,`,,``-`,``,`,,`,,```````,,,```,``--",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L722",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "T_n",
+      "canonical": "T_n",
+      "raw_symbols": [
+        "T",
+        "T_n"
+      ],
+      "meaning": "nominal torsional moment strength, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L750",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "T_t",
+      "canonical": "T_t",
+      "raw_symbols": [
+        "T",
+        "T_t"
+      ],
+      "meaning": "total test load, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L752",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "T_th",
+      "canonical": "T_th",
+      "raw_symbols": [
+        "T",
+        "T_th"
+      ],
+      "meaning": "threshold torsional moment, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L754",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "T_u",
+      "canonical": "T_u",
+      "raw_symbols": [
+        "T",
+        "T_u"
+      ],
+      "meaning": "factored torsional moment at section, mm-N",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L756",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "U",
+      "canonical": "U",
+      "raw_symbols": [
+        "U"
+      ],
+      "meaning": "strength of a member or cross section required to resist factored loads or related internal moments and forces in such combinations as stipulated in this Code",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L758",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V",
+      "canonical": "V",
+      "raw_symbols": [
+        "V"
+      ],
+      "meaning": "factored shear force from load combinations V = Refer to 5.3.1(e) and (g) uEh uEh including primary load E, considering only hori- zontal earthquake load effect E h",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L879",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_b",
+      "canonical": "V_b",
+      "raw_symbols": [
+        "V",
+        "V_b"
+      ],
+      "meaning": "basic concrete breakout strength in shear of a single anchor in cracked concrete, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L791",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "v_c",
+      "canonical": "v_c",
+      "raw_symbols": [
+        "v",
+        "v_c"
+      ],
+      "meaning": "stress corresponding to nominal two-way shear strength provided by concrete, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L762",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_c",
+      "canonical": "V_c",
+      "raw_symbols": [
+        "V",
+        "V_c"
+      ],
+      "meaning": "nominal shear strength provided by concrete, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L797",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_cb",
+      "canonical": "V_cb",
+      "raw_symbols": [
+        "V",
+        "V_cb"
+      ],
+      "meaning": "nominal concrete breakout strength in shear of a single anchor, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L799",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_cbg",
+      "canonical": "V_cbg",
+      "raw_symbols": [
+        "V",
+        "V_cbg"
+      ],
+      "meaning": "nominal concrete breakout strength in shear of a group of anchors, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L805",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_ci",
+      "canonical": "V_ci",
+      "raw_symbols": [
+        "V",
+        "V_ci"
+      ],
+      "meaning": "nominal shear strength provided by concrete where diagonal cracking results from combined shear and moment, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L808",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_cp",
+      "canonical": "V_cp",
+      "raw_symbols": [
+        "V",
+        "V_cp"
+      ],
+      "meaning": "nominal concrete pryout strength of a single anchor, N AAmmeerriiccaann CCoonnccrreettee IInnssttiittuuttee –– CCooppyyrriigghhtteedd ©© MMaatteerriiaall –– wwwwww..ccoonnccrreettee..oorrgg 28 ACI CODE-318-25: BUILDING CODE FOR STRUCTURAL CONCRETE—CODE REQUIREMENTS AND COMMENTARY",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L812",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_cpg",
+      "canonical": "V_cpg",
+      "raw_symbols": [
+        "V",
+        "V_cpg"
+      ],
+      "meaning": "nominal concrete pryout strength of a group of anchors, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L822",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_cw",
+      "canonical": "V_cw",
+      "raw_symbols": [
+        "V",
+        "V_cw"
+      ],
+      "meaning": "nominal shear strength provided by concrete where diagonal cracking results from high principal tensile stress in web, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L825",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_d",
+      "canonical": "V_d",
+      "raw_symbols": [
+        "V",
+        "V_d"
+      ],
+      "meaning": "shear force at section due to unfactored dead load, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L829",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_e",
+      "canonical": "V_e",
+      "raw_symbols": [
+        "V",
+        "V_e"
+      ],
+      "meaning": "design shear force for load combinations including earthquake effects, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L831",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_i",
+      "canonical": "V_i",
+      "raw_symbols": [
+        "V",
+        "V_i"
+      ],
+      "meaning": "factored shear force at section due to externally applied loads occurring simultaneously with M, max N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L834",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "v_n",
+      "canonical": "v_n",
+      "raw_symbols": [
+        "v",
+        "v_n"
+      ],
+      "meaning": "equivalent concrete stress corresponding to nominal two-way shear strength of slab or footing, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L765",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_n",
+      "canonical": "V_n",
+      "raw_symbols": [
+        "V",
+        "V_n"
+      ],
+      "meaning": "nominal shear strength, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L839",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_ne",
+      "canonical": "V_ne",
+      "raw_symbols": [
+        "V",
+        "V_ne"
+      ],
+      "meaning": "expected shear strength, N (Appendix A)",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L851",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_nh",
+      "canonical": "V_nh",
+      "raw_symbols": [
+        "V",
+        "V_nh"
+      ],
+      "meaning": "nominal horizontal shear strength, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L853",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_p",
+      "canonical": "V_p",
+      "raw_symbols": [
+        "V",
+        "V_p"
+      ],
+      "meaning": "vertical component of effective prestress force at section, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L855",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "v_s",
+      "canonical": "v_s",
+      "raw_symbols": [
+        "v",
+        "v_s"
+      ],
+      "meaning": "equivalent concrete stress corresponding to nominal two-way shear strength provided by reinforcement, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L768",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_s",
+      "canonical": "V_s",
+      "raw_symbols": [
+        "V",
+        "V_s"
+      ],
+      "meaning": "nominal shear strength provided by shear reinforce- ment, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L858",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_sa",
+      "canonical": "V_sa",
+      "raw_symbols": [
+        "V",
+        "V_sa"
+      ],
+      "meaning": "nominal shear strength of a single anchor or indi- vidual anchor in a group of anchors as governed by the steel strength, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L861",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "v_u",
+      "canonical": "v_u",
+      "raw_symbols": [
+        "v",
+        "v_u"
+      ],
+      "meaning": "maximum factored two-way shear stress calculated around the perimeter of a given critical section, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L772",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_u",
+      "canonical": "V_u",
+      "raw_symbols": [
+        "V",
+        "V_u"
+      ],
+      "meaning": "factored shear force at section, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L865",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_ua",
+      "canonical": "V_ua",
+      "raw_symbols": [
+        "V",
+        "V_ua"
+      ],
+      "meaning": "factored shear force applied to a single anchor or group of anchors, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L871",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "v_ug",
+      "canonical": "v_ug",
+      "raw_symbols": [
+        "v",
+        "v_ug"
+      ],
+      "meaning": "factored shear stress on the slab critical section for two-way action due to gravity loads without moment transfer, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L775",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_uh",
+      "canonical": "V_uh",
+      "raw_symbols": [
+        "V",
+        "V_uh"
+      ],
+      "meaning": "factored shear force along contact surface in composite concrete flexural member, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L884",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "V_us",
+      "canonical": "V_us",
+      "raw_symbols": [
+        "V",
+        "V_us"
+      ],
+      "meaning": "factored horizontal shear in a story, N",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L887",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "v_uv",
+      "canonical": "v_uv",
+      "raw_symbols": [
+        "v",
+        "v_uv"
+      ],
+      "meaning": "factored shear stress on the slab critical section for two-way action, from the controlling load combi- nation, without moment transfer, MPa",
+      "unit": "MPa",
+      "source": "ACI318M25_Notation_Extract.txt:L779",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "w",
+      "canonical": "w",
+      "raw_symbols": [
+        "w"
+      ],
+      "meaning": "maximum effective height or width of concrete t,max concentric with a tie, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L902",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "W",
+      "canonical": "W",
+      "raw_symbols": [
+        "W"
+      ],
+      "meaning": "wind effect with specified mean recurrence interval W = Wind effect with specified mean recurrence interval MRI MRI (MRI) (Appendix B) (MRI) depends on the risk category of the building and is provided in ASCE/SEI Prestandard for Performance-Based Wind Design. (Appendix B)",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L923",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "w_c",
+      "canonical": "w_c",
+      "raw_symbols": [
+        "w",
+        "w_c"
+      ],
+      "meaning": "density, unit weight, of normalweight concrete or equilibrium density of lightweight concrete, kg/m3",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L890",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "w/cm",
+      "canonical": "w_cm",
+      "raw_symbols": [
+        "w/cm"
+      ],
+      "meaning": "water-cementitious material ratio",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L889",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "w_n",
+      "canonical": "w_n",
+      "raw_symbols": [
+        "w",
+        "w_n"
+      ],
+      "meaning": "length of the side of a nodal zone, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L893",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "w_s",
+      "canonical": "w_s",
+      "raw_symbols": [
+        "w",
+        "w_s"
+      ],
+      "meaning": "width of a strut perpendicular to the axis of the strut, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L895",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "w_t",
+      "canonical": "w_t",
+      "raw_symbols": [
+        "w",
+        "w_t"
+      ],
+      "meaning": "effective height or width of concrete concentric with a tie, used to dimension the nodal zone in a strut-and-tie model, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L898",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "w_u",
+      "canonical": "w_u",
+      "raw_symbols": [
+        "w",
+        "w_u"
+      ],
+      "meaning": "factored load per unit length of beam or one-way slab, N/mm",
+      "unit": "N",
+      "source": "ACI318M25_Notation_Extract.txt:L905",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "y_t",
+      "canonical": "y_t",
+      "raw_symbols": [
+        "y",
+        "y_t"
+      ],
+      "meaning": "distance from centroidal axis of gross section, neglecting reinforcement, to tension face, mm",
+      "unit": "mm",
+      "source": "ACI318M25_Notation_Extract.txt:L928",
+      "confidence": "ocr_heuristic"
+    },
+    {
+      "display": "z",
+      "canonical": "z",
+      "raw_symbols": [
+        "z"
+      ],
+      "meaning": "distance between the tension resultant of anchors loaded in tension and compression resultant acting on the concrete in contact with baseplate",
+      "unit": "",
+      "source": "ACI318M25_Notation_Extract.txt:L931",
+      "confidence": "ocr_heuristic"
+    }
+  ]
+}

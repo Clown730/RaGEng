@@ -1276,3 +1276,13 @@ export const getDocumentStatusCounts = async (): Promise<StatusCountsResponse> =
   const response = await axiosInstance.get('/documents/status_counts')
   return response.data
 }
+
+export interface CalculateResponse {
+  report: string
+  error?: string | null
+}
+
+export const calculate = async (query: string): Promise<CalculateResponse> => {
+  const response = await axiosInstance.post('/calculate', { query })
+  return response.data
+}

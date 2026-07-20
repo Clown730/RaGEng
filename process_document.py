@@ -94,6 +94,7 @@ async def process_with_rag(
     base_url: str = None,
     working_dir: str = None,
     parser: str = None,
+    project: str = None,
 ):
     """
     Process document with RAGAnything
@@ -119,76 +120,114 @@ async def process_with_rag(
         # Define LLM model function
         llm_model = os.getenv("LLM_MODEL", "gpt-5.4-nano")
         vision_model = os.getenv("VISION_MODEL", "gpt-5.4-nano")
+        llm_binding = os.getenv("LLM_BINDING", "openai")
 
-        def llm_model_func(prompt, system_prompt=None, history_messages=[], **kwargs):
-            return openai_complete_if_cache(
-                llm_model,
+        if llm_binding == "anthropic":
+            from lightrag.llm.anthropic import anthropic_complete_if_cache
+
+            def llm_model_func(prompt, system_prompt=None, history_messages=[], **kwargs):
+                return anthropic_complete_if_cache(
+                    llm_model,
+                    prompt,
+                    system_prompt=system_prompt,
+                    history_messages=history_messages,
+                    api_key=api_key,
+                    **kwargs,
+                )
+
+            def vision_model_func(
                 prompt,
-                system_prompt=system_prompt,
-                history_messages=history_messages,
-                api_key=api_key,
-                base_url=base_url,
+                system_prompt=None,
+                history_messages=[],
+                image_data=None,
+                messages=None,
                 **kwargs,
-            )
+            ):
+                if image_data:
+                    return anthropic_complete_if_cache(
+                        vision_model,
+                        prompt,
+                        system_prompt=system_prompt,
+                        history_messages=history_messages,
+                        api_key=api_key,
+                        image_inputs=[image_data],
+                        **kwargs,
+                    )
+                else:
+                    return llm_model_func(prompt, system_prompt, history_messages, **kwargs)
 
-        # Define vision model function for image processing
-        def vision_model_func(
-            prompt,
-            system_prompt=None,
-            history_messages=[],
-            image_data=None,
-            messages=None,
-            **kwargs,
-        ):
-            # If messages format is provided (for multimodal VLM enhanced query), use it directly
-            if messages:
+        else:
+            def llm_model_func(prompt, system_prompt=None, history_messages=[], **kwargs):
                 return openai_complete_if_cache(
-                    vision_model,
-                    "",
-                    system_prompt=None,
-                    history_messages=[],
-                    messages=messages,
+                    llm_model,
+                    prompt,
+                    system_prompt=system_prompt,
+                    history_messages=history_messages,
                     api_key=api_key,
                     base_url=base_url,
                     **kwargs,
                 )
-            # Traditional single image format
-            elif image_data:
-                return openai_complete_if_cache(
-                    vision_model,
-                    "",
-                    system_prompt=None,
-                    history_messages=[],
-                    messages=[
-                        {"role": "system", "content": system_prompt}
-                        if system_prompt
-                        else None,
-                        {
-                            "role": "user",
-                            "content": [
-                                {"type": "text", "text": prompt},
-                                {
-                                    "type": "image_url",
-                                    "image_url": {
-                                        "url": f"data:image/jpeg;base64,{image_data}"
+
+            # Define vision model function for image processing
+            def vision_model_func(
+                prompt,
+                system_prompt=None,
+                history_messages=[],
+                image_data=None,
+                messages=None,
+                **kwargs,
+            ):
+                # If messages format is provided (for multimodal VLM enhanced query), use it directly
+                if messages:
+                    return openai_complete_if_cache(
+                        vision_model,
+                        "",
+                        system_prompt=None,
+                        history_messages=[],
+                        messages=messages,
+                        api_key=api_key,
+                        base_url=base_url,
+                        **kwargs,
+                    )
+                # Traditional single image format
+                elif image_data:
+                    return openai_complete_if_cache(
+                        vision_model,
+                        "",
+                        system_prompt=None,
+                        history_messages=[],
+                        messages=[
+                            {"role": "system", "content": system_prompt}
+                            if system_prompt
+                            else None,
+                            {
+                                "role": "user",
+                                "content": [
+                                    {"type": "text", "text": prompt},
+                                    {
+                                        "type": "image_url",
+                                        "image_url": {
+                                            "url": f"data:image/jpeg;base64,{image_data}"
+                                        },
                                     },
-                                },
-                            ],
-                        }
-                        if image_data
-                        else {"role": "user", "content": prompt},
-                    ],
-                    api_key=api_key,
-                    base_url=base_url,
-                    **kwargs,
-                )
-            # Pure text format
-            else:
-                return llm_model_func(prompt, system_prompt, history_messages, **kwargs)
+                                ],
+                            }
+                            if image_data
+                            else {"role": "user", "content": prompt},
+                        ],
+                        api_key=api_key,
+                        base_url=base_url,
+                        **kwargs,
+                    )
+                # Pure text format
+                else:
+                    return llm_model_func(prompt, system_prompt, history_messages, **kwargs)
 
         # Define embedding function - using environment variables for configuration
         embedding_dim = int(os.getenv("EMBEDDING_DIM", "3072"))
         embedding_model = os.getenv("EMBEDDING_MODEL", "text-embedding-3-large")
+        embedding_api_key = os.getenv("EMBEDDING_BINDING_API_KEY") or api_key
+        embedding_base_url = os.getenv("EMBEDDING_BINDING_HOST") or (None if llm_binding == "anthropic" else base_url)
 
         embedding_func = EmbeddingFunc(
             embedding_dim=embedding_dim,
@@ -196,8 +235,8 @@ async def process_with_rag(
             func=partial(
                 openai_embed.func,
                 model=embedding_model,
-                api_key=api_key,
-                base_url=base_url,
+                api_key=embedding_api_key,
+                base_url=embedding_base_url,
             ),
         )
 
@@ -210,8 +249,12 @@ async def process_with_rag(
         )
 
         # Process document
+        file_name = f"[{project}] {os.path.basename(file_path)}" if project else None
         await rag.process_document_complete(
-            file_path=file_path, output_dir=output_dir, parse_method="auto"
+            file_path=file_path,
+            output_dir=output_dir,
+            parse_method="auto",
+            file_name=file_name,
         )
 
         # Example queries - demonstrating different query approaches
@@ -301,6 +344,11 @@ def main():
             "plugin discovery."
         ),
     )
+    parser.add_argument(
+        "--project",
+        default=None,
+        help="Project name tag (e.g. DMC) prefixed onto the document source in the graph",
+    )
 
     args = parser.parse_args()
 
@@ -323,6 +371,7 @@ def main():
             args.base_url,
             args.working_dir,
             args.parser,
+            args.project,
         )
     )
 
