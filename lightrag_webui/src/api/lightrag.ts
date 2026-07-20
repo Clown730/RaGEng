@@ -4,6 +4,7 @@ import { errorMessage } from '@/lib/utils'
 import { useSettingsStore } from '@/stores/settings'
 import { useAuthStore } from '@/stores/state'
 import { navigationService } from '@/services/navigation'
+import { getAccessToken, setAccessToken } from '@/lib/authTokens'
 
 // Types
 export type LightragNodeType = {
@@ -349,6 +350,8 @@ export type PipelineStatusResponse = {
 
 export type LoginResponse = {
   access_token: string
+  refresh_token?: string
+  session_id?: number
   token_type: string
   auth_mode?: 'enabled' | 'disabled'  // Authentication mode identifier
   message?: string                    // Optional message
@@ -394,7 +397,7 @@ const silentRefreshGuestToken = async (): Promise<string> => {
       if (response.data.access_token && !response.data.auth_configured) {
         const newToken = response.data.access_token;
         // Update localStorage
-        localStorage.setItem('LIGHTRAG-API-TOKEN', newToken);
+        setAccessToken(newToken);
         // Update auth state
         useAuthStore.getState().login(
           newToken,
@@ -426,7 +429,7 @@ axiosInstance.interceptors.request.use((config) => {
   }
 
   const apiKey = useSettingsStore.getState().apiKey
-  const token = localStorage.getItem('LIGHTRAG-API-TOKEN');
+  const token = getAccessToken();
 
   // Always include token if it exists, regardless of path
   if (token) {
@@ -444,7 +447,7 @@ axiosInstance.interceptors.response.use(
     // ========== Check for new token from backend ==========
     const newToken = response.headers['x-new-token'];
     if (newToken) {
-      localStorage.setItem('LIGHTRAG-API-TOKEN', newToken);
+      setAccessToken(newToken);
 
       // Optional: log in development mode
       if (import.meta.env.DEV) {
@@ -493,9 +496,9 @@ axiosInstance.interceptors.response.use(
         }
 
         // 3. Check if in guest mode
-        const authStore = useAuthStore.getState();
-        const currentToken = localStorage.getItem('LIGHTRAG-API-TOKEN');
-        const isGuest = currentToken && authStore.isGuestMode;
+        const authStore = useAuthStore.getState?.();
+        const currentToken = getAccessToken();
+        const isGuest = Boolean(currentToken && authStore?.isGuestMode);
 
         // 4. Guest mode: silent refresh and retry
         if (isGuest && originalRequest) {
@@ -692,7 +695,7 @@ async function _readNdjsonStream(
  */
 function _buildStreamHeaders(): HeadersInit {
   const apiKey = useSettingsStore.getState().apiKey;
-  const token = localStorage.getItem('LIGHTRAG-API-TOKEN');
+  const token = getAccessToken();
   const headers: HeadersInit = {
     'Content-Type': 'application/json',
     Accept: 'application/x-ndjson',
@@ -803,9 +806,10 @@ export const queryTextStream = async (
     if (!response.ok) {
       // --- 401 guest-token retry -------------------------------------------
       if (response.status === 401) {
-        const currentToken = localStorage.getItem('LIGHTRAG-API-TOKEN');
-        const isGuest =
-          currentToken && useAuthStore.getState().isGuestMode;
+        const currentToken = getAccessToken();
+        const isGuest = Boolean(
+          currentToken && useAuthStore.getState?.()?.isGuestMode
+        );
 
         if (isGuest) {
           // Only the token refresh + retry fetch are guarded here: a failure
@@ -1015,6 +1019,14 @@ export const cancelPipeline = async (): Promise<{
   return response.data
 }
 
+export const logoutFromServer = async (refreshToken: string): Promise<void> => {
+  await axiosInstance.post(
+    '/logout',
+    { refresh_token: refreshToken },
+    { headers: { 'X-Skip-Interceptor': 'true' } }
+  )
+}
+
 export const loginToServer = async (username: string, password: string): Promise<LoginResponse> => {
   const formData = new URLSearchParams();
   formData.append('username', username);
@@ -1026,6 +1038,24 @@ export const loginToServer = async (username: string, password: string): Promise
   });
 
   return response.data;
+}
+
+export const refreshServerSession = async (
+  refreshToken: string,
+  deviceLabel: string = ''
+): Promise<LoginResponse> => {
+  const response = await axiosInstance.post(
+    '/refresh',
+    {
+      refresh_token: refreshToken,
+      device_label: deviceLabel
+    },
+    {
+      headers: { 'X-Skip-Interceptor': 'true' }
+    }
+  )
+
+  return response.data
 }
 
 /**

@@ -3,10 +3,29 @@ import { HashRouter as Router, Routes, Route, useNavigate } from 'react-router-d
 import { useEffect, useState } from 'react'
 import { useAuthStore } from '@/stores/state'
 import { navigationService } from '@/services/navigation'
+import { getAccessToken } from '@/lib/authTokens'
+import { isElectronRuntime } from '@/lib/runtimeConfig'
+import { backendBaseUrl } from '@/lib/constants'
 import { Toaster } from 'sonner'
+import { LoaderCircle } from 'lucide-react'
 import App from './App'
 import LoginPage from '@/features/LoginPage'
+import ElectronBackendSetup from '@/features/ElectronBackendSetup'
 import ThemeProvider from '@/components/ThemeProvider'
+
+const StartupScreen = () => (
+  <div className="flex h-screen w-screen items-center justify-center bg-slate-50 text-slate-950 dark:bg-slate-950 dark:text-slate-50">
+    <div className="flex w-full max-w-sm flex-col items-center gap-3 rounded-lg border bg-background px-6 py-5 text-center shadow-sm">
+      <LoaderCircle className="size-5 animate-spin text-emerald-500" aria-hidden="true" />
+      <div className="space-y-1">
+        <p className="text-sm font-semibold">Opening LightRAG</p>
+        <p className="text-xs text-muted-foreground">
+          Checking the desktop session and backend connection.
+        </p>
+      </div>
+    </div>
+  </div>
+)
 
 const AppContent = () => {
   const [initializing, setInitializing] = useState(true)
@@ -23,7 +42,7 @@ const AppContent = () => {
 
     const checkAuth = async () => {
       try {
-        const token = localStorage.getItem('LIGHTRAG-API-TOKEN')
+        const token = getAccessToken()
 
         if (token && isAuthenticated) {
           setInitializing(false);
@@ -60,9 +79,13 @@ const AppContent = () => {
     }
   }, [initializing, isAuthenticated, navigate]);
 
+  if (isElectronRuntime() && !backendBaseUrl) {
+    return <ElectronBackendSetup />
+  }
+
   // Show nothing while initializing
   if (initializing) {
-    return null
+    return <StartupScreen />
   }
 
   return (

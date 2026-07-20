@@ -4,7 +4,7 @@ Utility functions for the LightRAG API.
 
 import os
 import argparse
-from typing import Optional, List, Tuple
+from typing import Optional, List, Tuple, Any, Collection
 import sys
 import time
 import logging
@@ -20,8 +20,11 @@ from fastapi.security import APIKeyHeader, OAuth2PasswordBearer
 from starlette.status import HTTP_403_FORBIDDEN
 from .auth import auth_handler
 from .config import ollama_server_infos, global_args, get_env_value
+from .user_roles import resolve_user_role
 
 logger = logging.getLogger("lightrag")
+
+WRITE_USER_ROLES = frozenset({"admin", "engineer"})
 
 # ========== Token Renewal Rate Limiting ==========
 # Cache to track last renewal time per user (username as key)
@@ -84,10 +87,6 @@ for path in whitelist_paths:
         else:
             whitelist_patterns.append((path, False))  # (exact_path, is_prefix_match)
 
-# Global authentication configuration
-auth_configured = bool(auth_handler.accounts)
-
-
 def get_combined_auth_dependency(api_key: Optional[str] = None):
     """
     Create a combined authentication dependency that implements authentication logic
@@ -99,9 +98,6 @@ def get_combined_auth_dependency(api_key: Optional[str] = None):
     Returns:
         Callable: A dependency function that implements the authentication logic
     """
-    # Use global whitelist_patterns and auth_configured variables
-    # whitelist_patterns and auth_configured are already initialized at module level
-
     # Only calculate api_key_configured as it depends on the function parameter
     api_key_configured = bool(api_key)
 
@@ -125,13 +121,15 @@ def get_combined_auth_dependency(api_key: Optional[str] = None):
         if api_key_header is None
         else Security(api_key_header),
     ):
+        auth_configured = auth_handler.is_auth_configured()
+
         # 1. Check if path is in whitelist
         path = request.url.path
         for pattern, is_prefix in whitelist_patterns:
             if (is_prefix and path.startswith(pattern)) or (
                 not is_prefix and path == pattern
             ):
-                return  # Whitelist path, allow access
+                return None  # Whitelist path, allow access
 
         # 2. Validate token first if provided in the request (Ensure 401 error if token is invalid)
         if token:
@@ -211,12 +209,21 @@ def get_combined_auth_dependency(api_key: Optional[str] = None):
                             logger.warning(f"Token auto-renew failed: {e}")
                 # ========== End of Token Auto-Renewal Logic ==========
 
-                # Accept guest token if no auth is configured
-                if not auth_configured and token_info.get("role") == "guest":
-                    return
-                # Accept non-guest token if auth is configured
-                if auth_configured and token_info.get("role") != "guest":
-                    return
+                # This must key off metadata.auth_mode (set by /login), not
+                # role=="guest" alone: the DB-backed 3-tier role system
+                # (admin/engineer/guest) makes "guest" a real, logged-in
+                # user's role too, distinct from the legacy anonymous
+                # auto-issued token minted when no auth is configured at all.
+                is_anonymous_guest = (
+                    token_info.get("metadata", {}).get("auth_mode") == "disabled"
+                )
+
+                # Accept the anonymous guest token only when no auth is configured
+                if not auth_configured and is_anonymous_guest:
+                    return token_info
+                # Accept any real authenticated token (any role) when auth is configured
+                if auth_configured and not is_anonymous_guest:
+                    return token_info
 
                 # Token validation failed, immediately return 401 error
                 raise HTTPException(
@@ -231,7 +238,7 @@ def get_combined_auth_dependency(api_key: Optional[str] = None):
 
         # 3. Acept all request if no API protection needed
         if not auth_configured and not api_key_configured:
-            return
+            return None
 
         # 4. Validate API key if provided and API-Key authentication is configured
         if (
@@ -239,7 +246,7 @@ def get_combined_auth_dependency(api_key: Optional[str] = None):
             and api_key_header_value
             and api_key_header_value == api_key
         ):
-            return  # API key validation successful
+            return None  # API key validation successful
 
         ### Authentication failed ####
 
@@ -271,6 +278,41 @@ def get_combined_auth_dependency(api_key: Optional[str] = None):
         )
 
     return combined_dependency
+
+
+def require_roles(
+    token_info: dict[str, Any] | None,
+    allowed_roles: Collection[str],
+    action: str,
+) -> dict[str, Any] | None:
+    """Require a logged-in user's role while preserving no-auth/API-key access."""
+    if token_info is None or not auth_handler.is_auth_configured():
+        return token_info
+
+    normalized_allowed = {role.strip().lower() for role in allowed_roles}
+    role = resolve_user_role(token_info)
+    if role in normalized_allowed:
+        return token_info
+
+    allowed_label = ", ".join(sorted(normalized_allowed))
+    raise HTTPException(
+        status_code=status.HTTP_403_FORBIDDEN,
+        detail=f"{action} requires one of these roles: {allowed_label}.",
+    )
+
+
+def get_role_auth_dependency(
+    api_key: Optional[str],
+    allowed_roles: Collection[str],
+    action: str,
+):
+    """Create an auth dependency that also enforces logged-in user roles."""
+    combined_dependency = get_combined_auth_dependency(api_key)
+
+    async def role_dependency(token_info=Security(combined_dependency)):
+        return require_roles(token_info, allowed_roles, action)
+
+    return role_dependency
 
 
 def display_splash_screen(args: argparse.Namespace) -> None:

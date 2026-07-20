@@ -114,7 +114,7 @@ const useSettingsStoreBase = create<SettingsState>()(
 
       apiKey: null,
 
-      currentTab: 'documents',
+      currentTab: 'retrieval',
       showFileName: false,
       documentsPageSize: 10,
 
@@ -131,7 +131,7 @@ const useSettingsStoreBase = create<SettingsState>()(
         only_need_context: false,
         only_need_prompt: false,
         stream: true,
-        history_turns: 0,
+        history_turns: 2,
         user_prompt: '',
         enable_rerank: true,
         design_strength_check: false
@@ -190,11 +190,8 @@ const useSettingsStoreBase = create<SettingsState>()(
       setRetrievalHistory: (history: Message[]) => set({ retrievalHistory: history }),
 
       updateQuerySettings: (settings: Partial<QueryRequest>) => {
-        // Filter out history_turns to prevent changes, always keep it as 0
-        const filteredSettings = { ...settings }
-        delete filteredSettings.history_turns
         set((state) => ({
-          querySettings: { ...state.querySettings, ...filteredSettings, history_turns: 0 }
+          querySettings: { ...state.querySettings, ...settings }
         }))
       },
 
@@ -239,7 +236,7 @@ const useSettingsStoreBase = create<SettingsState>()(
     {
       name: 'settings-storage',
       storage: createJSONStorage(() => localStorage),
-      version: 20,
+      version: 21,
       migrate: (state: any, version: number) => {
         if (version < 2) {
           state.showEdgeLabel = false
@@ -255,7 +252,7 @@ const useSettingsStoreBase = create<SettingsState>()(
           state.apiKey = null
         }
         if (version < 5) {
-          state.currentTab = 'documents'
+          state.currentTab = 'retrieval'
         }
         if (version < 6) {
           state.querySettings = {
@@ -352,6 +349,13 @@ const useSettingsStoreBase = create<SettingsState>()(
             ...existing,
             ...suggestedUserPrompts.filter((p: string) => !existing.includes(p))
           ]
+        }
+        if (version < 21) {
+          // history_turns was force-locked to 0 for all users (see version 17);
+          // re-enable it now that conversation follow-ups need retrieval context.
+          if (state.querySettings) {
+            state.querySettings.history_turns = 2
+          }
         }
         return state
       }

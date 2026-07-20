@@ -2,6 +2,8 @@ import { NavigateFunction } from 'react-router-dom';
 import { useAuthStore, useBackendState } from '@/stores/state';
 import { useGraphStore } from '@/stores/graph';
 import { useSettingsStore } from '@/stores/settings';
+import { getRefreshToken, clearRefreshToken } from '@/lib/authTokens';
+import { logoutFromServer } from '@/api/lightrag';
 
 class NavigationService {
   private navigate: NavigateFunction | null = null;
@@ -52,7 +54,7 @@ class NavigationService {
   /**
    * Navigate to login page and reset application state
    */
-  navigateToLogin() {
+  async navigateToLogin() {
     if (!this.navigate) {
       console.error('Navigation function not set');
       return;
@@ -63,6 +65,20 @@ class NavigationService {
     if (currentUsername) {
       localStorage.setItem('LIGHTRAG-PREVIOUS-USER', currentUsername);
     }
+
+    // Revoke the refresh token server-side and clear it locally *before*
+    // navigating: otherwise (Electron especially, via secureStore) it
+    // outlives the access-token clear and LoginPage's silent-refresh-on-mount
+    // immediately logs the user back in.
+    const refreshToken = await getRefreshToken();
+    if (refreshToken) {
+      try {
+        await logoutFromServer(refreshToken);
+      } catch (error) {
+        console.warn('Server-side logout failed (continuing local logout):', error);
+      }
+    }
+    await clearRefreshToken();
 
     // Reset application state but preserve history
     // History will be cleared on next login if the user changes

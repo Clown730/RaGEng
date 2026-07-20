@@ -33,6 +33,7 @@ interface EditablePropertyRowProps {
   isEditable?: boolean         // Whether this property can be edited
   tooltip?: string             // Optional tooltip to display on hover
   pipelineBusy?: boolean       // When true, hide edit entry & disable save (pipeline writing)
+  writeLockedReason?: string
 }
 
 /**
@@ -53,7 +54,8 @@ const EditablePropertyRow = ({
   onValueChange,
   isEditable = false,
   tooltip,
-  pipelineBusy = false
+  pipelineBusy = false,
+  writeLockedReason
 }: EditablePropertyRowProps) => {
   const { t } = useTranslation()
   const [isEditing, setIsEditing] = useState(false)
@@ -78,7 +80,12 @@ const EditablePropertyRow = ({
   }
 
   const handleEditClick = () => {
-    if (pipelineBusy) return
+    if (pipelineBusy) {
+      if (writeLockedReason) {
+        toast.info(writeLockedReason)
+      }
+      return
+    }
     if (isEditable && !isEditing) {
       setDraftValue(String(currentValue))
       setDraftAllowMerge(false)

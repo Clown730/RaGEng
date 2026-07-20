@@ -5,11 +5,14 @@ import ApiKeyAlert from '@/components/ApiKeyAlert'
 import StatusIndicator from '@/components/status/StatusIndicator'
 import { SiteInfo, webuiPrefix } from '@/lib/constants'
 import { useBackendState, useAuthStore } from '@/stores/state'
+import { getAccessToken } from '@/lib/authTokens'
 import { useSettingsStore } from '@/stores/settings'
 import { getAuthStatus } from '@/api/lightrag'
 import SiteHeader from '@/features/SiteHeader'
 import { InvalidApiKeyError, RequireApiKeError } from '@/api/lightrag'
 import { ZapIcon } from 'lucide-react'
+import { isElectronRuntime, getRuntimeBackendUrl } from '@/lib/runtimeConfig'
+import BackendUrlSetup from '@/components/BackendUrlSetup'
 
 import GraphViewer from '@/features/GraphViewer'
 import DocumentManager from '@/features/DocumentManager'
@@ -110,7 +113,7 @@ function App() {
         setInitializing(true); // Start initialization
 
         // Get version info
-        const token = localStorage.getItem('LIGHTRAG-API-TOKEN');
+        const token = getAccessToken();
         const status = await getAuthStatus();
 
         // If auth is not configured and a new token is returned, use the new token
@@ -125,7 +128,7 @@ function App() {
           );
         } else if (token && (status.core_version || status.api_version || status.webui_title || status.webui_description)) {
           // Otherwise use the old token (if it exists)
-          const isGuestMode = status.auth_mode === 'disabled' || useAuthStore.getState().isGuestMode;
+          const isGuestMode = status.auth_mode === 'disabled' || Boolean(useAuthStore.getState?.()?.isGuestMode);
           useAuthStore.getState().login(
             token,
             isGuestMode,
@@ -154,6 +157,7 @@ function App() {
     (tab: string) => useSettingsStore.getState().setCurrentTab(tab as any),
     []
   )
+  const electronRuntime = isElectronRuntime()
 
   // React to backend message changes during render rather than via useEffect
   // (avoids cascading renders flagged by react-hooks/set-state-in-effect)
@@ -163,6 +167,14 @@ function App() {
     if (message && (message.includes(InvalidApiKeyError) || message.includes(RequireApiKeError))) {
       setApiKeyAlertOpen(true)
     }
+  }
+
+  if (electronRuntime && !getRuntimeBackendUrl()) {
+    return (
+      <ThemeProvider>
+        <BackendUrlSetup />
+      </ThemeProvider>
+    )
   }
 
   return (
@@ -199,14 +211,20 @@ function App() {
           </div>
         ) : (
           // Main content after initialization
-          <main className="flex h-screen w-screen overflow-hidden">
+          <main
+            className={
+              electronRuntime
+                ? 'relative flex h-screen w-screen overflow-hidden rounded-[22px] border border-transparent bg-background shadow-lg'
+                : 'flex h-screen w-screen overflow-hidden'
+            }
+          >
             <Tabs
-              defaultValue={currentTab}
+              value={currentTab}
               className="!m-0 flex grow flex-col !p-0 overflow-hidden"
               onValueChange={handleTabChange}
             >
               <SiteHeader />
-              <div className="relative grow">
+              <div className="relative mt-20 grow">
                 <TabsContent value="documents" className="absolute top-0 right-0 bottom-0 left-0 overflow-auto">
                   <DocumentManager />
                 </TabsContent>

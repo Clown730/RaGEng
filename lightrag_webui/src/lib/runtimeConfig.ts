@@ -21,8 +21,10 @@ declare global {
   interface Window {
     __LIGHTRAG_CONFIG__?: {
       apiPrefix?: string
+      backendUrl?: string
       webuiPrefix?: string
     }
+    electronAPI?: ElectronAPI
   }
 }
 
@@ -34,7 +36,53 @@ export function getRuntimeApiPrefix(): string | undefined {
   return config.apiPrefix
 }
 
+/** Absolute backend origin injected by Electron; unset means same-origin. */
+export function getRuntimeBackendUrl(): string | undefined {
+  return config.backendUrl
+}
+
 /** Browser-visible WebUI mount path including the trailing slash. */
 export function getRuntimeWebuiPrefix(): string | undefined {
   return config.webuiPrefix
+}
+
+export type ElectronAPI = {
+  getBackendUrl: () => Promise<string>
+  setBackendUrl: (backendUrl: string) => Promise<void>
+  checkForUpdates: () => Promise<void>
+  toggleMainWindow?: () => Promise<void>
+  hidePetWindow?: () => Promise<void>
+  setPetEnabled?: (enabled: boolean) => Promise<void>
+  setPetInteractive?: (interactive: boolean) => Promise<void>
+  getPetManifest?: () => Promise<unknown>
+  pet?: {
+    toggleChat: () => Promise<void>
+    closeChat: () => Promise<void>
+    openMenu: () => Promise<void>
+    showMainWindow: () => Promise<void>
+    snapToTaskbar: () => Promise<void>
+    getEnvironment: () => Promise<{
+      bounds: { x: number; y: number; width: number; height: number }
+      workArea: { x: number; y: number; width: number; height: number }
+      cursor: { x: number; y: number }
+    } | null>
+    setHitBounds: (bounds: {
+      x: number
+      y: number
+      width: number
+      height: number
+    }) => Promise<void>
+    setDragging: (dragging: boolean) => Promise<void>
+    dragBy: (dx: number, dy: number) => Promise<void>
+    onCommand: (callback: (command: string) => void) => () => void
+  }
+  secureStore: {
+    get: (key: string) => Promise<string | null>
+    set: (key: string, value: string) => Promise<void>
+    delete: (key: string) => Promise<void>
+  }
+}
+
+export function isElectronRuntime(): boolean {
+  return typeof window !== 'undefined' && Boolean(window.electronAPI)
 }

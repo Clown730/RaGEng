@@ -1,153 +1,94 @@
-import Button from '@/components/ui/Button'
+import { useState } from 'react'
 import { SiteInfo, webuiPrefix } from '@/lib/constants'
-import AppSettings from '@/components/AppSettings'
-import { TabsList, TabsTrigger } from '@/components/ui/Tabs'
-import { useSettingsStore } from '@/stores/settings'
-import { useAuthStore } from '@/stores/state'
-import { cn } from '@/lib/utils'
 import { useTranslation } from 'react-i18next'
+import { MenuToggle } from '@/components/ui/menu-toggle'
+import { LiquidMorphFloatingMenu, type LiquidMorphMenuItem } from '@/components/ui/liquid-morph-floating-menu'
+import { useSettingsStore } from '@/stores/settings'
+import Button from '@/components/ui/Button'
 import { navigationService } from '@/services/navigation'
-import { ZapIcon, LogOutIcon } from 'lucide-react'
-import GithubIcon from '@/components/icons/GithubIcon'
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/Tooltip'
+import { LogOutIcon } from 'lucide-react'
+import logoUrl from '../../../resources/Logo/9e_Logo.png'
+import { isElectronRuntime } from '@/lib/runtimeConfig'
+import { cn } from '@/lib/utils'
 
-interface NavigationTabProps {
+interface NavItem {
   value: string
-  currentTab: string
-  children: React.ReactNode
+  labelKey?: string
+  label?: string
 }
 
-function NavigationTab({ value, currentTab, children }: NavigationTabProps) {
-  return (
-    <TabsTrigger
-      value={value}
-      className={cn(
-        'cursor-pointer px-2 py-1 transition-all',
-        currentTab === value ? '!bg-emerald-400 !text-zinc-50' : 'hover:bg-background/60'
-      )}
-    >
-      {children}
-    </TabsTrigger>
-  )
-}
-
-function TabsNavigation() {
-  const currentTab = useSettingsStore.use.currentTab()
-  const { t } = useTranslation()
-
-  return (
-    <div className="flex h-8 self-center">
-      <TabsList className="h-full gap-2">
-        <NavigationTab value="documents" currentTab={currentTab}>
-          {t('header.documents')}
-        </NavigationTab>
-        <NavigationTab value="knowledge-graph" currentTab={currentTab}>
-          {t('header.knowledgeGraph')}
-        </NavigationTab>
-        <NavigationTab value="retrieval" currentTab={currentTab}>
-          {t('header.retrieval')}
-        </NavigationTab>
-        <NavigationTab value="api" currentTab={currentTab}>
-          {t('header.api')}
-        </NavigationTab>
-        <NavigationTab value="calculate" currentTab={currentTab}>
-          Calculate
-        </NavigationTab>
-      </TabsList>
-    </div>
-  )
-}
+const NAV_ITEMS: NavItem[] = [
+  { value: 'retrieval', labelKey: 'header.retrieval' },
+  { value: 'knowledge-graph', labelKey: 'header.knowledgeGraph' },
+  { value: 'documents', labelKey: 'header.documents' },
+  { value: 'api', labelKey: 'header.api' },
+  { value: 'calculate', label: 'Calculate' },
+]
 
 export default function SiteHeader() {
   const { t } = useTranslation()
-  const { isGuestMode, coreVersion, apiVersion, username, webuiTitle, webuiDescription } = useAuthStore()
+  const currentTab = useSettingsStore.use.currentTab()
+  const [navOpen, setNavOpen] = useState(false)
+  const electronRuntime = isElectronRuntime()
 
-  const versionDisplay = (coreVersion && apiVersion)
-    ? `${coreVersion}/${apiVersion}`
-    : null;
-
-  // Check if frontend needs rebuild (apiVersion ends with warning symbol)
-  const hasWarning = apiVersion?.endsWith('⚠️');
-  const versionTooltip = hasWarning
-    ? t('header.frontendNeedsRebuild')
-    : versionDisplay ? `v${versionDisplay}` : '';
-
-  const handleLogout = () => {
-    navigationService.navigateToLogin();
-  }
+  const navItems: LiquidMorphMenuItem[] = NAV_ITEMS.map(({ value, labelKey, label }) => ({
+    value,
+    label: labelKey ? t(labelKey) : label!,
+    active: currentTab === value,
+    onClick: () => {
+      useSettingsStore.getState().setCurrentTab(value as any)
+      setNavOpen(false)
+    },
+  }))
 
   return (
-    <header className="border-border/40 bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 flex h-10 w-full border-b px-4 backdrop-blur">
-      <div className="min-w-[200px] w-auto flex items-center">
-        <a href={webuiPrefix} className="flex items-center gap-2">
-          <ZapIcon className="size-4 text-emerald-400" aria-hidden="true" />
-          <span className="font-bold md:inline-block">{SiteInfo.name}</span>
-        </a>
-        {webuiTitle && (
-          <div className="flex items-center">
-            <span className="mx-1 text-xs text-gray-500 dark:text-gray-400">|</span>
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <span className="font-medium text-sm cursor-default">
-                    {webuiTitle}
-                  </span>
-                </TooltipTrigger>
-                {webuiDescription && (
-                  <TooltipContent side="bottom">
-                    {webuiDescription}
-                  </TooltipContent>
-                )}
-              </Tooltip>
-            </TooltipProvider>
-          </div>
+    <>
+      <header
+        className={cn(
+          'pointer-events-none inset-x-0 top-0 z-[120] flex h-14 w-full items-center justify-between bg-transparent px-4 [-webkit-app-region:drag]',
+          electronRuntime ? 'absolute rounded-t-[22px]' : 'fixed'
         )}
-      </div>
-
-      <div className="flex h-10 flex-1 items-center justify-center">
-        <TabsNavigation />
-        {isGuestMode && (
-          <div className="ml-2 self-center px-2 py-1 text-xs bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200 rounded-md">
-            {t('login.guestMode', 'Guest Mode')}
-          </div>
-        )}
-      </div>
-
-      <nav className="w-[200px] flex items-center justify-end">
-        <div className="flex items-center gap-2">
-          {versionDisplay && (
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <span className="text-xs text-gray-500 dark:text-gray-400 mr-1 cursor-default">
-                    v{versionDisplay}
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent side="bottom">
-                  {versionTooltip}
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-          )}
-          <Button variant="ghost" size="icon" side="bottom" tooltip={t('header.projectRepository')}>
-            <a href={SiteInfo.github} target="_blank" rel="noopener noreferrer">
-              <GithubIcon className="size-4" />
-            </a>
+      >
+        <div className="pointer-events-auto flex min-w-0 shrink-0 items-center gap-1.5 [-webkit-app-region:no-drag]">
+          <a
+            href={webuiPrefix}
+            className="flex min-w-0 shrink-0 items-center gap-2 rounded-md"
+          >
+            <img src={logoUrl} alt="" className="size-8 shrink-0 rounded-md object-contain" />
+            <span className="hidden truncate text-sm font-bold tracking-wide sm:inline-block">
+              {SiteInfo.name}
+            </span>
+          </a>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="size-8 rounded-full"
+            onClick={() => {
+              setNavOpen(false)
+              void navigationService.navigateToLogin()
+            }}
+            tooltip={t('login.logout', 'Log out')}
+            aria-label={t('login.logout', 'Log out')}
+          >
+            <LogOutIcon className="size-4" />
           </Button>
-          <AppSettings />
-          {!isGuestMode && (
-            <Button
-              variant="ghost"
-              size="icon"
-              side="bottom"
-              tooltip={`${t('header.logout')} (${username})`}
-              onClick={handleLogout}
-            >
-              <LogOutIcon className="size-4" aria-hidden="true" />
-            </Button>
-          )}
         </div>
-      </nav>
-    </header>
+
+        <div
+          className="pointer-events-auto flex size-10 shrink-0 items-center justify-center rounded-full text-foreground [-webkit-app-region:no-drag]"
+          onMouseDown={(event) => event.stopPropagation()}
+        >
+          <MenuToggle
+            aria-label={t('header.documents', 'Open menu')}
+            strokeWidth={3}
+            open={navOpen}
+            onOpenChange={setNavOpen}
+            className="size-7"
+          />
+        </div>
+      </header>
+      <LiquidMorphFloatingMenu open={navOpen} onOpenChange={setNavOpen} items={navItems} />
+    </>
   )
 }

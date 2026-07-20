@@ -8,6 +8,11 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from lightrag.api.utils_api import get_combined_auth_dependency
+from lightrag.api.user_roles import (
+    resolve_user_role_calc_llm_func,
+    resolve_user_role_llm_func,
+    select_parser_variant_rag_for_query,
+)
 from lightrag.base import QueryParam
 
 # Add project root to path so calc/ is importable
@@ -28,6 +33,7 @@ class CalculateRequest(BaseModel):
 class CalculateResponse(BaseModel):
     report: str
     error: str | None = None
+    metadata: dict | None = None
 
 
 def _validate_extraction(extraction: dict | None, config: dict) -> str | None:
@@ -84,16 +90,25 @@ def create_calculate_routes(rag, api_key: str | None = None) -> APIRouter:
     router = APIRouter(prefix="/calculate", tags=["calculate"])
     auth = get_combined_auth_dependency(api_key)
     config = load_config()
-    llm_func = rag.llm_model_func
 
     @router.post("", response_model=CalculateResponse)
-    async def calculate(request: CalculateRequest, _=Depends(auth)):
+    async def calculate(request: CalculateRequest, token_info=Depends(auth)):
+        selection = await select_parser_variant_rag_for_query(rag, token_info)
+        query_rag = selection.rag
+        llm_func = resolve_user_role_calc_llm_func(rag, token_info)
         # RAG retrieval
         try:
-            rag_context = await rag.aquery(
-                request.query,
-                param=QueryParam(mode="hybrid", only_need_context=True),
-            )
+            param = QueryParam(mode="hybrid", only_need_context=True)
+            role_query_llm = resolve_user_role_llm_func(rag, token_info)
+            if role_query_llm is None:
+                rag_result = await query_rag.aquery_llm(request.query, param=param)
+            else:
+                rag_result = await query_rag.aquery_llm(
+                    request.query,
+                    param=param,
+                    query_llm_func=role_query_llm,
+                )
+            rag_context = rag_result.get("llm_response", {}).get("content", "")
         except Exception as e:
             raise HTTPException(500, detail=f"RAG retrieval failed: {e}")
 
@@ -105,7 +120,11 @@ def create_calculate_routes(rag, api_key: str | None = None) -> APIRouter:
 
         err = _validate_extraction(extraction, config)
         if err:
-            return CalculateResponse(report="", error=err)
+            return CalculateResponse(
+                report="",
+                error=err,
+                metadata={"parser_variant": selection.metadata},
+            )
 
         sanitize_extraction(extraction)
         element_type = extraction.get("element_type", "generic")
@@ -122,7 +141,11 @@ def create_calculate_routes(rag, api_key: str | None = None) -> APIRouter:
             result = solve(extraction, element_config, config, merged_knowns)
         except CalculationError as e:
             clarification = await call_prompt_clarify(llm_func, request.query, extraction, str(e))
-            return CalculateResponse(report=clarification, error=None)
+            return CalculateResponse(
+                report=clarification,
+                error=None,
+                metadata={"parser_variant": selection.metadata},
+            )
 
         report = await call_prompt_b(
             llm_func,
@@ -133,6 +156,9 @@ def create_calculate_routes(rag, api_key: str | None = None) -> APIRouter:
             safety_disclaimer=config["safety_disclaimer"],
         )
 
-        return CalculateResponse(report=report)
+        return CalculateResponse(
+            report=report,
+            metadata={"parser_variant": selection.metadata},
+        )
 
     return router

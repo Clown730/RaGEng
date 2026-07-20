@@ -2343,6 +2343,7 @@ class LightRAG(_RoleLLMMixin, _StorageMigrationMixin, _PipelineMixin):
         query: str,
         param: QueryParam = QueryParam(),
         system_prompt: str | None = None,
+        query_llm_func: Callable[..., object] | None = None,
     ) -> dict[str, Any]:
         """
         Asynchronous complete query API: returns structured retrieval results with LLM generation.
@@ -2354,6 +2355,7 @@ class LightRAG(_RoleLLMMixin, _StorageMigrationMixin, _PipelineMixin):
             query: Query text for retrieval and LLM generation.
             param: Query parameters controlling retrieval and LLM behavior.
             system_prompt: Optional custom system prompt for LLM generation.
+            query_llm_func: Optional per-request LLM override for user-role routing.
 
         Returns:
             dict[str, Any]: Complete response with structured data and LLM response.
@@ -2361,6 +2363,8 @@ class LightRAG(_RoleLLMMixin, _StorageMigrationMixin, _PipelineMixin):
         logger.debug(f"[aquery_llm] Query param: {param}")
 
         global_config = self._build_global_config()
+        if query_llm_func is not None:
+            global_config["role_llm_funcs"]["query"] = query_llm_func
 
         try:
             query_result = None

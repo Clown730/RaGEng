@@ -1,0 +1,1 @@
+{"nodes": [{"id": "extensions_module", "label": "extensions.ts (katex mhchem side-effect import)", "file_type": "code", "source_file": "lightrag_webui/src/lib/extensions.ts", "source_location": "L1-5", "source_url": null, "captured_at": null, "author": null, "contributor": null}], "edges": [], "hyperedges": []}

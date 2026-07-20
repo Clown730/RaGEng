@@ -10,6 +10,7 @@ __pycache__/
 # Virtual Environment
 .venv/
 venv/
+node_modules/
 
 # Enviroment Variable Files
 .env
@@ -21,6 +22,7 @@ docker-compose.*.yml
 
 # Build / Distribution
 dist/
+dist-electron/
 build/
 site/
 

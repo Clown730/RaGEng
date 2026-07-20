@@ -3834,8 +3834,26 @@ async def kg_query(
     )
     llm_cache_identity = get_llm_cache_identity(global_config, "query")
 
+    # Prepend the last user turn so pronoun/ellipsis follow-ups ("that
+    # project", "its SBC") resolve to the right entity during retrieval.
+    # conversation_history is otherwise LLM-only (see QueryParam docstring)
+    # and never reaches keyword extraction or vector search, so a bare
+    # follow-up query retrieves generic chunks instead of continuing the
+    # same project thread.
+    retrieval_query = query
+    last_user_turn = next(
+        (
+            m.get("content", "")
+            for m in reversed(query_param.conversation_history or [])
+            if m.get("role") == "user"
+        ),
+        "",
+    )
+    if last_user_turn and last_user_turn.strip() != query.strip():
+        retrieval_query = f"{last_user_turn}\n{query}"
+
     hl_keywords, ll_keywords = await get_keywords_from_query(
-        query, query_param, global_config, hashing_kv
+        retrieval_query, query_param, global_config, hashing_kv
     )
 
     logger.debug(f"High-level keywords: {hl_keywords}")
@@ -3858,7 +3876,7 @@ async def kg_query(
 
     # Build query context (unified interface)
     context_result = await _build_query_context(
-        query,
+        retrieval_query,
         ll_keywords_str,
         hl_keywords_str,
         knowledge_graph_inst,

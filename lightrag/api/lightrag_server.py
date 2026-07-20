@@ -3,6 +3,7 @@ LightRAG FastAPI Server
 """
 
 from fastapi import FastAPI, Depends, HTTPException, Request
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, FileResponse, HTMLResponse, Response
 from fastapi.openapi.docs import (
@@ -61,6 +62,15 @@ from lightrag.api.routers.query_routes import create_query_routes
 from lightrag.api.routers.graph_routes import create_graph_routes
 from lightrag.api.routers.ollama_api import OllamaAPI
 from lightrag.api.routers.calculate_routes import create_calculate_routes
+from lightrag.api.routers.auth_routes import create_auth_routes
+from lightrag.api.user_roles import (
+    build_user_role_llm_funcs,
+    configured_user_role_parser_engines,
+    normalize_parser_engine_name,
+    parser_variant_workspace,
+)
+from lightrag.api.db.parsed_variants_db import ParsedVariantsRepo
+from lightrag.base import DocStatus
 
 from lightrag.utils import logger, set_verbose_debug
 from lightrag.kg.shared_storage import (
@@ -70,7 +80,6 @@ from lightrag.kg.shared_storage import (
     cleanup_keyed_lock,
     finalize_share_data,
 )
-from fastapi.security import OAuth2PasswordRequestForm
 from lightrag.api.auth import auth_handler
 
 # use the .env that is inside the current folder
@@ -82,9 +91,31 @@ load_dotenv(dotenv_path=".env", override=False)
 webui_title = os.getenv("WEBUI_TITLE")
 webui_description = os.getenv("WEBUI_DESCRIPTION")
 
-# Global authentication configuration
-auth_configured = bool(auth_handler.accounts)
 
+async def _seed_legacy_parser_variants(rag: LightRAG) -> None:
+    variants_repo = getattr(rag, "parsed_variants", None)
+    if variants_repo is None:
+        return
+    try:
+        docs = await rag.get_docs_by_status(DocStatus.PROCESSED)
+    except Exception as exc:
+        logger.warning("Unable to seed legacy parser variants: %s", exc)
+        return
+    for doc_id in docs:
+        try:
+            existing = variants_repo.list_variants(doc_id)
+            if any(record.parser_engine == "legacy" for record in existing):
+                continue
+            variants_repo.upsert_variant(
+                doc_id=doc_id,
+                parser_engine="legacy",
+                status="available",
+                storage_ref=getattr(rag, "workspace", ""),
+            )
+        except Exception as exc:
+            logger.warning(
+                "Unable to seed legacy parser variant for doc %s: %s", doc_id, exc
+            )
 
 def _inject_swagger_theme(html: str, theme: str) -> str:
     if theme not in {"dark", "light"}:
@@ -1262,6 +1293,12 @@ def create_app(args):
     # Check if API key is provided either through env var or args
     api_key = os.getenv("LIGHTRAG_API_KEY") or args.key
 
+    # lightrag.utils_pipeline.configured_input_dir() reads the INPUT_DIR env
+    # var directly (not args.input_dir) to resolve parser source files. Sync
+    # it here so a --input-dir CLI override (e.g. start_project.ps1's
+    # data\inputs) isn't silently ignored during parsing.
+    os.environ["INPUT_DIR"] = str(args.input_dir)
+
     # Initialize document manager with workspace support for data isolation
     doc_manager = DocumentManager(args.input_dir, workspace=args.workspace)
 
@@ -1275,9 +1312,14 @@ def create_app(args):
             # Initialize database connections
             # Note: initialize_storages() now auto-initializes pipeline_status for rag.workspace
             await rag.initialize_storages()
+            for variant_rag in getattr(rag, "parser_variant_rags", {}).values():
+                await variant_rag.initialize_storages()
 
             # Data migration regardless of storage implementation
             await rag.check_and_migrate_data()
+            for variant_rag in getattr(rag, "parser_variant_rags", {}).values():
+                await variant_rag.check_and_migrate_data()
+            await _seed_legacy_parser_variants(rag)
 
             ASCIIColors.green("\nServer is ready to accept connections! 🚀\n")
 
@@ -1286,6 +1328,8 @@ def create_app(args):
         finally:
             # Clean up database connections
             await rag.finalize_storages()
+            for variant_rag in getattr(rag, "parser_variant_rags", {}).values():
+                await variant_rag.finalize_storages()
 
             if "LIGHTRAG_GUNICORN_MODE" not in os.environ:
                 # Only perform cleanup in Uvicorn single-process mode
@@ -1358,7 +1402,13 @@ def create_app(args):
             )
         else:
             # For other endpoints, return the default FastAPI validation error
-            return JSONResponse(status_code=422, content={"detail": exc.errors()})
+            # jsonable_encoder is required: pydantic v2 embeds the raw
+            # exception object in errors()[i]['ctx'] for validators that
+            # raise ValueError with a custom message, which json.dumps
+            # can't serialize on its own.
+            return JSONResponse(
+                status_code=422, content={"detail": jsonable_encoder(exc.errors())}
+            )
 
     def get_cors_origins():
         """Get allowed origins from global_args
@@ -2006,11 +2056,32 @@ def create_app(args):
         for spec in ROLES
     }
 
-    # Initialize RAG with unified configuration
-    try:
-        rag = LightRAG(
+    role_llm_config_objects = {
+        spec.name: RoleLLMConfig(
+            func=role_llm_configs[spec.name]["func"],
+            kwargs=role_llm_configs[spec.name]["kwargs"],
+            max_async=role_llm_configs[spec.name]["max_async"],
+            timeout=role_llm_configs[spec.name]["timeout"],
+            metadata={
+                "base_binding": args.llm_binding,
+                "binding": role_llm_configs[spec.name]["binding"],
+                "model": role_llm_configs[spec.name]["model"],
+                "host": role_llm_configs[spec.name]["host"],
+                "api_key": role_llm_configs[spec.name]["api_key"],
+                "provider_options": role_llm_configs[spec.name]["provider_options"],
+                "bedrock_aws_options": role_llm_configs[spec.name][
+                    "bedrock_aws_options"
+                ],
+                "is_cross_provider": role_llm_configs[spec.name]["is_cross_provider"],
+            },
+        )
+        for spec in ROLES
+    }
+
+    def create_rag_for_workspace(workspace: str) -> LightRAG:
+        return LightRAG(
             working_dir=args.working_dir,
-            workspace=args.workspace,
+            workspace=workspace,
             llm_model_func=create_llm_model_func(args.llm_binding),
             llm_model_name=args.llm_model,
             llm_model_max_async=args.max_async,
@@ -2041,32 +2112,12 @@ def create_app(args):
             max_graph_nodes=args.max_graph_nodes,
             addon_params=addon_params,
             ollama_server_infos=ollama_server_infos,
-            role_llm_configs={
-                spec.name: RoleLLMConfig(
-                    func=role_llm_configs[spec.name]["func"],
-                    kwargs=role_llm_configs[spec.name]["kwargs"],
-                    max_async=role_llm_configs[spec.name]["max_async"],
-                    timeout=role_llm_configs[spec.name]["timeout"],
-                    metadata={
-                        "base_binding": args.llm_binding,
-                        "binding": role_llm_configs[spec.name]["binding"],
-                        "model": role_llm_configs[spec.name]["model"],
-                        "host": role_llm_configs[spec.name]["host"],
-                        "api_key": role_llm_configs[spec.name]["api_key"],
-                        "provider_options": role_llm_configs[spec.name][
-                            "provider_options"
-                        ],
-                        "bedrock_aws_options": role_llm_configs[spec.name][
-                            "bedrock_aws_options"
-                        ],
-                        "is_cross_provider": role_llm_configs[spec.name][
-                            "is_cross_provider"
-                        ],
-                    },
-                )
-                for spec in ROLES
-            },
+            role_llm_configs=role_llm_config_objects,
         )
+
+    # Initialize RAG with unified configuration
+    try:
+        rag = create_rag_for_workspace(args.workspace)
     except Exception as e:
         logger.error(f"Failed to initialize LightRAG: {e}")
         raise
@@ -2079,6 +2130,22 @@ def create_app(args):
             create_role_llm_model_kwargs(role, meta),
         )
     )
+    rag.user_role_llm_funcs = build_user_role_llm_funcs(create_role_llm_func)
+    rag.parsed_variants = ParsedVariantsRepo.from_runtime(args.working_dir)
+    rag.parser_variant_rags = {
+        normalize_parser_engine_name(engine): create_rag_for_workspace(
+            parser_variant_workspace(args.workspace, engine)
+        )
+        for engine in configured_user_role_parser_engines()
+    }
+    for variant_rag in rag.parser_variant_rags.values():
+        variant_rag.register_role_llm_builder(
+            lambda role, meta: (
+                create_role_llm_func(role, meta),
+                create_role_llm_model_kwargs(role, meta),
+            )
+        )
+        variant_rag.user_role_llm_funcs = rag.user_role_llm_funcs
 
     # Add routes
     # root_path is set on the app for reverse proxy support;
@@ -2087,6 +2154,7 @@ def create_app(args):
     app.include_router(create_query_routes(rag, api_key, args.top_k))
     app.include_router(create_graph_routes(rag, api_key))
     app.include_router(create_calculate_routes(rag, api_key))
+    app.include_router(create_auth_routes(api_key))
 
     # Add Ollama API routes
     ollama_api = OllamaAPI(rag, top_k=args.top_k, api_key=api_key)
@@ -2134,7 +2202,7 @@ def create_app(args):
     async def get_auth_status():
         """Get authentication status and guest token if auth is not configured"""
 
-        if not auth_handler.accounts:
+        if not auth_handler.is_auth_configured():
             # Authentication not configured, return guest token
             guest_token = auth_handler.create_token(
                 username="guest", role="guest", metadata={"auth_mode": "disabled"}
@@ -2153,41 +2221,6 @@ def create_app(args):
 
         return {
             "auth_configured": True,
-            "auth_mode": "enabled",
-            "core_version": core_version,
-            "api_version": api_version_display,
-            "webui_title": webui_title,
-            "webui_description": webui_description,
-        }
-
-    @app.post("/login")
-    async def login(form_data: OAuth2PasswordRequestForm = Depends()):
-        if not auth_handler.accounts:
-            # Authentication not configured, return guest token
-            guest_token = auth_handler.create_token(
-                username="guest", role="guest", metadata={"auth_mode": "disabled"}
-            )
-            return {
-                "access_token": guest_token,
-                "token_type": "bearer",
-                "auth_mode": "disabled",
-                "message": "Authentication is disabled. Using guest access.",
-                "core_version": core_version,
-                "api_version": api_version_display,
-                "webui_title": webui_title,
-                "webui_description": webui_description,
-            }
-        username = form_data.username
-        if not auth_handler.verify_password(username, form_data.password):
-            raise HTTPException(status_code=401, detail="Incorrect credentials")
-
-        # Regular user login
-        user_token = auth_handler.create_token(
-            username=username, role="user", metadata={"auth_mode": "enabled"}
-        )
-        return {
-            "access_token": user_token,
-            "token_type": "bearer",
             "auth_mode": "enabled",
             "core_version": core_version,
             "api_version": api_version_display,
@@ -2277,7 +2310,7 @@ def create_app(args):
                 or pipeline_pending_enqueues > 0
             )
 
-            if not auth_configured:
+            if not auth_handler.is_auth_configured():
                 auth_mode = "disabled"
             else:
                 auth_mode = "enabled"

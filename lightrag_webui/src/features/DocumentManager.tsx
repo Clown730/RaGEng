@@ -39,10 +39,11 @@ import {
 } from '@/api/lightrag'
 import { errorMessage } from '@/lib/utils'
 import { toast } from 'sonner'
-import { useBackendState } from '@/stores/state'
+import { useAuthStore, useBackendState } from '@/stores/state'
 import { copyToClipboard } from '@/utils/clipboard'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 
-import { RefreshCwIcon, ActivityIcon, ArrowUpIcon, ArrowDownIcon, RotateCcwIcon, CheckSquareIcon, XIcon, AlertTriangle, Info, CopyIcon } from 'lucide-react'
+import { RefreshCwIcon, ActivityIcon, ArrowUpIcon, ArrowDownIcon, RotateCcwIcon, CheckSquareIcon, XIcon, AlertTriangle, Info, CopyIcon, SlidersHorizontalIcon } from 'lucide-react'
 import PipelineStatusDialog from '@/components/documents/PipelineStatusDialog'
 import {
   getStatusBucket,
@@ -58,6 +59,21 @@ type StatusDisplayConfig = {
 }
 
 const STATUS_BUCKETS: StatusBucket[] = ['completed', 'parse', 'analyze', 'process', 'failed']
+const documentsPanelEase = [0.77, 0, 0.175, 1] as const
+const documentsPanelShape = {
+  borderTopLeftRadius: 20,
+  borderBottomLeftRadius: 20,
+}
+const closedDocumentsPanelShape = {
+  x: '105%',
+  borderTopLeftRadius: 260,
+  borderBottomLeftRadius: 260,
+}
+const documentsPanelStack = [
+  { className: 'bg-zinc-500', openDelay: 0, closeDelay: 0.12, zIndex: 111 },
+  { className: 'bg-zinc-700', openDelay: 0.055, closeDelay: 0.055, zIndex: 112 },
+  { className: 'bg-background', openDelay: 0.11, closeDelay: 0, zIndex: 113 },
+]
 
 // Utility functions defined outside component for better performance and to avoid dependency issues
 const getCountValue = (counts: Record<string, number>, ...keys: string[]): number => {
@@ -369,6 +385,7 @@ type RefreshRequest =
   };
 
 export default function DocumentManager() {
+  const reduceMotion = useReducedMotion() ?? false
   // Track component mount status
   const isMountedRef = useRef(true);
 
@@ -392,9 +409,12 @@ export default function DocumentManager() {
   }, []);
 
   const [showPipelineStatus, setShowPipelineStatus] = useState(false)
-  const { t, i18n } = useTranslation()
+  const [documentsPanelOpen, setDocumentsPanelOpen] = useState(false)
+  const { t } = useTranslation()
   const health = useBackendState.use.health()
   const pipelineActive = useBackendState.use.pipelineActive()
+  const isGuestMode = useAuthStore.use.isGuestMode()
+  const guestWriteDisabledTooltip = 'Guests can view documents but cannot change them.'
 
   // Legacy state for backward compatibility
   const [docs, setDocs] = useState<DocsStatusesResponse | null>(null)
@@ -1143,6 +1163,10 @@ export default function DocumentManager() {
   }, [refreshDocumentsThrottled, clearPollingInterval, isCircuitBreakerOpen, recordSuccess]);
 
   const scanDocuments = useCallback(async () => {
+    if (isGuestMode) {
+      toast.info(guestWriteDisabledTooltip)
+      return
+    }
     try {
       if (!isMountedRef.current) return;
 
@@ -1169,7 +1193,7 @@ export default function DocumentManager() {
         toast.error(t('documentPanel.documentManager.errors.scanFailed', { error: errorMessage(err) }));
       }
     }
-  }, [t, startActivityProbe, refreshDocumentsThrottled])
+  }, [isGuestMode, guestWriteDisabledTooltip, t, startActivityProbe, refreshDocumentsThrottled])
 
   // Handle manual refresh with pagination reset logic
   const handleManualRefresh = useCallback(async () => {
@@ -1368,196 +1392,31 @@ export default function DocumentManager() {
   ]);
 
   return (
-    <Card className="!rounded-none !overflow-hidden flex flex-col h-full min-h-0">
-      <CardHeader className="py-2 px-6">
-        <CardTitle className="text-lg">{t('documentPanel.documentManager.title')}</CardTitle>
+    <Card className="!rounded-none !overflow-hidden !border-0 !shadow-none flex flex-col h-full min-h-0">
+      <CardHeader className="flex h-12 shrink-0 flex-row items-center justify-between px-3 py-0">
+        <CardTitle className="text-base">{t('documentPanel.documentManager.title')}</CardTitle>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => setDocumentsPanelOpen(true)}
+          tooltip={t('documentPanel.documentManager.title')}
+        >
+          <SlidersHorizontalIcon />
+        </Button>
       </CardHeader>
-      <CardContent className="flex-1 flex flex-col min-h-0 overflow-auto">
-        <div className="flex justify-between items-center gap-2 mb-2">
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              onClick={scanDocuments}
-              side="bottom"
-              tooltip={t('documentPanel.documentManager.scanTooltip')}
-              size="sm"
-            >
-              <RefreshCwIcon /> {t('documentPanel.documentManager.scanButton')}
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => setShowPipelineStatus(true)}
-              side="bottom"
-              tooltip={t('documentPanel.documentManager.pipelineStatusTooltip')}
-              size="sm"
-              className={cn(
-                pipelineActive && 'pipeline-busy'
-              )}
-            >
-              <ActivityIcon /> {t('documentPanel.documentManager.pipelineStatusButton')}
-            </Button>
-          </div>
-
-          {/* Pagination Controls in the middle */}
-          {pagination.total_pages > 1 && (
-            <PaginationControls
-              currentPage={pagination.page}
-              totalPages={pagination.total_pages}
-              pageSize={pagination.page_size}
-              totalCount={pagination.total_count}
-              onPageChange={handlePageChange}
-              onPageSizeChange={handlePageSizeChange}
-              isLoading={isRefreshing}
-              compact={true}
-            />
-          )}
-
-          <div className="flex gap-2">
-            {isSelectionMode && (
-              <DeleteDocumentsDialog
-                selectedDocIds={selectedDocIds}
-                onDocumentsDeleted={handleDocumentsDeleted}
-              />
-            )}
-            {isSelectionMode && hasCurrentPageSelection ? (
-              (() => {
-                const buttonProps = getSelectionButtonProps();
-                const IconComponent = buttonProps.icon;
-                return (
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={buttonProps.action}
-                    side="bottom"
-                    tooltip={buttonProps.text}
-                  >
-                    <IconComponent className="h-4 w-4" />
-                    {buttonProps.text}
-                  </Button>
-                );
-              })()
-            ) : !isSelectionMode ? (
-              <ClearDocumentsDialog onDocumentsCleared={handleDocumentsCleared} />
-            ) : null}
-            <UploadDocumentsDialog
-              onUploadBatchAccepted={() => startActivityProbe('upload')}
-              onDocumentsUploaded={async () => { refreshDocumentsThrottled() }}
-            />
-            <PipelineStatusDialog
-              open={showPipelineStatus}
-              onOpenChange={setShowPipelineStatus}
-            />
-          </div>
-        </div>
-
-        <Card className="flex-1 flex flex-col border rounded-md min-h-0 mb-2">
-          <CardHeader className="flex-none py-2 px-4">
-            <div className="flex justify-between items-center">
-              <CardTitle>{t('documentPanel.documentManager.uploadedTitle')}</CardTitle>
-              <div className="flex items-center gap-2">
-                <div className="flex gap-1" dir={i18n.dir()}>
-                  <Button
-                    size="sm"
-                    variant={statusFilter === 'all' ? 'secondary' : 'outline'}
-                    onClick={() => handleStatusFilterChange('all')}
-                    disabled={isRefreshing}
-                    className={cn(
-                      statusFilter === 'all' && 'bg-gray-100 dark:bg-gray-900 font-medium border border-gray-400 dark:border-gray-500 shadow-sm'
-                    )}
-                  >
-                    {t('documentPanel.documentManager.filters.all')} ({statusCounts.all || documentCounts.all})
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant={statusFilter === 'completed' ? 'secondary' : 'outline'}
-                    onClick={() => handleStatusFilterChange('completed')}
-                    disabled={isRefreshing}
-                    className={cn(
-                      completedCount > 0 ? 'text-green-600' : 'text-gray-500',
-                      statusFilter === 'completed' && 'bg-green-100 dark:bg-green-900/30 font-medium border border-green-400 dark:border-green-600 shadow-sm'
-                    )}
-                  >
-                    {t('documentPanel.documentManager.filters.completed')} ({completedCount})
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant={statusFilter === 'parse' ? 'secondary' : 'outline'}
-                    onClick={() => handleStatusFilterChange('parse')}
-                    disabled={isRefreshing}
-                    className={cn(
-                      parseCount > 0 ? 'text-cyan-600' : 'text-gray-500',
-                      statusFilter === 'parse' && 'bg-cyan-100 dark:bg-cyan-900/30 font-medium border border-cyan-400 dark:border-cyan-600 shadow-sm'
-                    )}
-                  >
-                    {t('documentPanel.documentManager.filters.parse')} ({parseCount})
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant={statusFilter === 'analyze' ? 'secondary' : 'outline'}
-                    onClick={() => handleStatusFilterChange('analyze')}
-                    disabled={isRefreshing}
-                    className={cn(
-                      analyzeCount > 0 ? 'text-indigo-600' : 'text-gray-500',
-                      statusFilter === 'analyze' && 'bg-indigo-100 dark:bg-indigo-900/30 font-medium border border-indigo-400 dark:border-indigo-600 shadow-sm'
-                    )}
-                  >
-                    {t('documentPanel.documentManager.filters.analyze')} ({analyzeCount})
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant={statusFilter === 'process' ? 'secondary' : 'outline'}
-                    onClick={() => handleStatusFilterChange('process')}
-                    disabled={isRefreshing}
-                    className={cn(
-                      processCount > 0 ? 'text-blue-600' : 'text-gray-500',
-                      statusFilter === 'process' && 'bg-blue-100 dark:bg-blue-900/30 font-medium border border-blue-400 dark:border-blue-600 shadow-sm'
-                    )}
-                  >
-                    {t('documentPanel.documentManager.filters.process')} ({processCount})
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant={statusFilter === 'failed' ? 'secondary' : 'outline'}
-                    onClick={() => handleStatusFilterChange('failed')}
-                    disabled={isRefreshing}
-                    className={cn(
-                      failedCount > 0 ? 'text-red-600' : 'text-gray-500',
-                      statusFilter === 'failed' && 'bg-red-100 dark:bg-red-900/30 font-medium border border-red-400 dark:border-red-600 shadow-sm'
-                    )}
-                  >
-                    {t('documentPanel.documentManager.filters.failed')} ({failedCount})
-                  </Button>
-                </div>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={handleManualRefresh}
-                  disabled={isRefreshing}
-                  side="bottom"
-                  tooltip={t('documentPanel.documentManager.refreshTooltip')}
-                >
-                  <RotateCcwIcon className="h-4 w-4" />
-                </Button>
-              </div>
-              <div className="flex items-center gap-2">
-                <label
-                  htmlFor="toggle-filename-btn"
-                  className="text-sm text-gray-500"
-                >
-                  {t('documentPanel.documentManager.fileNameLabel')}
-                </label>
-                <Button
-                  id="toggle-filename-btn"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setShowFileName(!showFileName)}
-                  className="border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800"
-                >
-                  {showFileName
-                    ? t('documentPanel.documentManager.hideButton')
-                    : t('documentPanel.documentManager.showButton')
-                  }
-                </Button>
+      <CardContent className="flex-1 flex flex-col min-h-0 overflow-auto px-3 pb-3 gap-0">
+        <Card className="neo-flat !border-0 flex-1 flex flex-col rounded-md min-h-0 mb-2">
+          <CardHeader className="flex-none py-2 px-3 gap-1.5">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <CardTitle className="text-sm">{t('documentPanel.documentManager.uploadedTitle')}</CardTitle>
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <span>{t('documentPanel.documentManager.filters.all')} {statusCounts.all || documentCounts.all}</span>
+                {statusFilter !== 'all' && (
+                  <span>
+                    {t('documentPanel.documentManager.columns.status')}: {t(`documentPanel.documentManager.filters.${statusFilter}`)}
+                  </span>
+                )}
               </div>
             </div>
             <CardDescription aria-hidden="true" className="hidden">{t('documentPanel.documentManager.uploadedDescription')}</CardDescription>
@@ -1574,10 +1433,10 @@ export default function DocumentManager() {
             )}
             {docs && (
               <div className="absolute inset-0 flex min-h-0 flex-col p-0">
-                <div className="absolute inset-[-1px] flex flex-col p-0 border rounded-md border-gray-200 dark:border-gray-700 overflow-hidden">
+                <div className="neo-inset absolute inset-[-1px] flex flex-col p-0 rounded-md overflow-hidden">
                   <TooltipProvider>
                     <Table className="w-full">
-                      <TableHeader className="sticky top-0 bg-background z-10 shadow-sm">
+                      <TableHeader className="sticky top-0 bg-background z-10 shadow-sm [&_th]:h-8 [&_th]:py-1.5 [&_th]:text-xs">
                         <TableRow className="border-b bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/75 shadow-[inset_0_-1px_0_rgba(0,0,0,0.1)]">
                           <TableHead
                             onClick={() => handleSort('id')}
@@ -1630,7 +1489,7 @@ export default function DocumentManager() {
                           </TableHead>
                         </TableRow>
                       </TableHeader>
-                      <TableBody className="text-sm overflow-auto">
+                      <TableBody className="text-xs overflow-auto [&_td]:py-1.5">
                         {filteredAndSortedDocs && filteredAndSortedDocs.map((doc) => (
                           <TableRow key={doc.id}>
                             <TableCell className="truncate font-mono overflow-visible max-w-[250px]">
@@ -1714,6 +1573,299 @@ export default function DocumentManager() {
           </CardContent>
         </Card>
       </CardContent>
+
+      <PipelineStatusDialog
+        open={showPipelineStatus}
+        onOpenChange={setShowPipelineStatus}
+      />
+
+      <AnimatePresence>
+        {documentsPanelOpen && (
+          <>
+            <motion.div
+              aria-hidden="true"
+              onClick={() => setDocumentsPanelOpen(false)}
+              className="fixed top-14 right-0 bottom-0 left-0 z-[100] bg-black/35"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0.08 : 0.18 }}
+            />
+            <div className="pointer-events-none fixed right-0 bottom-3 z-[111] h-[min(560px,calc(100dvh-4.75rem))] w-[min(400px,calc(100vw-1rem))] overflow-hidden">
+              {documentsPanelStack.slice(0, 2).map((panel) => (
+                <motion.div
+                  key={panel.className}
+                  aria-hidden="true"
+                  className={`absolute inset-0 origin-right shadow-2xl shadow-zinc-950/30 ${panel.className}`}
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 1, ...closedDocumentsPanelShape }}
+                  animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: 0, ...documentsPanelShape }}
+                  exit={
+                    reduceMotion
+                      ? { opacity: 0 }
+                      : {
+                        opacity: 1,
+                        ...closedDocumentsPanelShape,
+                        transition: {
+                          delay: panel.closeDelay,
+                          duration: 0.58,
+                          ease: documentsPanelEase,
+                          borderTopLeftRadius: { duration: 0.72, ease: 'linear' },
+                          borderBottomLeftRadius: { duration: 0.72, ease: 'linear' },
+                        },
+                      }
+                  }
+                  style={{ zIndex: panel.zIndex }}
+                  transition={{
+                    delay: reduceMotion ? 0 : panel.openDelay,
+                    duration: reduceMotion ? 0.12 : 0.58,
+                    ease: documentsPanelEase,
+                    borderTopLeftRadius: { duration: reduceMotion ? 0.12 : 0.72, ease: 'linear' },
+                    borderBottomLeftRadius: { duration: reduceMotion ? 0.12 : 0.72, ease: 'linear' },
+                  }}
+                />
+              ))}
+              <motion.aside
+                aria-label={t('documentPanel.documentManager.title')}
+                className="pointer-events-auto absolute inset-0 flex origin-right flex-col overflow-hidden border-l bg-background shadow-2xl shadow-zinc-950/40"
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 1, ...closedDocumentsPanelShape }}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: 0, ...documentsPanelShape }}
+                exit={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : {
+                      opacity: 1,
+                      ...closedDocumentsPanelShape,
+                      transition: {
+                        delay: documentsPanelStack[2].closeDelay,
+                        duration: 0.58,
+                        ease: documentsPanelEase,
+                        borderTopLeftRadius: { duration: 0.72, ease: 'linear' },
+                        borderBottomLeftRadius: { duration: 0.72, ease: 'linear' },
+                      },
+                    }
+                }
+                style={{ zIndex: documentsPanelStack[2].zIndex }}
+                transition={{
+                  delay: reduceMotion ? 0 : documentsPanelStack[2].openDelay,
+                  duration: reduceMotion ? 0.12 : 0.58,
+                  ease: documentsPanelEase,
+                  borderTopLeftRadius: { duration: reduceMotion ? 0.12 : 0.72, ease: 'linear' },
+                  borderBottomLeftRadius: { duration: reduceMotion ? 0.12 : 0.72, ease: 'linear' },
+                }}
+              >
+                <div className="flex h-11 shrink-0 items-center justify-between border-b px-3">
+                  <h2 className="text-sm font-semibold">{t('documentPanel.documentManager.title')}</h2>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="size-8"
+                    onClick={() => setDocumentsPanelOpen(false)}
+                    tooltip={t('common.close', 'Close')}
+                  >
+                    <XIcon className="size-4" />
+                  </Button>
+                </div>
+                <div className="min-h-0 flex-1 space-y-3 overflow-auto px-3 py-2.5 text-xs">
+                  <section className="space-y-2">
+                    <h3 className="text-xs font-semibold">{t('documentPanel.documentManager.uploadedTitle')}</h3>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <Button
+                        variant="ghost"
+                        onClick={scanDocuments}
+                        side="bottom"
+                        tooltip={isGuestMode ? guestWriteDisabledTooltip : t('documentPanel.documentManager.scanTooltip')}
+                        size="sm"
+                        disabled={isGuestMode}
+                        className="neo-raised h-8 justify-start !border-0 px-2 text-xs"
+                      >
+                        <RefreshCwIcon /> {t('documentPanel.documentManager.scanButton')}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        onClick={() => setShowPipelineStatus(true)}
+                        side="bottom"
+                        tooltip={t('documentPanel.documentManager.pipelineStatusTooltip')}
+                        size="sm"
+                        className={cn(
+                          'neo-raised h-8 justify-start !border-0 px-2 text-xs',
+                          pipelineActive && 'pipeline-busy'
+                        )}
+                      >
+                        <ActivityIcon /> {t('documentPanel.documentManager.pipelineStatusButton')}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={handleManualRefresh}
+                        disabled={isRefreshing}
+                        side="bottom"
+                        tooltip={t('documentPanel.documentManager.refreshTooltip')}
+                        className="neo-raised h-8 justify-start !border-0 px-2 text-xs"
+                      >
+                        <RotateCcwIcon className="h-4 w-4" />
+                        {t('documentPanel.documentManager.refreshTooltip')}
+                      </Button>
+                      <Button
+                        id="toggle-filename-btn"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setShowFileName(!showFileName)}
+                        className="neo-raised h-8 justify-start !border-0 px-2 text-xs"
+                      >
+                        {showFileName
+                          ? t('documentPanel.documentManager.hideButton')
+                          : t('documentPanel.documentManager.showButton')
+                        }
+                      </Button>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5 [&_button]:h-8 [&_button]:justify-start [&_button]:px-2 [&_button]:text-xs">
+                      <UploadDocumentsDialog
+                        disabled={isGuestMode}
+                        disabledTooltip={guestWriteDisabledTooltip}
+                        onUploadBatchAccepted={() => startActivityProbe('upload')}
+                        onDocumentsUploaded={async () => { refreshDocumentsThrottled() }}
+                      />
+                      {isSelectionMode && (
+                        <DeleteDocumentsDialog
+                          selectedDocIds={selectedDocIds}
+                          onDocumentsDeleted={handleDocumentsDeleted}
+                          disabled={isGuestMode}
+                          disabledTooltip={guestWriteDisabledTooltip}
+                        />
+                      )}
+                      {isSelectionMode && hasCurrentPageSelection ? (
+                        (() => {
+                          const buttonProps = getSelectionButtonProps();
+                          const IconComponent = buttonProps.icon;
+                          return (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={buttonProps.action}
+                              side="bottom"
+                              tooltip={buttonProps.text}
+                            >
+                              <IconComponent className="h-4 w-4" />
+                              {buttonProps.text}
+                            </Button>
+                          );
+                        })()
+                      ) : !isSelectionMode ? (
+                        <ClearDocumentsDialog
+                          onDocumentsCleared={handleDocumentsCleared}
+                          disabled={isGuestMode}
+                          disabledTooltip={guestWriteDisabledTooltip}
+                        />
+                      ) : null}
+                    </div>
+                  </section>
+
+                  <section className="space-y-2">
+                    <h3 className="text-xs font-semibold">{t('documentPanel.documentManager.columns.status')}</h3>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => handleStatusFilterChange('all')}
+                        disabled={isRefreshing}
+                        className={cn(
+                          'h-8 justify-start px-2 text-xs !border-0',
+                          statusFilter === 'all' ? 'neo-pressed font-medium' : 'neo-raised hover:bg-foreground/5'
+                        )}
+                      >
+                        {t('documentPanel.documentManager.filters.all')} ({statusCounts.all || documentCounts.all})
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => handleStatusFilterChange('completed')}
+                        disabled={isRefreshing}
+                        className={cn(
+                          'h-8 justify-start px-2 text-xs !border-0',
+                          completedCount > 0 ? 'text-green-600 dark:text-green-400' : 'text-gray-500',
+                          statusFilter === 'completed' ? 'neo-pressed font-medium' : 'neo-raised hover:bg-foreground/5'
+                        )}
+                      >
+                        {t('documentPanel.documentManager.filters.completed')} ({completedCount})
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => handleStatusFilterChange('parse')}
+                        disabled={isRefreshing}
+                        className={cn(
+                          'h-8 justify-start px-2 text-xs !border-0',
+                          parseCount > 0 ? 'text-cyan-600 dark:text-cyan-400' : 'text-gray-500',
+                          statusFilter === 'parse' ? 'neo-pressed font-medium' : 'neo-raised hover:bg-foreground/5'
+                        )}
+                      >
+                        {t('documentPanel.documentManager.filters.parse')} ({parseCount})
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => handleStatusFilterChange('analyze')}
+                        disabled={isRefreshing}
+                        className={cn(
+                          'h-8 justify-start px-2 text-xs !border-0',
+                          analyzeCount > 0 ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-500',
+                          statusFilter === 'analyze' ? 'neo-pressed font-medium' : 'neo-raised hover:bg-foreground/5'
+                        )}
+                      >
+                        {t('documentPanel.documentManager.filters.analyze')} ({analyzeCount})
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => handleStatusFilterChange('process')}
+                        disabled={isRefreshing}
+                        className={cn(
+                          'h-8 justify-start px-2 text-xs !border-0',
+                          processCount > 0 ? 'text-blue-600 dark:text-blue-400' : 'text-gray-500',
+                          statusFilter === 'process' ? 'neo-pressed font-medium' : 'neo-raised hover:bg-foreground/5'
+                        )}
+                      >
+                        {t('documentPanel.documentManager.filters.process')} ({processCount})
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => handleStatusFilterChange('failed')}
+                        disabled={isRefreshing}
+                        className={cn(
+                          'h-8 justify-start px-2 text-xs !border-0',
+                          failedCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-gray-500',
+                          statusFilter === 'failed' ? 'neo-pressed font-medium' : 'neo-raised hover:bg-foreground/5'
+                        )}
+                      >
+                        {t('documentPanel.documentManager.filters.failed')} ({failedCount})
+                      </Button>
+                    </div>
+                  </section>
+
+                  {pagination.total_pages > 1 && (
+                    <section className="space-y-2">
+                      <h3 className="text-xs font-semibold">{t('pagination.page')}</h3>
+                      <PaginationControls
+                        currentPage={pagination.page}
+                        totalPages={pagination.total_pages}
+                        pageSize={pagination.page_size}
+                        totalCount={pagination.total_count}
+                        onPageChange={handlePageChange}
+                        onPageSizeChange={handlePageSizeChange}
+                        isLoading={isRefreshing}
+                        compact={true}
+                        className="justify-between gap-1 [&_button]:h-8 [&_button]:w-8 [&_input]:h-8 [&_input]:text-xs"
+                      />
+                    </section>
+                  )}
+                </div>
+              </motion.aside>
+            </div>
+          </>
+        )}
+      </AnimatePresence>
     </Card>
   )
 }

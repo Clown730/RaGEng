@@ -117,6 +117,8 @@ def test_initialize_config_allows_custom_token_secret_with_auth_accounts():
 def test_guest_tokens_fall_back_to_default_secret_when_token_secret_missing(
     monkeypatch,
 ):
+    monkeypatch.setenv("BOOTSTRAP_ADMIN_USERNAME", "")
+    monkeypatch.setenv("BOOTSTRAP_ADMIN_PASSWORD", "")
     config = import_real_api_module("lightrag.api.config")
 
     mock_global_args = SimpleNamespace(

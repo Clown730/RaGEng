@@ -47,3 +47,22 @@ export function normalizeWebuiPrefix(
         : '/' + trimmed
   return candidate.replace(/\/+$/, '') + '/'
 }
+
+/**
+ * Combine an optional backend origin with an optional API prefix.
+ *
+ * Browser deployments normally use same-origin requests, so an empty backend
+ * URL returns just the normalized API prefix. Electron injects a real backend
+ * origin at runtime, such as a Cloudflare Tunnel URL.
+ */
+export function normalizeBackendBaseUrl(
+  backendUrl: string | undefined | null,
+  apiPrefix: string | undefined | null
+): string {
+  const prefix = normalizeApiPrefix(apiPrefix)
+  const origin = (backendUrl ?? '').trim().replace(/\/+$/, '')
+  if (!origin) {
+    return prefix
+  }
+  return `${origin}${prefix}`
+}

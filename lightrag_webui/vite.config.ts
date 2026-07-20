@@ -44,6 +44,7 @@ function lightragRuntimeConfigPlugin(env: Record<string, string>): Plugin {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
+  const isElectronBuild = mode === 'electron'
 
   // Dev-only: prefix every proxied endpoint with the simulated site
   // prefix so e.g. `/site01/documents/...` is forwarded to the backend
@@ -67,7 +68,10 @@ export default defineConfig(({ mode }) => {
     // /webui → /webui/ redirect already handles this).
     base: './',
     build: {
-      outDir: path.resolve(__dirname, '../lightrag/api/webui'),
+      outDir: path.resolve(
+        __dirname,
+        isElectronBuild ? '../dist-electron/webui' : '../lightrag/api/webui'
+      ),
       emptyOutDir: true,
       chunkSizeWarningLimit: 3800,
       rollupOptions: {

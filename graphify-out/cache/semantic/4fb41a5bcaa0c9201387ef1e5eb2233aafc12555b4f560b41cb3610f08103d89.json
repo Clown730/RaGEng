@@ -1,0 +1,1 @@
+{"nodes": [{"id": "graph_routes_create_graph_routes", "label": "create_graph_routes()", "file_type": "code", "source_file": "lightrag/api/routers/graph_routes.py", "source_location": "L112", "source_url": null, "captured_at": null, "author": null, "contributor": null}], "edges": [], "hyperedges": []}

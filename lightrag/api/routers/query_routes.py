@@ -3,10 +3,15 @@ This module contains all query-related routes for the LightRAG API.
 """
 
 import json
+import re
 from typing import Any, Dict, List, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException
 from lightrag.base import QueryParam
 from lightrag.api.utils_api import get_combined_auth_dependency
+from lightrag.api.user_roles import (
+    resolve_user_role_llm_func,
+    select_parser_variant_rag_for_query,
+)
 from lightrag.utils import logger
 from pydantic import BaseModel, Field, field_validator
 
@@ -160,6 +165,10 @@ class QueryResponse(BaseModel):
         default=None,
         description="Reference list (Disabled when include_references=False, /query/data always includes references.)",
     )
+    metadata: Optional[Dict[str, Any]] = Field(
+        default=None,
+        description="Optional query metadata such as parser variant selection.",
+    )
 
 
 class QueryDataResponse(BaseModel):
@@ -180,12 +189,104 @@ class StreamChunkResponse(BaseModel):
         default=None,
         description="Reference list (only in first chunk when include_references=True)",
     )
+    metadata: Optional[Dict[str, Any]] = Field(
+        default=None,
+        description="Optional metadata (only in first chunk when present)",
+    )
     response: Optional[str] = Field(
         default=None, description="Response content chunk or complete response"
     )
     error: Optional[str] = Field(
         default=None, description="Error message if processing fails"
     )
+
+
+_PROJECT_ROOT_PATTERN = re.compile(r"proj\w*", re.IGNORECASE)
+
+# Words that carry no filtering intent on their own — stripped before
+# deciding whether a query is bare enumeration or a qualified question.
+_ENUMERATION_STOPWORDS = {
+    "give",
+    "me",
+    "list",
+    "all",
+    "show",
+    "what",
+    "which",
+    "are",
+    "is",
+    "the",
+    "a",
+    "an",
+    "of",
+    "in",
+    "for",
+    "please",
+    "tell",
+    "about",
+    "us",
+    "our",
+    "existing",
+    "current",
+    "total",
+    "how",
+    "many",
+    "there",
+    "name",
+    "names",
+    "and",
+    "to",
+    "have",
+    "has",
+    "do",
+    "we",
+    "you",
+}
+
+
+async def _project_list_answer(rag, query: str) -> Optional[str]:
+    """Deterministic answer for bare enumeration-style project questions.
+
+    Retrieval (top-k similarity) samples the graph rather than scanning it,
+    so "list all projects" style questions get incomplete/wrong answers no
+    matter the model. Project tags are our own ingestion metadata (file_path
+    "[ProjectName] ..." prefix), not something the LLM should have to infer
+    from document content — so answer straight from doc_status instead of
+    routing through AI retrieval.
+
+    Trigger: query mentions "project" (typo-tolerant root match) AND has no
+    other meaningful word left over once stopwords and the "project" root
+    itself are stripped. Any leftover word — a project name, a location
+    ("dubai"), a building type ("school"), anything not in our own metadata
+    tags — means the query is asking something only document content can
+    answer, so we bypass and let normal AI retrieval handle it instead of
+    dumping the full list regardless of what was actually asked.
+    """
+    from lightrag.base import DocStatus
+
+    if not _PROJECT_ROOT_PATTERN.search(query):
+        return None
+
+    words = re.findall(r"[a-zA-Z]+", query.lower())
+    leftover = [
+        w
+        for w in words
+        if w not in _ENUMERATION_STOPWORDS and not _PROJECT_ROOT_PATTERN.fullmatch(w)
+    ]
+    if leftover:
+        return None  # qualified question, let AI retrieval read doc content
+
+    docs = await rag.get_docs_by_status(DocStatus.PROCESSED)
+    projects = set()
+    for doc_status in docs.values():
+        file_path = doc_status.file_path or ""
+        if file_path.startswith("[") and "]" in file_path:
+            projects.add(file_path[1 : file_path.index("]")])
+    if not projects:
+        return None
+    names = sorted(projects)
+
+    return "Projects in the knowledge base:\n" + "\n".join(f"- {p}" for p in names)
 
 
 def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
@@ -197,10 +298,30 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
 
     combined_auth = get_combined_auth_dependency(api_key)
 
+    async def _aquery_llm_for_role(
+        query: str,
+        *,
+        param: QueryParam,
+        token_info: dict[str, Any] | None,
+    ):
+        selection = await select_parser_variant_rag_for_query(rag, token_info)
+        query_rag = selection.rag
+        role_llm_func = resolve_user_role_llm_func(rag, token_info)
+        if role_llm_func is None:
+            result = await query_rag.aquery_llm(query, param=param)
+        else:
+            result = await query_rag.aquery_llm(
+                query,
+                param=param,
+                query_llm_func=role_llm_func,
+            )
+        result.setdefault("metadata", {})
+        result["metadata"]["parser_variant"] = selection.metadata
+        return result
+
     @router.post(
         "/query",
         response_model=QueryResponse,
-        dependencies=[Depends(combined_auth)],
         responses={
             200: {
                 "description": "Successful RAG query response",
@@ -326,7 +447,10 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
             },
         },
     )
-    async def query_text(request: QueryRequest):
+    async def query_text(
+        request: QueryRequest,
+        token_info: dict[str, Any] | None = Depends(combined_auth),
+    ):
         """
         Comprehensive RAG query endpoint with non-streaming response. Parameter "stream" is ignored.
 
@@ -403,17 +527,30 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
                 - 500: Internal processing error (e.g., LLM service unavailable)
         """
         try:
+            deterministic = await _project_list_answer(rag, request.query)
+            if deterministic is not None:
+                return QueryResponse(
+                    response=deterministic,
+                    references=None,
+                    metadata=None,
+                )
+
             param = request.to_query_params(
                 False
             )  # Ensure stream=False for non-streaming endpoint
             # Force stream=False for /query endpoint regardless of include_references setting
             param.stream = False
             # Unified approach: always use aquery_llm for both cases
-            result = await rag.aquery_llm(request.query, param=param)
+            result = await _aquery_llm_for_role(
+                request.query,
+                param=param,
+                token_info=token_info,
+            )
 
             # Extract LLM response and references from unified result
             llm_response = result.get("llm_response", {})
             data = result.get("data", {})
+            result_metadata = result.get("metadata", {})
             references = data.get("references", [])
 
             # Get the non-streaming response content
@@ -446,9 +583,17 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
 
             # Return response with or without references based on request
             if request.include_references:
-                return QueryResponse(response=response_content, references=references)
+                return QueryResponse(
+                    response=response_content,
+                    references=references,
+                    metadata=result_metadata,
+                )
             else:
-                return QueryResponse(response=response_content, references=None)
+                return QueryResponse(
+                    response=response_content,
+                    references=None,
+                    metadata=result_metadata,
+                )
         except Exception as e:
             logger.error(f"Error processing query: {str(e)}", exc_info=True)
             raise HTTPException(status_code=500, detail=str(e))
@@ -468,6 +613,7 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
         async def _generate():
             references = result.get("data", {}).get("references", [])
             llm_response = result.get("llm_response", {})
+            result_metadata = result.get("metadata", {})
 
             # Enrich references with chunk content if requested
             if include_references and include_chunk_content:
@@ -491,8 +637,13 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
 
             if llm_response.get("is_streaming"):
                 # Streaming: references first, then response chunks
+                first_chunk = {}
                 if include_references:
-                    yield f"{json.dumps({'references': references})}\n"
+                    first_chunk["references"] = references
+                if result_metadata:
+                    first_chunk["metadata"] = result_metadata
+                if first_chunk:
+                    yield f"{json.dumps(first_chunk)}\n"
 
                 response_stream = llm_response.get("response_iterator")
                 if response_stream:
@@ -512,6 +663,8 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
                 complete_response = {"response": response_content}
                 if include_references:
                     complete_response["references"] = references
+                if result_metadata:
+                    complete_response["metadata"] = result_metadata
 
                 yield f"{json.dumps(complete_response)}\n"
 
@@ -519,7 +672,6 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
 
     @router.post(
         "/query/stream",
-        dependencies=[Depends(combined_auth)],
         responses={
             200: {
                 "description": "Flexible RAG query response - format depends on stream parameter",
@@ -596,7 +748,10 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
             },
         },
     )
-    async def query_text_stream(request: QueryRequest):
+    async def query_text_stream(
+        request: QueryRequest,
+        token_info: dict[str, Any] | None = Depends(combined_auth),
+    ):
         """
         Advanced RAG query endpoint with flexible streaming response.
 
@@ -724,14 +879,35 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
             Use streaming mode for real-time interfaces and non-streaming for batch processing.
         """
         try:
+            from fastapi.responses import StreamingResponse
+
+            deterministic = await _project_list_answer(rag, request.query)
+            if deterministic is not None:
+
+                async def _deterministic_gen():
+                    yield json.dumps({"response": deterministic}) + "\n"
+
+                return StreamingResponse(
+                    _deterministic_gen(),
+                    media_type="application/x-ndjson",
+                    headers={
+                        "Cache-Control": "no-cache",
+                        "Connection": "keep-alive",
+                        "Content-Type": "application/x-ndjson",
+                        "X-Accel-Buffering": "no",
+                    },
+                )
+
             # Use the stream parameter from the request, defaulting to True if not specified
             stream_mode = request.stream if request.stream is not None else True
             param = request.to_query_params(stream_mode)
 
-            from fastapi.responses import StreamingResponse
-
             # Unified approach: always use aquery_llm for all cases
-            result = await rag.aquery_llm(request.query, param=param)
+            result = await _aquery_llm_for_role(
+                request.query,
+                param=param,
+                token_info=token_info,
+            )
             stream_gen = _build_stream_generator(
                 result=result,
                 include_references=request.include_references,

@@ -36,9 +36,16 @@ const Label = ({
 interface DeleteDocumentsDialogProps {
   selectedDocIds: string[]
   onDocumentsDeleted?: () => Promise<void>
+  disabled?: boolean
+  disabledTooltip?: string
 }
 
-export default function DeleteDocumentsDialog({ selectedDocIds, onDocumentsDeleted }: DeleteDocumentsDialogProps) {
+export default function DeleteDocumentsDialog({
+  selectedDocIds,
+  onDocumentsDeleted,
+  disabled = false,
+  disabledTooltip
+}: DeleteDocumentsDialogProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [confirmText, setConfirmText] = useState('')
@@ -49,6 +56,9 @@ export default function DeleteDocumentsDialog({ selectedDocIds, onDocumentsDelet
 
   // Reset state when dialog closes - handled in onOpenChange to avoid setState in effect
   const handleOpenChange = useCallback((newOpen: boolean) => {
+    if (disabled) {
+      return
+    }
     setOpen(newOpen)
     if (!newOpen) {
       setConfirmText('')
@@ -56,7 +66,7 @@ export default function DeleteDocumentsDialog({ selectedDocIds, onDocumentsDelet
       setDeleteLLMCache(false)
       setIsDeleting(false)
     }
-  }, [])
+  }, [disabled])
 
   const handleDelete = useCallback(async () => {
     if (!isConfirmEnabled || selectedDocIds.length === 0) return
@@ -105,8 +115,9 @@ export default function DeleteDocumentsDialog({ selectedDocIds, onDocumentsDelet
         <Button
           variant="destructive"
           side="bottom"
-          tooltip={t('documentPanel.deleteDocuments.tooltip', { count: selectedDocIds.length })}
+          tooltip={disabled ? disabledTooltip : t('documentPanel.deleteDocuments.tooltip', { count: selectedDocIds.length })}
           size="sm"
+          disabled={disabled}
         >
           <TrashIcon/> {t('documentPanel.deleteDocuments.button')}
         </Button>

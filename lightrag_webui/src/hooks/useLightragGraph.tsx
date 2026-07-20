@@ -5,9 +5,10 @@ import { errorMessage } from '@/lib/utils'
 import * as Constants from '@/lib/constants'
 import { useGraphStore, RawGraph, RawNodeType, RawEdgeType } from '@/stores/graph'
 import { toast } from 'sonner'
-import { queryGraphs } from '@/api/lightrag'
+import { getPopularLabels, queryGraphs } from '@/api/lightrag'
 import { useBackendState } from '@/stores/state'
 import { useSettingsStore } from '@/stores/settings'
+import { popularLabelsDefaultLimit } from '@/lib/constants'
 
 import seedrandom from 'seedrandom'
 import { resolveNodeColor, DEFAULT_NODE_COLOR } from '@/utils/graphColor'
@@ -350,9 +351,18 @@ const useLightrangeGraph = () => {
       if (currentQueryLabel) {
         dataPromise = fetchGraph(currentQueryLabel, currentMaxQueryDepth, currentMaxNodes);
       } else {
-        // 2. If query label is empty, set data to null
-        console.log('Query label is empty, show empty graph')
-        dataPromise = Promise.resolve({ rawGraph: null, is_truncated: false });
+        // 2. If query label is empty, auto-load the most connected label.
+        dataPromise = getPopularLabels(popularLabelsDefaultLimit)
+          .then((labels) => {
+            const firstLabel = labels.find(label => label && label.trim() && label !== '*')
+            if (!firstLabel) {
+              console.log('No popular labels available, show empty graph')
+              return { rawGraph: null, is_truncated: false }
+            }
+
+            useSettingsStore.getState().setQueryLabel(firstLabel)
+            return fetchGraph(firstLabel, currentMaxQueryDepth, currentMaxNodes)
+          })
       }
 
       // 3. Process data

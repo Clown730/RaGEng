@@ -9,11 +9,29 @@ import { useSettingsStore } from '@/stores/settings'
 import { useDebounce } from '@/hooks/useDebounce'
 import QuerySettings from '@/components/retrieval/QuerySettings'
 import { ChatMessage, MessageWithError } from '@/components/retrieval/ChatMessage'
-import { EraserIcon, SendIcon, CopyIcon, SquareIcon } from 'lucide-react'
+import { EraserIcon, SendIcon, CopyIcon, SquareIcon, SlidersHorizontalIcon, XIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
 import { copyToClipboard } from '@/utils/clipboard'
 import type { QueryMode } from '@/api/lightrag'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { isElectronRuntime } from '@/lib/runtimeConfig'
+
+const settingsDrawerEase = [0.77, 0, 0.175, 1] as const
+const settingsDrawerShape = {
+  borderTopLeftRadius: 20,
+  borderBottomLeftRadius: 20,
+}
+const closedSettingsDrawerShape = {
+  x: '105%',
+  borderTopLeftRadius: 260,
+  borderBottomLeftRadius: 260,
+}
+const settingsDrawerStack = [
+  { className: 'bg-zinc-500', openDelay: 0, closeDelay: 0.12, zIndex: 111 },
+  { className: 'bg-zinc-700', openDelay: 0.055, closeDelay: 0.055, zIndex: 112 },
+  { className: 'bg-background', openDelay: 0.11, closeDelay: 0, zIndex: 113 },
+]
 
 // Helper function to generate unique IDs with browser compatibility
 const generateUniqueId = () => {
@@ -103,9 +121,11 @@ const parseCOTContent = (content: string) => {
 
 export default function RetrievalView() {
   const { t } = useTranslation()
+  const reduceMotion = useReducedMotion() ?? false
   // Get current tab to determine if this tab is active (for performance optimization)
   const currentTab = useSettingsStore.use.currentTab()
   const isRetrievalTabActive = currentTab === 'retrieval'
+  const electronRuntime = isElectronRuntime()
 
   const [messages, setMessages] = useState<MessageWithError[]>(() => {
     try {
@@ -139,6 +159,7 @@ export default function RetrievalView() {
   })
   const [inputValue, setInputValue] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
   // Briefly disable the Stop button right after a query starts so a fast
   // double-click on Send (which morphs into Stop at the same position) can't
   // accidentally abort the query it just launched.
@@ -778,8 +799,12 @@ export default function RetrievalView() {
   }, [t])
 
   return (
-    <div className="flex size-full gap-2 px-2 pb-12 overflow-hidden">
-      <div className="flex grow flex-col gap-4">
+    <div
+      className={`relative flex size-full overflow-hidden px-2 ${
+        electronRuntime ? 'pb-3' : 'pb-12'
+      }`}
+    >
+      <div className="flex min-w-0 grow flex-col gap-4">
         <div className="relative grow">
           <div
             ref={messagesContainerRef}
@@ -841,6 +866,15 @@ export default function RetrievalView() {
         >
           {/* Hidden submit button to ensure form meets HTML standards */}
           <input type="submit" style={{ display: 'none' }} tabIndex={-1} />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setSettingsOpen(true)}
+            size="sm"
+            tooltip={t('retrievePanel.querySettings.parametersTitle')}
+          >
+            <SlidersHorizontalIcon />
+          </Button>
           <Button
             type="button"
             variant="outline"
@@ -914,7 +948,102 @@ export default function RetrievalView() {
           )}
         </form>
       </div>
-      <QuerySettings />
+
+      <AnimatePresence>
+        {settingsOpen && (
+          <>
+            <motion.div
+              aria-hidden="true"
+              onClick={() => setSettingsOpen(false)}
+              className="fixed top-14 right-0 bottom-0 left-0 z-[100] bg-black/35"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0.08 : 0.18 }}
+            />
+            <div className="pointer-events-none fixed right-0 bottom-3 z-[111] h-[min(520px,calc(100dvh-4.75rem))] w-[min(380px,calc(100vw-1rem))] overflow-hidden">
+              {settingsDrawerStack.slice(0, 2).map((panel) => (
+                <motion.div
+                  key={panel.className}
+                  aria-hidden="true"
+                  className={`absolute inset-0 origin-right shadow-2xl shadow-zinc-950/30 ${panel.className}`}
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 1, ...closedSettingsDrawerShape }}
+                  animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: 0, ...settingsDrawerShape }}
+                  exit={
+                    reduceMotion
+                      ? { opacity: 0 }
+                      : {
+                        opacity: 1,
+                        ...closedSettingsDrawerShape,
+                        transition: {
+                          delay: panel.closeDelay,
+                          duration: 0.58,
+                          ease: settingsDrawerEase,
+                          borderTopLeftRadius: { duration: 0.72, ease: 'linear' },
+                          borderBottomLeftRadius: { duration: 0.72, ease: 'linear' },
+                        },
+                      }
+                  }
+                  style={{ zIndex: panel.zIndex }}
+                  transition={{
+                    delay: reduceMotion ? 0 : panel.openDelay,
+                    duration: reduceMotion ? 0.12 : 0.58,
+                    ease: settingsDrawerEase,
+                    borderTopLeftRadius: { duration: reduceMotion ? 0.12 : 0.72, ease: 'linear' },
+                    borderBottomLeftRadius: { duration: reduceMotion ? 0.12 : 0.72, ease: 'linear' },
+                  }}
+                />
+              ))}
+              <motion.aside
+                aria-label={t('retrievePanel.querySettings.parametersTitle')}
+                className="pointer-events-auto absolute inset-0 flex origin-right flex-col overflow-hidden border-l bg-background shadow-2xl shadow-zinc-950/40"
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 1, ...closedSettingsDrawerShape }}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: 0, ...settingsDrawerShape }}
+                exit={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : {
+                      opacity: 1,
+                      ...closedSettingsDrawerShape,
+                      transition: {
+                        delay: settingsDrawerStack[2].closeDelay,
+                        duration: 0.58,
+                        ease: settingsDrawerEase,
+                        borderTopLeftRadius: { duration: 0.72, ease: 'linear' },
+                        borderBottomLeftRadius: { duration: 0.72, ease: 'linear' },
+                      },
+                    }
+                }
+                style={{ zIndex: settingsDrawerStack[2].zIndex }}
+                transition={{
+                  delay: reduceMotion ? 0 : settingsDrawerStack[2].openDelay,
+                  duration: reduceMotion ? 0.12 : 0.58,
+                  ease: settingsDrawerEase,
+                  borderTopLeftRadius: { duration: reduceMotion ? 0.12 : 0.72, ease: 'linear' },
+                  borderBottomLeftRadius: { duration: reduceMotion ? 0.12 : 0.72, ease: 'linear' },
+                }}
+              >
+                <div className="flex h-11 shrink-0 items-center justify-between border-b px-3">
+                  <h2 className="text-sm font-semibold">{t('retrievePanel.querySettings.parametersTitle')}</h2>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="size-8"
+                    onClick={() => setSettingsOpen(false)}
+                    tooltip={t('common.close', 'Close')}
+                  >
+                    <XIcon className="size-4" />
+                  </Button>
+                </div>
+                <div className="min-h-0 flex-1 px-3 py-2.5">
+                  <QuerySettings compact hideHeader className="h-full w-full border-0 bg-transparent shadow-none" />
+                </div>
+              </motion.aside>
+            </div>
+          </>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

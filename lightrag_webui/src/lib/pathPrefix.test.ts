@@ -1,6 +1,10 @@
 /// <reference types="bun" />
 import { describe, expect, test } from 'bun:test'
-import { normalizeApiPrefix, normalizeWebuiPrefix } from './pathPrefix'
+import {
+  normalizeApiPrefix,
+  normalizeBackendBaseUrl,
+  normalizeWebuiPrefix
+} from './pathPrefix'
 
 describe('normalizeApiPrefix', () => {
   test('empty / undefined / null collapse to ""', () => {
@@ -63,5 +67,27 @@ describe('normalizeWebuiPrefix', () => {
     expect(normalizeWebuiPrefix(undefined, '/custom')).toBe('/custom/')
     expect(normalizeWebuiPrefix('/', '/custom')).toBe('/custom/')
     expect(normalizeWebuiPrefix('', '/custom/')).toBe('/custom/')
+  })
+})
+
+describe('normalizeBackendBaseUrl', () => {
+  test('uses same-origin API prefix when no backend origin is injected', () => {
+    expect(normalizeBackendBaseUrl(undefined, '/site01')).toBe('/site01')
+    expect(normalizeBackendBaseUrl('', '')).toBe('')
+  })
+
+  test('combines an injected backend origin with the normalized API prefix', () => {
+    expect(
+      normalizeBackendBaseUrl(
+        'https://example.trycloudflare.com/',
+        '/site01/'
+      )
+    ).toBe('https://example.trycloudflare.com/site01')
+  })
+
+  test('omits a trailing slash when the backend has no API prefix', () => {
+    expect(normalizeBackendBaseUrl('https://example.trycloudflare.com/', '/')).toBe(
+      'https://example.trycloudflare.com'
+    )
   })
 })

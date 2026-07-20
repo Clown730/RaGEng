@@ -21,7 +21,7 @@ from lightrag.llm.gemini import gemini_complete_if_cache
 
 load_dotenv(dotenv_path=".env", override=False)
 
-VISION_MODEL = os.getenv("OCR_FALLBACK_MODEL", "gemini-2.5-flash-lite")
+VISION_MODEL = os.getenv("OCR_FALLBACK_MODEL", "gemini-3.1-flash-lite")
 OCR_PROMPT = (
     "Transcribe every word of text visible on this page image exactly as written, "
     "including handwritten text. Preserve line breaks and reading order. "

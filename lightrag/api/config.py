@@ -160,10 +160,19 @@ def validate_auth_configuration(args: argparse.Namespace) -> None:
     """Reject insecure JWT auth settings before the API starts."""
     auth_accounts = (getattr(args, "auth_accounts", "") or "").strip()
     token_secret = (getattr(args, "token_secret", "") or "").strip()
+    bootstrap_username = os.getenv("BOOTSTRAP_ADMIN_USERNAME", "").strip()
+    bootstrap_password = os.getenv("BOOTSTRAP_ADMIN_PASSWORD", "")
 
-    if auth_accounts and (not token_secret or token_secret == DEFAULT_TOKEN_SECRET):
+    auth_enabled = bool(auth_accounts or bootstrap_username or bootstrap_password)
+
+    if auth_enabled and (not token_secret or token_secret == DEFAULT_TOKEN_SECRET):
         raise ValueError(
-            "TOKEN_SECRET must be explicitly set to a non-default value when AUTH_ACCOUNTS is configured."
+            "TOKEN_SECRET must be explicitly set to a non-default value when authentication is configured."
+        )
+
+    if bool(bootstrap_username) != bool(bootstrap_password):
+        raise ValueError(
+            "BOOTSTRAP_ADMIN_USERNAME and BOOTSTRAP_ADMIN_PASSWORD must both be set."
         )
 
 

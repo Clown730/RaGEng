@@ -3,6 +3,7 @@ import { createSelectors } from '@/lib/utils'
 import { checkHealth, LightragStatus } from '@/api/lightrag'
 import { useSettingsStore } from './settings'
 import { healthCheckInterval } from '@/lib/constants'
+import { clearAccessToken, getAccessToken, setAccessToken } from '@/lib/authTokens'
 
 interface BackendState {
   health: boolean
@@ -203,7 +204,7 @@ const getTokenExpiresAt = (token: string): number | null => {
 };
 
 const initAuthState = (): { isAuthenticated: boolean; isGuestMode: boolean; coreVersion: string | null; apiVersion: string | null; username: string | null; webuiTitle: string | null; webuiDescription: string | null; lastTokenRenewal: string | null; tokenExpiresAt: number | null } => {
-  const token = localStorage.getItem('LIGHTRAG-API-TOKEN');
+  const token = getAccessToken();
   const coreVersion = localStorage.getItem('LIGHTRAG-CORE-VERSION');
   const apiVersion = localStorage.getItem('LIGHTRAG-API-VERSION');
   const webuiTitle = localStorage.getItem('LIGHTRAG-WEBUI-TITLE');
@@ -239,7 +240,7 @@ const initAuthState = (): { isAuthenticated: boolean; isGuestMode: boolean; core
   };
 };
 
-export const useAuthStore = create<AuthState>(set => {
+const useAuthStoreBase = create<AuthState>(set => {
   // Get initial state from localStorage
   const initialState = initAuthState();
 
@@ -255,7 +256,7 @@ export const useAuthStore = create<AuthState>(set => {
     tokenExpiresAt: initialState.tokenExpiresAt,
 
     login: (token, isGuest = false, coreVersion = null, apiVersion = null, webuiTitle = null, webuiDescription = null) => {
-      localStorage.setItem('LIGHTRAG-API-TOKEN', token);
+      setAccessToken(token);
 
       if (coreVersion) {
         localStorage.setItem('LIGHTRAG-CORE-VERSION', coreVersion);
@@ -298,7 +299,7 @@ export const useAuthStore = create<AuthState>(set => {
     },
 
     logout: () => {
-      localStorage.removeItem('LIGHTRAG-API-TOKEN');
+      clearAccessToken();
       localStorage.removeItem('LIGHTRAG-LAST-TOKEN-RENEWAL');
 
       const coreVersion = localStorage.getItem('LIGHTRAG-CORE-VERSION');
@@ -370,3 +371,5 @@ export const useAuthStore = create<AuthState>(set => {
     }
   };
 });
+
+export const useAuthStore = createSelectors(useAuthStoreBase)

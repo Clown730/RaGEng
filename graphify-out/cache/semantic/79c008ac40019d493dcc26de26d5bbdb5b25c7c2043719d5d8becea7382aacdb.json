@@ -1,0 +1,1 @@
+{"nodes": [{"id": "vllm_embed_cpu_service", "label": "vLLM Embedding CPU Docker Service", "file_type": "code", "source_file": "scripts/setup/templates/vllm-embed.yml", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null}], "edges": [], "hyperedges": []}

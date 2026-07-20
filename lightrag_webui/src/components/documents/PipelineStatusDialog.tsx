@@ -14,6 +14,7 @@ import Button from '@/components/ui/Button'
 import { getPipelineStatus, cancelPipeline, PipelineStatusResponse } from '@/api/lightrag'
 import { errorMessage } from '@/lib/utils'
 import { cn } from '@/lib/utils'
+import { useAuthStore } from '@/stores/state'
 
 type DialogPosition = 'left' | 'center' | 'right'
 
@@ -31,6 +32,8 @@ export default function PipelineStatusDialog({
   const [position, setPosition] = useState<DialogPosition>('center')
   const [isUserScrolled, setIsUserScrolled] = useState(false)
   const [showCancelConfirm, setShowCancelConfirm] = useState(false)
+  const isGuestMode = useAuthStore.use.isGuestMode()
+  const guestWriteDisabledTooltip = 'Guests can view pipeline status but cannot cancel jobs.'
   const historyRef = useRef<HTMLDivElement>(null)
 
   // Reset UI state whenever the controlling open prop changes.
@@ -89,6 +92,11 @@ export default function PipelineStatusDialog({
 
   // Handle cancel pipeline confirmation
   const handleConfirmCancel = async () => {
+    if (isGuestMode) {
+      toast.info(guestWriteDisabledTooltip)
+      setShowCancelConfirm(false)
+      return
+    }
     setShowCancelConfirm(false)
     try {
       const result = await cancelPipeline()
@@ -103,7 +111,7 @@ export default function PipelineStatusDialog({
   }
 
   // Determine if cancel button should be enabled
-  const canCancel = status?.busy === true && !status?.cancellation_requested
+  const canCancel = status?.busy === true && !status?.cancellation_requested && !isGuestMode
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -195,9 +203,11 @@ export default function PipelineStatusDialog({
                 disabled={!canCancel}
                 onClick={() => setShowCancelConfirm(true)}
                 title={
-                  status?.cancellation_requested
-                    ? t('documentPanel.pipelineStatus.cancelInProgress')
-                    : t('documentPanel.pipelineStatus.cancelTooltip')
+                  isGuestMode
+                    ? guestWriteDisabledTooltip
+                    : status?.cancellation_requested
+                      ? t('documentPanel.pipelineStatus.cancelInProgress')
+                      : t('documentPanel.pipelineStatus.cancelTooltip')
                 }
               >
                 {t('documentPanel.pipelineStatus.cancelButton')}

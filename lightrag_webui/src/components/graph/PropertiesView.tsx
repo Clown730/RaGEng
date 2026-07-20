@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useGraphStore, RawNodeType, RawEdgeType } from '@/stores/graph'
-import { useBackendState } from '@/stores/state'
+import { useAuthStore, useBackendState } from '@/stores/state'
 import Text from '@/components/ui/Text'
 import Button from '@/components/ui/Button'
 import useLightragGraph from '@/hooks/useLightragGraph'
@@ -19,6 +19,11 @@ const PropertiesView = () => {
   const focusedEdge = useGraphStore.use.focusedEdge()
   const graphDataVersion = useGraphStore.use.graphDataVersion()
   const pipelineBusy = useBackendState.use.pipelineBusy()
+  const isGuestMode = useAuthStore.use.isGuestMode()
+  const writeLockedReason = isGuestMode
+    ? 'Guests can view graph data but cannot edit it.'
+    : undefined
+  const graphWriteLocked = pipelineBusy || isGuestMode
 
   const { currentElement, currentType } = useMemo(() => {
     let type: 'node' | 'edge' | null = null
@@ -53,11 +58,19 @@ const PropertiesView = () => {
     return <></>
   }
   return (
-    <div className="bg-background/80 max-w-xs rounded-lg border-2 p-2 text-xs backdrop-blur-lg">
+    <div className="neo-raised max-w-xs rounded-lg p-2 text-xs">
       {currentType == 'node' ? (
-        <NodePropertiesView node={currentElement as any} pipelineBusy={pipelineBusy} />
+        <NodePropertiesView
+          node={currentElement as any}
+          pipelineBusy={graphWriteLocked}
+          writeLockedReason={writeLockedReason}
+        />
       ) : (
-        <EdgePropertiesView edge={currentElement as any} pipelineBusy={pipelineBusy} />
+        <EdgePropertiesView
+          edge={currentElement as any}
+          pipelineBusy={graphWriteLocked}
+          writeLockedReason={writeLockedReason}
+        />
       )}
     </div>
   )
@@ -172,7 +185,8 @@ const PropertyRow = ({
   targetId,
   isEditable = false,
   truncate,
-  pipelineBusy = false
+  pipelineBusy = false,
+  writeLockedReason
 }: {
   name: string
   value: any
@@ -188,6 +202,7 @@ const PropertyRow = ({
   isEditable?: boolean
   truncate?: string
   pipelineBusy?: boolean
+  writeLockedReason?: string
 }) => {
   const { t } = useTranslation()
 
@@ -230,6 +245,7 @@ const PropertyRow = ({
         targetId={targetId}
         isEditable={true}
         pipelineBusy={pipelineBusy}
+        writeLockedReason={writeLockedReason}
         tooltip={tooltip || (typeof value === 'string' ? value : JSON.stringify(value, null, 2))}
       />
     )
@@ -254,7 +270,15 @@ const PropertyRow = ({
   )
 }
 
-const NodePropertiesView = ({ node, pipelineBusy }: { node: NodeType; pipelineBusy: boolean }) => {
+const NodePropertiesView = ({
+  node,
+  pipelineBusy,
+  writeLockedReason
+}: {
+  node: NodeType
+  pipelineBusy: boolean
+  writeLockedReason?: string
+}) => {
   const { t } = useTranslation()
 
   const handleExpandNode = () => {
@@ -278,7 +302,7 @@ const NodePropertiesView = ({ node, pipelineBusy }: { node: NodeType; pipelineBu
               aria-label={t('graphPanel.propertiesView.editLockedByPipeline')}
               aria-disabled="true"
               className="h-7 w-7 border border-amber-400 hover:bg-amber-50 dark:border-amber-600 dark:hover:bg-amber-900/40 !cursor-default"
-              tooltip={t('graphPanel.propertiesView.editLockedByPipeline')}
+              tooltip={writeLockedReason || t('graphPanel.propertiesView.editLockedByPipeline')}
               onClick={(e) => e.preventDefault()}
             >
               <Lock className="h-4 w-4 text-amber-600 dark:text-amber-400" />
@@ -332,6 +356,7 @@ const NodePropertiesView = ({ node, pipelineBusy }: { node: NodeType; pipelineBu
                 isEditable={name === 'description' || name === 'entity_id' || name === 'entity_type'}
                 truncate={node.properties['truncate']}
                 pipelineBusy={pipelineBusy}
+                writeLockedReason={writeLockedReason}
               />
             )
           })}
@@ -361,7 +386,15 @@ const NodePropertiesView = ({ node, pipelineBusy }: { node: NodeType; pipelineBu
   )
 }
 
-const EdgePropertiesView = ({ edge, pipelineBusy }: { edge: EdgeType; pipelineBusy: boolean }) => {
+const EdgePropertiesView = ({
+  edge,
+  pipelineBusy,
+  writeLockedReason
+}: {
+  edge: EdgeType
+  pipelineBusy: boolean
+  writeLockedReason?: string
+}) => {
   const { t } = useTranslation()
   return (
     <div className="flex flex-col gap-2">
@@ -375,7 +408,7 @@ const EdgePropertiesView = ({ edge, pipelineBusy }: { edge: EdgeType; pipelineBu
             aria-label={t('graphPanel.propertiesView.editLockedByPipeline')}
             aria-disabled="true"
             className="h-7 w-7 border border-amber-400 hover:bg-amber-50 dark:border-amber-600 dark:hover:bg-amber-900/40 !cursor-default"
-            tooltip={t('graphPanel.propertiesView.editLockedByPipeline')}
+            tooltip={writeLockedReason || t('graphPanel.propertiesView.editLockedByPipeline')}
             onClick={(e) => e.preventDefault()}
           >
             <Lock className="h-4 w-4 text-amber-600 dark:text-amber-400" />
@@ -419,6 +452,7 @@ const EdgePropertiesView = ({ edge, pipelineBusy }: { edge: EdgeType; pipelineBu
                 isEditable={name === 'description' || name === 'keywords'}
                 truncate={edge.properties['truncate']}
                 pipelineBusy={pipelineBusy}
+                writeLockedReason={writeLockedReason}
               />
             )
           })}

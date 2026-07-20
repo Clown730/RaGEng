@@ -36,9 +36,15 @@ const Label = ({
 
 interface ClearDocumentsDialogProps {
   onDocumentsCleared?: () => Promise<void>
+  disabled?: boolean
+  disabledTooltip?: string
 }
 
-export default function ClearDocumentsDialog({ onDocumentsCleared }: ClearDocumentsDialogProps) {
+export default function ClearDocumentsDialog({
+  onDocumentsCleared,
+  disabled = false,
+  disabledTooltip
+}: ClearDocumentsDialogProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [confirmText, setConfirmText] = useState('')
@@ -52,6 +58,9 @@ export default function ClearDocumentsDialog({ onDocumentsCleared }: ClearDocume
 
   // Reset state when dialog closes - handled in onOpenChange to avoid setState in effect
   const handleOpenChange = useCallback((newOpen: boolean) => {
+    if (disabled) {
+      return
+    }
     setOpen(newOpen)
     if (!newOpen) {
       setConfirmText('')
@@ -63,7 +72,7 @@ export default function ClearDocumentsDialog({ onDocumentsCleared }: ClearDocume
         timeoutRef.current = null
       }
     }
-  }, [])
+  }, [disabled])
 
   // Cleanup when component unmounts
   useEffect(() => {
@@ -132,7 +141,13 @@ export default function ClearDocumentsDialog({ onDocumentsCleared }: ClearDocume
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button variant="outline" side="bottom" tooltip={t('documentPanel.clearDocuments.tooltip')} size="sm">
+        <Button
+          variant="outline"
+          side="bottom"
+          tooltip={disabled ? disabledTooltip : t('documentPanel.clearDocuments.tooltip')}
+          size="sm"
+          disabled={disabled}
+        >
           <EraserIcon/> {t('documentPanel.clearDocuments.button')}
         </Button>
       </DialogTrigger>

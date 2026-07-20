@@ -1,0 +1,1 @@
+{"nodes": [{"id": "fig2_jpg_asset", "label": "fig2.jpg (docx drawing asset fixture)", "file_type": "image", "source_file": "tests/parser/docx/golden/native_docx/drawings_with_assets/diagrams.blocks.assets/fig2.jpg", "source_location": null, "source_url": null, "captured_at": null, "author": null, "contributor": null}], "edges": [], "hyperedges": []}

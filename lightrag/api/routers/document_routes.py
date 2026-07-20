@@ -45,14 +45,26 @@ from lightrag.parser.routing import (
     canonicalize_parser_hinted_basename,
     chunk_strategy_key,
     filename_parser_hint,
+    parser_engine_endpoint_configured,
+    parser_engine_endpoint_requirement,
+    parser_engine_supports_suffix,
+    parser_suffix,
     resolve_chunk_options,
     resolve_file_parser_directives,
 )
+from lightrag.parser.registry import suffix_capabilities, supported_parser_engines
 from lightrag.utils import (
+    compute_mdhash_id,
     generate_track_id,
     move_file_to_parsed_dir,
 )
-from lightrag.api.utils_api import get_combined_auth_dependency
+from lightrag.utils_pipeline import normalize_document_file_path
+from lightrag.api.utils_api import (
+    WRITE_USER_ROLES,
+    get_combined_auth_dependency,
+    get_role_auth_dependency,
+)
+from lightrag.api.user_roles import normalize_parser_engine_name
 from ..config import global_args
 
 
@@ -1583,6 +1595,7 @@ async def pipeline_enqueue_file(
     file_path: Path,
     track_id: str = None,
     from_scan: bool = False,
+    parser_engine: str | None = None,
 ) -> tuple[bool, str]:
     """Add a file to the queue for processing
 
@@ -1616,6 +1629,33 @@ async def pipeline_enqueue_file(
             extraction_engine, process_options = resolve_file_parser_directives(
                 file_path
             )
+            if parser_engine:
+                forced_engine = normalize_parser_engine_name(parser_engine)
+                suffix = parser_suffix(file_path)
+                if forced_engine not in supported_parser_engines():
+                    supported = ", ".join(sorted(supported_parser_engines()))
+                    raise FilenameParserHintError(
+                        f"Configured parser variant {forced_engine!r} is not "
+                        f"supported; supported engines: {supported}"
+                    )
+                if not parser_engine_supports_suffix(forced_engine, suffix):
+                    supported_suffixes = ", ".join(
+                        sorted(suffix_capabilities(forced_engine))
+                    )
+                    raise FilenameParserHintError(
+                        f"Configured parser variant {forced_engine!r} does not "
+                        f"support suffix {suffix!r}; supported suffixes: "
+                        f"{supported_suffixes}"
+                    )
+                endpoint_req = parser_engine_endpoint_requirement(forced_engine)
+                if endpoint_req and not parser_engine_endpoint_configured(
+                    forced_engine
+                ):
+                    raise FilenameParserHintError(
+                        f"Configured parser variant {forced_engine!r} requires "
+                        f"{endpoint_req} to be configured"
+                    )
+                extraction_engine = forced_engine
         except FilenameParserHintError as e:
             error_files = [
                 {
@@ -1702,7 +1742,12 @@ async def pipeline_enqueue_file(
                 logger.error(f"Error deleting file {file_path}: {str(e)}")
 
 
-async def pipeline_index_file(rag: LightRAG, file_path: Path, track_id: str = None):
+async def pipeline_index_file(
+    rag: LightRAG,
+    file_path: Path,
+    track_id: str = None,
+    parser_engine: str | None = None,
+):
     """Index a file with track_id
 
     Args:
@@ -1711,7 +1756,9 @@ async def pipeline_index_file(rag: LightRAG, file_path: Path, track_id: str = No
         track_id: Optional tracking ID
     """
     try:
-        success, _ = await pipeline_enqueue_file(rag, file_path, track_id)
+        success, _ = await pipeline_enqueue_file(
+            rag, file_path, track_id, parser_engine=parser_engine
+        )
         if success:
             await rag.apipeline_process_enqueue_documents()
 
@@ -1725,6 +1772,7 @@ async def pipeline_index_files(
     file_paths: List[Path],
     track_id: str = None,
     from_scan: bool = False,
+    parser_engine: str | None = None,
 ):
     """Index multiple files sequentially to avoid high CPU load
 
@@ -1755,6 +1803,7 @@ async def pipeline_index_files(
                 file_path,
                 track_id,
                 from_scan=from_scan,
+                parser_engine=parser_engine,
             )
             if success:
                 enqueued = True
@@ -1765,6 +1814,74 @@ async def pipeline_index_files(
     except Exception as e:
         logger.error(f"Error indexing files: {str(e)}")
         logger.error(traceback.format_exc())
+
+
+def _parser_variant_items(rag: LightRAG) -> list[tuple[str, LightRAG]]:
+    variants = getattr(rag, "parser_variant_rags", {}) or {}
+    return [
+        (normalize_parser_engine_name(engine), variant_rag)
+        for engine, variant_rag in variants.items()
+    ]
+
+
+def _file_variant_doc_id(file_path: Path) -> str:
+    return compute_mdhash_id(normalize_document_file_path(str(file_path)), prefix="doc-")
+
+
+def _record_variant_status(
+    rag: LightRAG,
+    *,
+    doc_id: str,
+    parser_engine: str,
+    status: str,
+    storage_ref: str,
+) -> None:
+    variants_repo = getattr(rag, "parsed_variants", None)
+    if variants_repo is None:
+        return
+    try:
+        variants_repo.upsert_variant(
+            doc_id=doc_id,
+            parser_engine=parser_engine,
+            status=status,
+            storage_ref=storage_ref,
+        )
+    except Exception as exc:
+        logger.warning(
+            "Failed to record parser variant %s for doc %s: %s",
+            parser_engine,
+            doc_id,
+            exc,
+        )
+
+
+async def pipeline_index_file_variants(
+    rag: LightRAG, file_path: Path, track_id: str
+) -> None:
+    doc_id = _file_variant_doc_id(file_path)
+    await pipeline_index_file(rag, file_path, track_id)
+    for parser_engine, variant_rag in _parser_variant_items(rag):
+        variant_track_id = f"{track_id}:{parser_engine}"
+        _record_variant_status(
+            rag,
+            doc_id=doc_id,
+            parser_engine=parser_engine,
+            status="pending",
+            storage_ref=getattr(variant_rag, "workspace", ""),
+        )
+        await pipeline_index_file(
+            variant_rag,
+            file_path,
+            variant_track_id,
+            parser_engine=parser_engine,
+        )
+        _record_variant_status(
+            rag,
+            doc_id=doc_id,
+            parser_engine=parser_engine,
+            status="enqueued",
+            storage_ref=getattr(variant_rag, "workspace", ""),
+        )
 
 
 _STRATEGY_TO_PROCESS_OPTION: Dict[str, str] = {
@@ -1930,6 +2047,30 @@ async def pipeline_index_texts(
         chunk_options=chunk_options,
     )
     await rag.apipeline_process_enqueue_documents()
+
+
+async def pipeline_index_text_variants(
+    rag: LightRAG,
+    texts: List[str],
+    file_sources: List[str],
+    track_id: str,
+    chunking: Optional[TextChunkingConfig] = None,
+):
+    await pipeline_index_texts(
+        rag,
+        texts,
+        file_sources=file_sources,
+        track_id=track_id,
+        chunking=chunking,
+    )
+    for parser_engine, variant_rag in _parser_variant_items(rag):
+        await pipeline_index_texts(
+            variant_rag,
+            texts,
+            file_sources=file_sources,
+            track_id=f"{track_id}:{parser_engine}",
+            chunking=chunking,
+        )
 
 
 async def run_scanning_process(
@@ -2127,6 +2268,30 @@ async def run_scanning_process(
                     track_id,
                     from_scan=True,
                 )
+                for parser_engine, variant_rag in _parser_variant_items(rag):
+                    for file_path in new_files:
+                        _record_variant_status(
+                            rag,
+                            doc_id=_file_variant_doc_id(file_path),
+                            parser_engine=parser_engine,
+                            status="pending",
+                            storage_ref=getattr(variant_rag, "workspace", ""),
+                        )
+                    await pipeline_index_files(
+                        variant_rag,
+                        new_files,
+                        f"{track_id}:{parser_engine}",
+                        from_scan=True,
+                        parser_engine=parser_engine,
+                    )
+                    for file_path in new_files:
+                        _record_variant_status(
+                            rag,
+                            doc_id=_file_variant_doc_id(file_path),
+                            parser_engine=parser_engine,
+                            status="enqueued",
+                            storage_ref=getattr(variant_rag, "workspace", ""),
+                        )
 
             # Resume targets must always trigger the pipeline explicitly:
             # pipeline_index_files only runs apipeline_process_enqueue_documents
@@ -2253,6 +2418,21 @@ async def background_delete_documents(
                 result = await rag.adelete_by_doc_id(
                     doc_id, delete_llm_cache=delete_llm_cache
                 )
+                for _parser_engine, variant_rag in _parser_variant_items(rag):
+                    try:
+                        await variant_rag.adelete_by_doc_id(
+                            doc_id, delete_llm_cache=delete_llm_cache
+                        )
+                    except Exception as variant_error:
+                        logger.warning(
+                            "Variant delete failed for doc %s in workspace %s: %s",
+                            doc_id,
+                            getattr(variant_rag, "workspace", ""),
+                            variant_error,
+                        )
+                variants_repo = getattr(rag, "parsed_variants", None)
+                if variants_repo is not None:
+                    variants_repo.delete_doc_variants(doc_id)
                 file_path = (
                     getattr(result, "file_path", "-") if "result" in locals() else "-"
                 )
@@ -2388,9 +2568,12 @@ def create_document_routes(
 
     # Create combined auth dependency for document routes
     combined_auth = get_combined_auth_dependency(api_key)
+    write_auth = get_role_auth_dependency(
+        api_key, WRITE_USER_ROLES, "Document write access"
+    )
 
     @router.post(
-        "/scan", response_model=ScanResponse, dependencies=[Depends(combined_auth)]
+        "/scan", response_model=ScanResponse, dependencies=[Depends(write_auth)]
     )
     async def scan_for_new_documents(background_tasks: BackgroundTasks):
         """
@@ -2513,7 +2696,7 @@ def create_document_routes(
         )
 
     @router.post(
-        "/upload", response_model=InsertResponse, dependencies=[Depends(combined_auth)]
+        "/upload", response_model=InsertResponse, dependencies=[Depends(write_auth)]
     )
     async def upload_to_input_dir(
         background_tasks: BackgroundTasks, file: UploadFile = File(...)
@@ -2731,7 +2914,7 @@ def create_document_routes(
             # loop's request_pending mechanism.
             async def _indexing_task():
                 try:
-                    await pipeline_index_file(rag, file_path, track_id)
+                    await pipeline_index_file_variants(rag, file_path, track_id)
                 finally:
                     await _release_enqueue_slot(rag)
 
@@ -2762,7 +2945,7 @@ def create_document_routes(
                 await _release_enqueue_slot(rag)
 
     @router.post(
-        "/text", response_model=InsertResponse, dependencies=[Depends(combined_auth)]
+        "/text", response_model=InsertResponse, dependencies=[Depends(write_auth)]
     )
     async def insert_text(
         request: InsertTextRequest, background_tasks: BackgroundTasks
@@ -2835,7 +3018,7 @@ def create_document_routes(
 
             async def _indexing_task():
                 try:
-                    await pipeline_index_texts(
+                    await pipeline_index_text_variants(
                         rag,
                         [request.text],
                         file_sources=[normalized_file_source],
@@ -2866,7 +3049,7 @@ def create_document_routes(
     @router.post(
         "/texts",
         response_model=InsertResponse,
-        dependencies=[Depends(combined_auth)],
+        dependencies=[Depends(write_auth)],
     )
     async def insert_texts(
         request: InsertTextsRequest, background_tasks: BackgroundTasks
@@ -2959,7 +3142,7 @@ def create_document_routes(
 
             async def _indexing_task():
                 try:
-                    await pipeline_index_texts(
+                    await pipeline_index_text_variants(
                         rag,
                         request.texts,
                         file_sources=normalized_file_sources,
@@ -2988,7 +3171,7 @@ def create_document_routes(
                 await _release_enqueue_slot(rag)
 
     @router.delete(
-        "", response_model=ClearDocumentsResponse, dependencies=[Depends(combined_auth)]
+        "", response_model=ClearDocumentsResponse, dependencies=[Depends(write_auth)]
     )
     async def clear_documents():
         """
@@ -3081,6 +3264,22 @@ def create_document_routes(
                 rag.chunk_entity_relation_graph,
                 rag.doc_status,
             ]
+            for _parser_engine, variant_rag in _parser_variant_items(rag):
+                storages.extend(
+                    [
+                        variant_rag.text_chunks,
+                        variant_rag.full_docs,
+                        variant_rag.full_entities,
+                        variant_rag.full_relations,
+                        variant_rag.entity_chunks,
+                        variant_rag.relation_chunks,
+                        variant_rag.entities_vdb,
+                        variant_rag.relationships_vdb,
+                        variant_rag.chunks_vdb,
+                        variant_rag.chunk_entity_relation_graph,
+                        variant_rag.doc_status,
+                    ]
+                )
 
             # Log storage drop start
             if "history_messages" in pipeline_status:
@@ -3126,6 +3325,14 @@ def create_document_routes(
                         f"Successfully dropped {storage_name}: {workspace}/{namespace}"
                     )
                     storage_success_count += 1
+
+            variants_repo = getattr(rag, "parsed_variants", None)
+            if variants_repo is not None:
+                try:
+                    variants_repo.delete_all()
+                except Exception as variant_error:
+                    errors.append(f"Error clearing parser variant metadata: {variant_error}")
+                    logger.error(errors[-1])
 
             # Log storage drop results
             if "history_messages" in pipeline_status:
@@ -3414,6 +3621,31 @@ def create_document_routes(
             logger.error(traceback.format_exc())
             raise HTTPException(status_code=500, detail=str(e))
 
+    @router.get(
+        "/projects",
+        dependencies=[Depends(combined_auth)],
+    )
+    async def list_projects() -> Dict[str, List[str]]:
+        """
+        List distinct project tags found in processed documents' file_path.
+
+        Project tags come from the `[ProjectName]` prefix set at ingestion time
+        (see --project flag on process_document.py), not from graph content —
+        this is metadata lookup, not an LLM query, so it's exact and complete.
+        """
+        try:
+            docs = await rag.get_docs_by_status(DocStatus.PROCESSED)
+            projects = set()
+            for doc_status in docs.values():
+                file_path = doc_status.file_path or ""
+                if file_path.startswith("[") and "]" in file_path:
+                    projects.add(file_path[1 : file_path.index("]")])
+            return {"projects": sorted(projects)}
+        except Exception as e:
+            logger.error(f"Error GET /documents/projects: {str(e)}")
+            logger.error(traceback.format_exc())
+            raise HTTPException(status_code=500, detail=str(e))
+
     class DeleteDocByIdResponse(BaseModel):
         """Response model for single document deletion operation."""
 
@@ -3426,7 +3658,7 @@ def create_document_routes(
     @router.delete(
         "/delete_document",
         response_model=DeleteDocByIdResponse,
-        dependencies=[Depends(combined_auth)],
+        dependencies=[Depends(write_auth)],
         summary="Delete a document and all its associated data by its ID.",
     )
     async def delete_document(
@@ -3520,7 +3752,7 @@ def create_document_routes(
     @router.post(
         "/clear_cache",
         response_model=ClearCacheResponse,
-        dependencies=[Depends(combined_auth)],
+        dependencies=[Depends(write_auth)],
     )
     async def clear_cache(request: ClearCacheRequest):
         """
@@ -3836,7 +4068,7 @@ def create_document_routes(
     @router.post(
         "/reprocess_failed",
         response_model=ReprocessResponse,
-        dependencies=[Depends(combined_auth)],
+        dependencies=[Depends(write_auth)],
     )
     async def reprocess_failed_documents(background_tasks: BackgroundTasks):
         """
@@ -3882,7 +4114,7 @@ def create_document_routes(
     @router.post(
         "/cancel_pipeline",
         response_model=CancelPipelineResponse,
-        dependencies=[Depends(combined_auth)],
+        dependencies=[Depends(write_auth)],
     )
     async def cancel_pipeline():
         """

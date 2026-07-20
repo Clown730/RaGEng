@@ -1,0 +1,87 @@
+$ErrorActionPreference = "Stop"
+
+$Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$BackendPort = 9622
+$WebUiPort = 5173
+$LogDir = Join-Path $Root "logs"
+$BackendLog = Join-Path $LogDir "backend.log"
+$WebUiLog = Join-Path $LogDir "webui.log"
+$WorkingDir = Join-Path $Root "data\rag_storage"
+$InputDir = Join-Path $Root "data\inputs"
+
+New-Item -ItemType Directory -Path $LogDir -Force | Out-Null
+New-Item -ItemType Directory -Path $WorkingDir -Force | Out-Null
+New-Item -ItemType Directory -Path $InputDir -Force | Out-Null
+
+function Test-PortInUse {
+    param([int]$Port)
+    return [bool](
+        Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
+            Where-Object { $_.OwningProcess -and $_.OwningProcess -ne 0 }
+    )
+}
+
+function Wait-ForPort {
+    param(
+        [int]$Port,
+        [int]$TimeoutSeconds = 30
+    )
+
+    $Deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    do {
+        if (Test-PortInUse -Port $Port) {
+            return $true
+        }
+        Start-Sleep -Milliseconds 500
+    } while ((Get-Date) -lt $Deadline)
+
+    return $false
+}
+
+Write-Host "Starting LightRAG project..." -ForegroundColor Cyan
+
+if (Test-PortInUse -Port $BackendPort) {
+    Write-Host "Backend port $BackendPort is already in use. Skipping backend start." -ForegroundColor Yellow
+} else {
+    $BackendCommand = @"
+cd "$Root"
+`$env:PYTHONUTF8 = "1"
+`$env:PYTHONIOENCODING = "utf-8"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+.\.venv\Scripts\python.exe -m lightrag.api.lightrag_server --host 0.0.0.0 --port $BackendPort --working-dir "$WorkingDir" --input-dir "$InputDir" *> "$BackendLog"
+"@
+    Start-Process powershell.exe -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", $BackendCommand -WorkingDirectory $Root -WindowStyle Hidden
+    Write-Host "Backend starting on http://localhost:$BackendPort" -ForegroundColor Cyan
+
+    if (Wait-ForPort -Port $BackendPort -TimeoutSeconds 40) {
+        Write-Host "Backend ready on http://localhost:$BackendPort" -ForegroundColor Green
+    } else {
+        Write-Host "Backend did not become ready. Check: $BackendLog" -ForegroundColor Red
+    }
+}
+
+if (Test-PortInUse -Port $WebUiPort) {
+    Write-Host "WebUI port $WebUiPort is already in use. Skipping WebUI start." -ForegroundColor Yellow
+} else {
+    $WebUiDir = Join-Path $Root "lightrag_webui"
+    $WebUiCommand = @"
+cd "$WebUiDir"
+`$env:PYTHONUTF8 = "1"
+`$env:PYTHONIOENCODING = "utf-8"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+bun run dev *> "$WebUiLog"
+"@
+    Start-Process powershell.exe -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", $WebUiCommand -WorkingDirectory $WebUiDir -WindowStyle Hidden
+    Write-Host "WebUI starting on http://localhost:$WebUiPort" -ForegroundColor Cyan
+
+    if (Wait-ForPort -Port $WebUiPort -TimeoutSeconds 30) {
+        Write-Host "WebUI ready on http://localhost:$WebUiPort" -ForegroundColor Green
+    } else {
+        Write-Host "WebUI did not become ready. Check: $WebUiLog" -ForegroundColor Red
+    }
+}
+
+Write-Host ""
+Write-Host "Open: http://localhost:$WebUiPort" -ForegroundColor Cyan
+Write-Host "Backend log: $BackendLog" -ForegroundColor DarkGray
+Write-Host "WebUI log:   $WebUiLog" -ForegroundColor DarkGray
