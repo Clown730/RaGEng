@@ -35,6 +35,7 @@ export interface LiquidMorphMenuItem {
   value: string
   label: string
   active?: boolean
+  locked?: boolean
   onClick?: () => void
 }
 
@@ -48,12 +49,14 @@ interface LiquidMorphFloatingMenuProps {
 function MenuButton({
   label,
   active,
+  locked,
   onClick,
   index,
   reduceMotion,
 }: {
   label: string
   active?: boolean
+  locked?: boolean
   onClick?: () => void
   index: number
   reduceMotion: boolean
@@ -91,13 +94,19 @@ function MenuButton({
   return (
     <motion.button
       type="button"
-      onClick={onClick}
+      onClick={locked ? undefined : onClick}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
       aria-current={active ? 'page' : undefined}
+      aria-disabled={locked || undefined}
+      title={locked ? 'Locked — ask an admin for access' : undefined}
       className={cn(
         'relative h-8 overflow-hidden rounded-md px-2 text-left text-lg font-semibold leading-none outline-none transition-colors focus-visible:ring-2 focus-visible:ring-white/70',
-        active ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
+        locked
+          ? 'cursor-not-allowed text-zinc-600 line-through decoration-2'
+          : active
+            ? 'text-white'
+            : 'text-zinc-400 hover:text-zinc-100'
       )}
       initial={{ opacity: 0, x: 10 }}
       animate={{ opacity: 1, x: 0 }}
@@ -241,6 +250,7 @@ export function LiquidMorphFloatingMenu({
                     key={item.value}
                     label={item.label}
                     active={item.active}
+                    locked={item.locked}
                     onClick={item.onClick}
                     index={index}
                     reduceMotion={reduceMotion}

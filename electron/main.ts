@@ -50,7 +50,27 @@ const petAnimationDirectories = [
   ['MOVE', 'walk.left'],
   ['MOVE', 'walk.right'],
   ['MOVE', 'fall.left'],
-  ['MOVE', 'fall.right']
+  ['MOVE', 'fall.right'],
+  ['BDay'],
+  ['Drink'],
+  ['Eat'],
+  ['Gift'],
+  ['LevelUP'],
+  ['Music'],
+  ['Pinch'],
+  ['Say'],
+  ['Shutdown'],
+  ['SideHide_Left_Main'],
+  ['SideHide_Left_Rise'],
+  ['SideHide_Right_Main'],
+  ['SideHide_Right_Rise'],
+  ['Sleep'],
+  ['StartUP'],
+  ['State'],
+  ['Switch'],
+  ['Think'],
+  ['Touch_Body'],
+  ['WORK']
 ]
 let mainWindow: BrowserWindow | null = null
 let petWindow: BrowserWindow | null = null
@@ -83,20 +103,6 @@ function configPath(): string {
 
 function secureStorePath(): string {
   return path.join(app.getPath('userData'), secureStoreFileName)
-}
-
-function downloadedPetAssetRoot(): string {
-  return path.join(
-    app.getPath('home'),
-    'Downloads',
-    'VPet-main',
-    'VPet-main',
-    'VPet-Simulator.Windows',
-    'mod',
-    '0000_core',
-    'pet',
-    'vup'
-  )
 }
 
 async function readJsonFile<T extends Record<string, unknown>>(
@@ -329,7 +335,6 @@ async function getPetAssetRoot(): Promise<string> {
   const candidates = [
     config.petAssetRoot,
     process.env.LIGHTRAG_VPET_ASSET_ROOT,
-    downloadedPetAssetRoot(),
     bundledPetAssetRoot(),
     path.resolve(__dirname, '..', 'pet', 'assets', 'vpet', 'vup')
   ].filter((candidate): candidate is string => Boolean(candidate))
@@ -394,6 +399,7 @@ async function createMainWindow(): Promise<void> {
     hasShadow: false,
     resizable: true,
     autoHideMenuBar: true,
+    icon: appWindowIconPath(),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -597,21 +603,29 @@ async function collectPetAnimations(root: string): Promise<
     .sort((a, b) => a.id.localeCompare(b.id))
 }
 
+function appLogoDir(): string {
+  if (app.isPackaged) {
+    return path.join(process.resourcesPath, 'logo')
+  }
+  return path.resolve(__dirname, '..', '..', 'resources', 'Logo')
+}
+
+// Windows icon slots are square; the source logo is 1536x1024, so the
+// stretched-looking tray/taskbar icon needs a square-padded variant.
+function appWindowIconPath(): string {
+  return path.join(appLogoDir(), '9e_Logo.ico')
+}
+
+function appTrayIconPath(): string {
+  return path.join(appLogoDir(), '9e_Logo_square.png')
+}
+
 function createTray(): void {
   if (tray) {
     return
   }
 
-  const iconSvg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-      <rect x="7" y="6" width="18" height="20" rx="7" fill="#38bdf8"/>
-      <circle cx="13" cy="15" r="2" fill="#101216"/>
-      <circle cx="19" cy="15" r="2" fill="#101216"/>
-      <path d="M13 21c2 2 4 2 6 0" stroke="#101216" stroke-width="2" stroke-linecap="round" fill="none"/>
-    </svg>`
-  const icon = nativeImage.createFromDataURL(
-    `data:image/svg+xml;base64,${Buffer.from(iconSvg).toString('base64')}`
-  )
+  const icon = nativeImage.createFromPath(appTrayIconPath()).resize({ width: 32, height: 32 })
 
   tray = new Tray(icon)
   tray.setToolTip('LightRAG Desktop')

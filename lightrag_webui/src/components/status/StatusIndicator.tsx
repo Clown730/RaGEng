@@ -3,6 +3,7 @@ import { useBackendState } from '@/stores/state'
 import { useEffect, useState } from 'react'
 import StatusDialog from './StatusDialog'
 import { useTranslation } from 'react-i18next'
+import { isElectronRuntime } from '@/lib/runtimeConfig'
 
 const StatusIndicator = () => {
   const { t } = useTranslation()
@@ -22,8 +23,15 @@ const StatusIndicator = () => {
     }
   }, [lastCheckTime])
 
+  const electronRuntime = isElectronRuntime()
+
   return (
-    <div className="fixed right-4 bottom-4 flex items-center gap-2 opacity-80 select-none">
+    <div
+      className={cn(
+        'fixed right-4 flex items-center gap-2 opacity-80 select-none',
+        electronRuntime ? 'bottom-2' : 'bottom-4'
+      )}
+    >
       <div
         className="flex cursor-pointer items-center gap-2"
         onClick={() => setDialogOpen(true)}

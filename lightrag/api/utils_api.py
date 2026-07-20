@@ -24,7 +24,7 @@ from .user_roles import resolve_user_role
 
 logger = logging.getLogger("lightrag")
 
-WRITE_USER_ROLES = frozenset({"admin", "engineer"})
+WRITE_USER_ROLES = frozenset({"admin", "admin_guest"})
 
 # ========== Token Renewal Rate Limiting ==========
 # Cache to track last renewal time per user (username as key)

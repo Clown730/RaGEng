@@ -9,7 +9,8 @@ const State = {
   DRAGGING: 'dragging',
   DROPPING: 'dropping',
   WALKING: 'walking',
-  FALLING: 'falling'
+  FALLING: 'falling',
+  SLEEPING: 'sleeping'
 }
 
 let manifest = { animations: [] }
@@ -24,7 +25,12 @@ let groups = {
   walkLeft: [],
   walkRight: [],
   fallLeft: [],
-  fallRight: []
+  fallRight: [],
+  actionPool: [],
+  sleepStart: [],
+  sleepLoop: [],
+  sleepEnd: [],
+  startup: []
 }
 let state = State.IDLE
 let activeAnimation = null
@@ -40,10 +46,12 @@ let lastMoveDirection = 'right'
 const PET_WIDTH = 160
 const PET_HEIGHT = 160
 const PET_EDGE_MARGIN = 24
-const IDLE_ACTION_MIN_MS = 8000
-const IDLE_ACTION_RANDOM_MS = 10000
-const WALK_ACTION_CHANCE = 0.8
+const IDLE_ACTION_MIN_MS = 3000
+const IDLE_ACTION_RANDOM_MS = 4000
+const WALK_ACTION_CHANCE = 0.25
 const FALL_DROP_DURATION_MS = 360
+const SLEEP_IDLE_THRESHOLD_MS = 90000
+let lastInteractionAt = Date.now()
 
 function clampLeft(left) {
   const maxLeft = Math.max(0, window.innerWidth - PET_WIDTH)
@@ -154,6 +162,44 @@ function buildAnimationGroups() {
     .filter((animation) => normalizedId(animation).includes('move/fall.right'))
     .filter((animation) => normalizedId(animation).includes('_nomal'))
     .sort(preferLoopThenStart)
+
+  const byPrefix = (prefix) =>
+    animations.filter((animation) => normalizedId(animation).startsWith(`${prefix}/`))
+  const withNomal = (prefix) =>
+    byPrefix(prefix).filter((animation) => normalizedId(animation).includes('/nomal'))
+
+  groups.actionPool = [
+    byPrefix('bday'),
+    withNomal('drink'),
+    withNomal('eat'),
+    withNomal('gift'),
+    withNomal('levelup'),
+    withNomal('music'),
+    withNomal('pinch'),
+    byPrefix('say'),
+    withNomal('sidehide_left_main'),
+    withNomal('sidehide_left_rise'),
+    withNomal('sidehide_right_main'),
+    withNomal('sidehide_right_rise'),
+    withNomal('state'),
+    withNomal('switch'),
+    withNomal('think'),
+    byPrefix('touch_body').filter((animation) => normalizedId(animation).includes('_happy')),
+    withNomal('work')
+  ].flat()
+
+  groups.sleepStart = byPrefix('sleep').filter((animation) =>
+    normalizedId(animation).includes('a_nomal')
+  )
+  groups.sleepLoop = byPrefix('sleep').filter((animation) =>
+    normalizedId(animation).includes('b_nomal')
+  )
+  groups.sleepEnd = byPrefix('sleep').filter((animation) =>
+    normalizedId(animation).includes('c_nomal')
+  )
+  groups.startup = byPrefix('startup').filter(
+    (animation) => normalizedId(animation) === 'startup/nomal'
+  )
 }
 
 function clearTimers() {
@@ -207,6 +253,14 @@ function scheduleIdleExtra() {
       return
     }
     if (
+      groups.sleepLoop.length &&
+      Date.now() - lastInteractionAt >= SLEEP_IDLE_THRESHOLD_MS
+    ) {
+      startSleep()
+      return
+    }
+
+    if (
       (groups.walkLeft.length || groups.walkRight.length) &&
       Math.random() < WALK_ACTION_CHANCE
     ) {
@@ -214,7 +268,7 @@ function scheduleIdleExtra() {
       return
     }
 
-    const animation = pick(groups.idleExtras)
+    const animation = pick(groups.idleExtras.concat(groups.actionPool))
     if (!animation) {
       scheduleIdleExtra()
       return
@@ -224,6 +278,28 @@ function scheduleIdleExtra() {
       next: startIdle
     })
   }, IDLE_ACTION_MIN_MS + Math.random() * IDLE_ACTION_RANDOM_MS)
+}
+
+function startSleep() {
+  window.clearTimeout(idleTimer)
+  const loopIt = () =>
+    play(pick(groups.sleepLoop), { loop: true, forceState: State.SLEEPING })
+  const start = pick(groups.sleepStart)
+  if (start) {
+    play(start, { forceState: State.SLEEPING, next: loopIt })
+  } else {
+    loopIt()
+  }
+}
+
+function wakeFromSleep() {
+  lastInteractionAt = Date.now()
+  const end = pick(groups.sleepEnd)
+  if (end) {
+    play(end, { forceState: State.ACTION, next: startIdle })
+  } else {
+    startIdle()
+  }
 }
 
 function startIdle() {
@@ -426,6 +502,13 @@ petImage.addEventListener('pointerleave', () => {
 
 petImage.addEventListener('pointerdown', (event) => {
   if (event.button !== 0) return
+  lastInteractionAt = Date.now()
+  if (state === State.SLEEPING) {
+    petImage.setPointerCapture(event.pointerId)
+    window.cancelAnimationFrame(moveFrame)
+    wakeFromSleep()
+    return
+  }
   petImage.setPointerCapture(event.pointerId)
   petApi.setPetInteractive(true)
   window.cancelAnimationFrame(moveFrame)
@@ -489,7 +572,12 @@ async function boot() {
     return
   }
 
-  startIdle()
+  const startupAnimation = pick(groups.startup)
+  if (startupAnimation) {
+    play(startupAnimation, { forceState: State.ACTION, next: startIdle })
+  } else {
+    startIdle()
+  }
 }
 
 window.addEventListener('beforeunload', clearTimers)

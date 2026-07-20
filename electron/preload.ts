@@ -12,9 +12,22 @@ contextBridge.exposeInMainWorld('__LIGHTRAG_CONFIG__', {
   webuiPrefix: './'
 })
 
-if (!window.location.pathname.toLowerCase().endsWith('/pet.html')) {
-  document.documentElement.classList.add('lightrag-electron')
+function markElectronRoot(): void {
+  if (window.location.pathname.toLowerCase().endsWith('/pet.html')) {
+    return
+  }
+  if (document.documentElement) {
+    document.documentElement.classList.add('lightrag-electron')
+    return
+  }
+  document.addEventListener(
+    'DOMContentLoaded',
+    () => document.documentElement.classList.add('lightrag-electron'),
+    { once: true }
+  )
 }
+
+markElectronRoot()
 
 window.addEventListener('error', (event) => {
   document.documentElement.dataset.lightragRendererError =

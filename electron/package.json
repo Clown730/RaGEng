@@ -29,13 +29,15 @@
     "extraResources": [
       { "from": "../dist-electron/webui", "to": "webui" },
       { "from": "../dist-electron/backend-url.txt", "to": "backend-url.txt" },
-      { "from": "pet/assets", "to": "pet/assets" }
+      { "from": "pet/assets", "to": "pet/assets" },
+      { "from": "../resources/Logo", "to": "logo" }
     ],
     "directories": {
       "output": "../dist-electron/release"
     },
     "win": {
-      "target": "nsis"
+      "target": "nsis",
+      "icon": "../resources/Logo/9e_Logo.ico"
     }
   }
 }

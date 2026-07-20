@@ -9,7 +9,7 @@ from typing import Any
 from lightrag.base import DocStatus
 from lightrag.utils import logger
 
-DEFAULT_USER_ROLES = ("admin", "engineer", "guest")
+DEFAULT_USER_ROLES = ("admin", "engineer", "guest", "admin_guest")
 
 
 def _env_name(role: str, suffix: str) -> str:

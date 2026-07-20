@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { SiteInfo, webuiPrefix } from '@/lib/constants'
 import { useTranslation } from 'react-i18next'
 import { MenuToggle } from '@/components/ui/menu-toggle'
+import { CloseButton } from '@/components/ui/close-button'
 import { LiquidMorphFloatingMenu, type LiquidMorphMenuItem } from '@/components/ui/liquid-morph-floating-menu'
 import { useSettingsStore } from '@/stores/settings'
+import { useAuthStore } from '@/stores/state'
 import Button from '@/components/ui/Button'
 import { navigationService } from '@/services/navigation'
 import { LogOutIcon } from 'lucide-react'
@@ -28,18 +30,28 @@ const NAV_ITEMS: NavItem[] = [
 export default function SiteHeader() {
   const { t } = useTranslation()
   const currentTab = useSettingsStore.use.currentTab()
+  const role = useAuthStore.use.role()
   const [navOpen, setNavOpen] = useState(false)
   const electronRuntime = isElectronRuntime()
 
-  const navItems: LiquidMorphMenuItem[] = NAV_ITEMS.map(({ value, labelKey, label }) => ({
-    value,
-    label: labelKey ? t(labelKey) : label!,
-    active: currentTab === value,
-    onClick: () => {
-      useSettingsStore.getState().setCurrentTab(value as any)
-      setNavOpen(false)
-    },
-  }))
+  // Only 'admin' gets the full menu; every other role is locked to retrieval.
+  const menuLocked = role !== 'admin'
+
+  const navItems: LiquidMorphMenuItem[] = NAV_ITEMS.map(({ value, labelKey, label }) => {
+    const locked = menuLocked && value !== 'retrieval'
+    return {
+      value,
+      label: labelKey ? t(labelKey) : label!,
+      active: currentTab === value,
+      locked,
+      onClick: locked
+        ? undefined
+        : () => {
+            useSettingsStore.getState().setCurrentTab(value as any)
+            setNavOpen(false)
+          },
+    }
+  })
 
   return (
     <>
@@ -76,16 +88,28 @@ export default function SiteHeader() {
         </div>
 
         <div
-          className="pointer-events-auto flex size-10 shrink-0 items-center justify-center rounded-full text-foreground [-webkit-app-region:no-drag]"
+          className="pointer-events-auto flex shrink-0 items-center gap-2 text-foreground [-webkit-app-region:no-drag]"
           onMouseDown={(event) => event.stopPropagation()}
         >
-          <MenuToggle
-            aria-label={t('header.documents', 'Open menu')}
-            strokeWidth={3}
-            open={navOpen}
-            onOpenChange={setNavOpen}
-            className="size-7"
-          />
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full">
+            <MenuToggle
+              aria-label={t('header.documents', 'Open menu')}
+              strokeWidth={3}
+              open={navOpen}
+              onOpenChange={setNavOpen}
+              className="size-7"
+            />
+          </div>
+          {electronRuntime && (
+            <CloseButton
+              aria-label={t('header.hideToTray', 'Close to tray')}
+              title={t('header.hideToTray', 'Close to tray')}
+              onClick={() => {
+                setNavOpen(false)
+                void window.electronAPI?.toggleMainWindow?.()
+              }}
+            />
+          )}
         </div>
       </header>
       <LiquidMorphFloatingMenu open={navOpen} onOpenChange={setNavOpen} items={navItems} />

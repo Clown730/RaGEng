@@ -801,7 +801,7 @@ export default function RetrievalView() {
   return (
     <div
       className={`relative flex size-full overflow-hidden px-2 ${
-        electronRuntime ? 'pb-3' : 'pb-12'
+        electronRuntime ? 'pb-8' : 'pb-12'
       }`}
     >
       <div className="flex min-w-0 grow flex-col gap-4">
