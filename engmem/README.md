@@ -158,3 +158,21 @@ confirmed values only and always state the number of projects.
   sentences; a code being used (e.g. Dubai Building Code) does not place a
   project.
 - No drawings yet, so drawing questions say so.
+
+## In the app (API and WebUI)
+
+The server tries the engineering memory first on `/query` and `/query/stream`.
+If the rules place the question and the data is built, the answer comes from
+engmem (0 AI calls, `metadata.answered_by = "engmem"`). Otherwise the request
+goes to LightRAG exactly as before. `bypass` mode always goes to LightRAG,
+and any engmem error falls back to LightRAG.
+
+- The WebUI sends a `conversation_id` per chat; **Clear** starts a new one,
+  so "which of those" and "School 2" refer to the current chat only.
+- Endpoints: `GET /engmem/status` (what is built), `POST /engmem/chat`
+  (engmem only, `handled=false` when it cannot place the question),
+  `POST /engmem/reset`.
+- Settings (`.env`): `ENGMEM_ENABLED=false` turns it off;
+  `ENGMEM_DB` points at the SQLite file (default `data/engmem/engmem.sqlite`).
+  Build that file first with `python -m engmem build ...` and
+  `python -m engmem projects build ...`.

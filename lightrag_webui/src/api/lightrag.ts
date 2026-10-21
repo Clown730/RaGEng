@@ -214,6 +214,8 @@ export type QueryRequest = {
   enable_rerank?: boolean
   /** Run structural design-strength check pass (ACI φMn ≥ Mu etc.) on top of the RAG answer. */
   design_strength_check?: boolean
+  /** Chat session id; the engineering memory keeps follow-up state per id. */
+  conversation_id?: string
 }
 
 export type QueryResponse = {

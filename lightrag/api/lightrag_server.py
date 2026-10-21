@@ -62,6 +62,7 @@ from lightrag.api.routers.query_routes import create_query_routes
 from lightrag.api.routers.graph_routes import create_graph_routes
 from lightrag.api.routers.ollama_api import OllamaAPI
 from lightrag.api.routers.calculate_routes import create_calculate_routes
+from lightrag.api.routers.engmem_routes import EngmemService, create_engmem_routes
 from lightrag.api.routers.auth_routes import create_auth_routes
 from lightrag.api.user_roles import (
     build_user_role_llm_funcs,
@@ -2187,7 +2188,13 @@ def create_app(args):
     # root_path is set on the app for reverse proxy support;
     # routes stay at their natural paths and are prefixed by the proxy or uvicorn --root-path
     app.include_router(create_document_routes(rag, doc_manager, api_key))
-    app.include_router(create_query_routes(rag, api_key, args.top_k))
+    # Engineering memory (engmem/): code library + project register, answered
+    # without AI before LightRAG. ENGMEM_ENABLED=false turns it off; ENGMEM_DB
+    # points at its SQLite file (default data/engmem/engmem.sqlite).
+    engmem = EngmemService()
+    logger.info(f"Engineering memory: {engmem.status()}")
+    app.include_router(create_query_routes(rag, api_key, args.top_k, engmem=engmem))
+    app.include_router(create_engmem_routes(engmem, api_key))
     app.include_router(create_graph_routes(rag, api_key))
     app.include_router(create_calculate_routes(rag, api_key))
     app.include_router(create_auth_routes(api_key))

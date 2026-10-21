@@ -396,6 +396,7 @@ export default function RetrievalView() {
       const queryParams = {
         ...state.querySettings,
         query: actualQuery,
+        conversation_id: state.conversationId,
         response_type: 'Multiple Paragraphs',
         conversation_history: effectiveHistoryTurns > 0
           ? prevMessages
@@ -679,6 +680,9 @@ export default function RetrievalView() {
   const clearMessages = useCallback(() => {
     setMessages([])
     useSettingsStore.getState().setRetrievalHistory([])
+    // A cleared chat starts a new conversation, so old follow-up state
+    // ("which of those", the selected project) is not reused.
+    useSettingsStore.getState().newConversation()
   }, [setMessages])
 
   // Stop the in-flight query. Frees the UI immediately so the user can start a

@@ -6,6 +6,8 @@ import json
 import re
 from typing import Any, Dict, List, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import StreamingResponse
+from starlette.concurrency import run_in_threadpool
 from lightrag.ai_call_trace import start_trace
 from lightrag.base import QueryParam
 from lightrag.api.utils_api import get_combined_auth_dependency
@@ -114,6 +116,12 @@ class QueryRequest(BaseModel):
         description="If True, enables streaming output. Defaults to False for /query, True for /query/stream.",
     )
 
+    conversation_id: Optional[str] = Field(
+        default=None,
+        max_length=128,
+        description="Client chat session id. The engineering memory keeps follow-up state (last result list, selected project, code edition) per id.",
+    )
+
     @field_validator("query", mode="after")
     @classmethod
     def query_strip_after(cls, query: str) -> str:
@@ -138,7 +146,8 @@ class QueryRequest(BaseModel):
         # Use Pydantic's `.model_dump(exclude_none=True)` to remove None values automatically
         # Exclude API-level parameters that don't belong in QueryParam
         request_data = self.model_dump(
-            exclude_none=True, exclude={"query", "include_chunk_content"}
+            exclude_none=True,
+            exclude={"query", "include_chunk_content", "conversation_id"},
         )
 
         # Ensure `mode` and `stream` are set explicitly
@@ -290,7 +299,38 @@ async def _project_list_answer(rag, query: str) -> Optional[str]:
     return "Projects in the knowledge base:\n" + "\n".join(f"- {p}" for p in names)
 
 
-def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
+async def _engmem_answer(engmem, request: "QueryRequest", token_info):
+    """Answer from the engineering memory (no AI) when it can place the
+    question; None means fall back to LightRAG. Never raises."""
+    if engmem is None or request.mode == "bypass":
+        return None
+    try:
+        key = engmem.key(request.conversation_id, token_info)
+        return await run_in_threadpool(engmem.answer, request.query, key)
+    except Exception as e:  # the memory must never break /query
+        logger.warning(f"engmem failed, falling back to LightRAG: {e}")
+        return None
+
+
+def _single_message_stream(payload: dict) -> StreamingResponse:
+    async def _gen():
+        yield json.dumps(payload) + "\n"
+
+    return StreamingResponse(
+        _gen(),
+        media_type="application/x-ndjson",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+            "Content-Type": "application/x-ndjson",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
+
+def create_query_routes(
+    rag, api_key: Optional[str] = None, top_k: int = 60, engmem=None
+):
     # Fresh router per call. A module-level instance would accumulate
     # duplicate routes when the factory is invoked more than once in the
     # same process (e.g. across tests), which triggers FastAPI's
@@ -528,6 +568,14 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
                 - 500: Internal processing error (e.g., LLM service unavailable)
         """
         try:
+            remembered = await _engmem_answer(engmem, request, token_info)
+            if remembered is not None:
+                return QueryResponse(
+                    response=remembered.markdown,
+                    references=None,
+                    metadata=remembered.metadata(),
+                )
+
             deterministic = await _project_list_answer(rag, request.query)
             if deterministic is not None:
                 return QueryResponse(
@@ -884,6 +932,12 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
         """
         try:
             from fastapi.responses import StreamingResponse
+
+            remembered = await _engmem_answer(engmem, request, token_info)
+            if remembered is not None:
+                return _single_message_stream(
+                    {"response": remembered.markdown, "metadata": remembered.metadata()}
+                )
 
             deterministic = await _project_list_answer(rag, request.query)
             if deterministic is not None:

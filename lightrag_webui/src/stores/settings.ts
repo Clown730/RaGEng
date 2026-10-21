@@ -59,6 +59,11 @@ interface SettingsState {
   retrievalHistory: Message[]
   setRetrievalHistory: (history: Message[]) => void
 
+  // Chat session id: the backend's engineering memory keeps follow-up state
+  // (last result list, selected project, code edition) per id.
+  conversationId: string
+  newConversation: () => void
+
   querySettings: Omit<QueryRequest, 'query'>
   updateQuerySettings: (settings: Partial<QueryRequest>) => void
 
@@ -83,6 +88,11 @@ interface SettingsState {
   searchLabelDropdownRefreshTrigger: number
   triggerSearchLabelDropdownRefresh: () => void
 }
+
+const newConversationId = (): string =>
+  typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : `conv-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
 
 const useSettingsStoreBase = create<SettingsState>()(
   persist(
@@ -189,6 +199,9 @@ const useSettingsStoreBase = create<SettingsState>()(
 
       setRetrievalHistory: (history: Message[]) => set({ retrievalHistory: history }),
 
+      conversationId: newConversationId(),
+      newConversation: () => set({ conversationId: newConversationId() }),
+
       updateQuerySettings: (settings: Partial<QueryRequest>) => {
         set((state) => ({
           querySettings: { ...state.querySettings, ...settings }
@@ -236,7 +249,7 @@ const useSettingsStoreBase = create<SettingsState>()(
     {
       name: 'settings-storage',
       storage: createJSONStorage(() => localStorage),
-      version: 21,
+      version: 22,
       migrate: (state: any, version: number) => {
         if (version < 2) {
           state.showEdgeLabel = false
@@ -356,6 +369,9 @@ const useSettingsStoreBase = create<SettingsState>()(
           if (state.querySettings) {
             state.querySettings.history_turns = 2
           }
+        }
+        if (version < 22) {
+          state.conversationId = newConversationId()
         }
         return state
       }
