@@ -8,7 +8,7 @@ Current tunnel URL:
 <https://literally-symposium-shadows-manufacturer.trycloudflare.com>
 
 BOOTSTRAP_ADMIN_USERNAME=admin
-BOOTSTRAP_ADMIN_PASSWORD=l322l84S3UWif_w-N-8VBVxX
+BOOTSTRAP_ADMIN_PASSWORD=<see .env / ask admin>
 
 Restart with the venv's Python instead:
 cd C:\Users\viraj\Desktop\RAG
@@ -22,8 +22,8 @@ restart  the server
 .\restart_project.ps1
 
 Role Username Password
-Admin admin.demo AdminDemo123!
-Engineer engineer.alex EngAlex123!
-Engineer engineer.maya EngMaya123!
-Guest guest.sam GuestSam123!
-Guest guest.lee GuestLee123!
+Admin admin.demo <see .env / ask admin>
+Engineer engineer.alex <see .env / ask admin>
+Engineer engineer.maya <see .env / ask admin>
+Guest guest.sam <see .env / ask admin>
+Guest guest.lee <see .env / ask admin>
