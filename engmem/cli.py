@@ -153,6 +153,13 @@ def cmd_crop(args, store: CodeStore) -> None:
         print(path)
 
 
+def cmd_selftest(args, store: CodeStore) -> None:
+    from engmem.codes import selftest
+
+    result = selftest.run(store, _doc_id(store, args.doc), args.limit, args.seed)
+    print(selftest.report(result, args.show))
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="python -m engmem", description=__doc__.splitlines()[0]
@@ -191,6 +198,13 @@ def build_parser() -> argparse.ArgumentParser:
     u = sub.add_parser("unresolved", help="list references that could not be resolved")
     u.add_argument("--doc")
     u.set_defaults(func=cmd_unresolved)
+
+    t = sub.add_parser("selftest", help="ask the code about its own headings")
+    t.add_argument("--doc")
+    t.add_argument("--limit", type=int, default=0, help="sample size (0 = all)")
+    t.add_argument("--seed", type=int, default=1)
+    t.add_argument("--show", type=int, default=25, help="how many misses to list")
+    t.set_defaults(func=cmd_selftest)
 
     q = sub.add_parser("search", help="find entry clauses")
     q.add_argument("question")

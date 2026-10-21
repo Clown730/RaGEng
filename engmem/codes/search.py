@@ -80,6 +80,16 @@ def query_terms(question: str) -> list[str]:
     return [w for w in dict.fromkeys(words) if w not in STOPWORDS and not w.isdigit()]
 
 
+# Everyday words the code states differently.
+SYNONYMS = {
+    "sizing": "dimensional",
+    "size": "dimensional",
+    "sizes": "dimensional",
+    "dimension": "dimensional",
+    "dimensions": "dimensional",
+}
+
+
 def correct_terms(
     store: CodeStore, doc_id: str, question: str
 ) -> tuple[str, dict[str, str]]:
@@ -93,6 +103,9 @@ def correct_terms(
     ):
         vocab.update(w.rstrip("s") for w in re.findall(r"[a-z]{4,}", title.lower()))
     changes: dict[str, str] = {}
+    for term in query_terms(question):
+        if term in SYNONYMS:
+            changes[term] = SYNONYMS[term]
     # A word split in two ("rein forcement") is rejoined when the whole is a heading word.
     words = re.findall(r"[a-z]+", question.lower())
     consumed: set[str] = set()
@@ -106,7 +119,7 @@ def correct_terms(
             changes[f"{a} {b}"] = joined
             consumed.update((a, b))
     for term in query_terms(question):
-        if term in consumed:
+        if term in consumed or term in SYNONYMS:
             continue
         if len(term) < 5 or term in vocab or term.rstrip("s") in vocab:
             continue
@@ -129,12 +142,15 @@ def find_entries(
     terms = query_terms(question)
     if not terms:
         return []
-    found = _search_passes(store, doc_id, terms, limit)
+    found = _by_title_fit(
+        _drop_definitions(_search_passes(store, doc_id, terms, limit)), terms
+    )
     chapter = _member_chapter(store, doc_id, terms)
-    if chapter and not _in_chapter(found, chapter):
+    exact = bool(found) and found[0].match == "heading"
+    if chapter and not exact and not _in_chapter(found, chapter):
         # The question names a member (columns, beams, walls): start from that
         # member's chapter instead of a better-worded clause in another one.
-        rest = [t for t in terms if not _is_member_word(t)]
+        rest = [t for t in terms if _member_chapter(store, doc_id, [t]) != chapter]
         inside = _search_passes(store, doc_id, rest, limit, within=chapter)
         if inside:
             inside = [
@@ -145,28 +161,77 @@ def find_entries(
     return found
 
 
-# Member words and the chapter heading that holds their rules.
-MEMBERS = {
-    "column": "Columns",
-    "beam": "Beams",
-    "wall": "Walls",
-    "footing": "Foundations",
-}
+def _by_title_fit(found: list[Candidate], terms: list[str]) -> list[Candidate]:
+    """Someone who types a heading ("design loads") wants that heading. Rank
+    first the candidates whose title says exactly the question's words, then
+    those whose title is fully covered by them; the text score breaks ties."""
+    asked = {_singular(t) for t in terms}
+
+    def fit(c: Candidate) -> tuple[int, float]:
+        words = {_singular(w) for w in query_terms(c.title or "")}
+        if not words:
+            return (2, 0.0)
+        exact = words == asked
+        covered = len(words & asked) / len(words)
+        return (0 if exact else 1, -covered)
+
+    return sorted(found, key=lambda c: (*fit(c), c.score))
 
 
-def _is_member_word(term: str) -> bool:
-    return term.rstrip("s") in MEMBERS
+def _drop_definitions(found: list[Candidate]) -> list[Candidate]:
+    """Notation (2) and terminology/definitions (2.3) match every topic word;
+    they are never the requirement, so they are kept only when nothing else is."""
+    kept = [c for c in found if c.clause_id.split(".")[0] not in ("2", "3")]
+    return kept or found
+
+
+def _singular(word: str) -> str:
+    return word[:-1] if word.endswith("s") and not word.endswith("ss") else word
 
 
 def _member_chapter(store: CodeStore, doc_id: str, terms: list[str]) -> str | None:
-    named = {MEMBERS[t.rstrip("s")] for t in terms if _is_member_word(t)}
-    if len(named) != 1:
+    """Which chapter a question's topic word belongs to, learned from the
+    code's own headings. A word that names a chapter (columns -> Columns) wins;
+    otherwise a word whose section headings sit mostly in one chapter
+    (pile -> Foundations) points there. Ambiguous words point nowhere."""
+    chapters = {
+        r["clause_id"]: {
+            _singular(w) for w in re.findall(r"[a-z]+", (r["title"] or "").lower())
+        }
+        for r in store.conn.execute(
+            "SELECT clause_id, title FROM clause WHERE doc_id = ? AND kind = 'chapter'",
+            (doc_id,),
+        )
+    }
+    named = {
+        cid for t in terms for cid, words in chapters.items() if _singular(t) in words
+    }
+    if len(named) == 1:
+        return named.pop()
+    if named:
         return None
-    row = store.conn.execute(
-        "SELECT clause_id FROM clause WHERE doc_id = ? AND kind = 'chapter' AND title = ?",
-        (doc_id, named.pop()),
-    ).fetchone()
-    return row["clause_id"] if row else None
+    votes: dict[str, int] = {}
+    for t in terms:
+        rows = store.conn.execute(
+            "SELECT clause_id FROM clause WHERE doc_id = ? AND kind = 'section'"
+            " AND lower(title) LIKE ?",
+            (doc_id, f"%{_singular(t)}%"),
+        ).fetchall()
+        counts: dict[str, int] = {}
+        for r in rows:
+            top = r["clause_id"].split(".")[0]
+            if top not in ("1", "2", "3"):
+                counts[top] = counts.get(top, 0) + 1
+        total = sum(counts.values())
+        if total >= 2:
+            best = max(counts, key=counts.get)
+            if counts[best] / total >= 0.6:
+                votes[best] = votes.get(best, 0) + 1
+    if votes:
+        ranked = sorted(votes.items(), key=lambda kv: -kv[1])
+        if len(ranked) == 1 or ranked[0][1] > ranked[1][1]:
+            return ranked[0][0]
+    return None
 
 
 def _in_chapter(found: list[Candidate], chapter: str) -> bool:

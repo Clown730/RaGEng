@@ -61,9 +61,7 @@ def friendly_markdown(
     tables: list[ChainNode] = []
     for n in nodes:
         c = n.clause
-        if c.kind in ("chapter", "section") or c.clause_id == (
-            entry and entry.clause_id
-        ):
+        if c.kind in ("chapter", "section"):
             continue  # headings become group titles below
         if c.kind == "table":
             tables.append(n)

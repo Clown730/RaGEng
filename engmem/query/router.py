@@ -61,10 +61,11 @@ ORDINALS = {
     "4th": 4,
     "5th": 5,
 }
-CODE_FAMILIES = r"\b(ACI|IS\s?\d{3,5}|IS code|Indian Standard|Eurocode|EN\s?199\d|BS\s?\d{3,5}|ASCE)\b"
+CODE_FAMILIES = r"(?<![A-Za-z])(ACI|IS\s?\d{3,5}|IS code|Indian Standard|Eurocode|EN\s?199\d|BS\s?\d{3,5}|ASCE)(?![A-Za-z])"
 CODE_TOPICS = (
     r"\b(clause|minimum|maximum|min\.?|max\.?|development length|lap splice|splice|cover|spacing|"
-    r"reinforcement|shear|flexur\w*|torsion|deflection|crack\w*|anchorage|hook|stirrups?|ties)\b"
+    r"reinforcement|shear|flexur\w*|torsion|deflection|crack\w*|anchorage|hook|stirrups?|ties|"
+    r"columns?|beams?|slabs?|walls?|footings?|piles?|foundations?|sizing|dimensions?|detailing)\b"
 )
 PRONOUN = (
     r"\b(it|its|that project|this project|the project|same project|that one|this one)\b"
@@ -151,7 +152,7 @@ def route(
     field_name = next(
         (name for name, pattern in FIELD_WORDS if re.search(pattern, q)), None
     )
-    code_family = re.search(CODE_FAMILIES, question)
+    code_family = re.search(CODE_FAMILIES, question, re.I)
 
     if state.last_code_entry and re.search(
         r"\b(show|read|give)\b.*\b(all|every|rest)\b.*\bclauses?\b|\bshow all\b", q
@@ -168,6 +169,8 @@ def route(
         and not named
         and not plural
         and not re.search(PRONOUN, q)
+        and _ordinal(q) is None
+        and not re.search(THOSE, q)
     ):
         if not re.search(r"\bour\b|\bprojects?\b|\bwe (?:used|use|adopted)\b", q):
             return Intent(

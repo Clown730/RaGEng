@@ -95,3 +95,10 @@ def test_place_name_alone_is_not_a_project_filter():
     assert r("which projects are in Dubai").kind == "filter"
     assert r("which schools are in Dubai").kind == "filter"
     assert r("any piles in Dubai").kind == "filter"
+
+
+def test_topic_words_do_not_steal_project_questions():
+    assert r("details on pile foundation as per ACi").kind == "code"
+    assert r("rules for column sizing as perACI").kind == "code"
+    assert r("pile details of the second one").kind != "code"
+    assert r("which of those have piles").kind != "code"

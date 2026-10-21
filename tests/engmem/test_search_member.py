@@ -63,3 +63,21 @@ def test_split_word_is_rejoined(store):
     question, changes = correct_terms(store, DOC, "minimum rein forcement for column")
     assert changes == {"rein forcement": "reinforcement"}
     assert "reinforcement" in question
+
+
+def test_selftest_finds_exact_headings(store):
+    from engmem.codes import selftest
+
+    _library(store)
+    add(
+        store,
+        "10.7",
+        "section",
+        "10.7 Lateral support of bars",
+        "10",
+        "Lateral support of bars",
+    )
+    result = selftest.run(store, DOC)
+    assert result["cases"] >= 2
+    hit, total = result["totals"]["heading"]
+    assert hit == total
