@@ -93,3 +93,10 @@ memory-bank
 
 # native_parser/docx CLI output (audit JSONL + image dir)
 /parse_output/
+
+# Local backups and run reports (backups of .env / role env / StartGuid hold secrets)
+.env.bak*
+*.bak-[0-9]*
+local_*report*.md
+local_check_*.md
+start_local.ps1
