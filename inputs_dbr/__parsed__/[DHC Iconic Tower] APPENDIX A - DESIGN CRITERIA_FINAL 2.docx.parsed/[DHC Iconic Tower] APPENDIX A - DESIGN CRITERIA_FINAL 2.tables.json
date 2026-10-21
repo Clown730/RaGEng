@@ -1,0 +1,419 @@
+{
+  "version": "1.0",
+  "tables": {
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0001": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0001",
+      "blockid": "5d3661fff075ef1fc4757a2e036b2411",
+      "heading": "The structural design works will comply (or used for guidance) with the following standards and guides:",
+      "parent_headings": [
+        "1. INTRODUCTION",
+        "1.2 REFERENCES - Design Standards And Codes"
+      ],
+      "dimension": [
+        35,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Reference\", \"Title\"], [\"DBC 2021\", \"Dubai Building Code- 2021\"], [\"ACI 318M-19\", \"Building Code requirements for Structural Concrete and Commentary.\"], [\"ASCE 7–16\", \"Minimum Design Loads for Buildings and Other Structure\"], [\"BS 5950: 2001\", \"Structural use of Steelwork in Buildings - Part1:2000, Part 2:2001, Part 3:sec 3.1:1990, Part 4:1994, Part 5:1998\"], [\"AISC 360-10\", \"Specifications for structural; steel buildings\"], [\"SJI-K-2010SJI-LH/DLH: 2010\", \"Standard specifications for steel joists\"], [\"BS 5950-Part 1: 2000\", \"Structural use of steel of steel work in buildings\"], [\"BS 8002: 1994\", \"Code of Practice for Earth Retaining Structures\"], [\"BS 8004:1986\", \"Code of Practice for foundations\"], [\"CIRIA C577\", \"Guide to the construction of reinforced concrete in the Arabian Peninsula\"], [\"CIRIA R91\", \"Early-Age thermal crack control in concrete\"], [\"BS 8110\", \"Structural use of concrete\"], [\"ACI 363R-92\", \"State-of-the-Art Report on High-Strength Concrete\"], [\"AASHTO T 277\", \"Rapid determination of chloride permeability of concrete\"], [\"ACI3091\", \"Hot weather concreting\"], [\"BS812\", \"Testing aggregates\"], [\"BS 146\", \"Portland blast furnace cement\"], [\"BS 882\", \"Aggregates from natural sources for concrete\"], [\"BS1881\", \"Testing concrete\"], [\"BS3892\", \"Pulverized fuel ash\"], [\"BS4550\", \"Methods of testing cement\"], [\"BS5075: Part 1\", \"Accelerating admixtures, retarding admixtures and water reducing admixtures\"], [\"BS5075: Part 2\", \"Air-entraining admixtures\"], [\"BS5075: Part 3\", \"Super Plasticizer\"], [\"BS5328: Part 1\", \"Guide to specifying concrete\"], [\"BS5328: Part 2\", \"Method for specifying concrete mixes\"], [\"BS5328: Part 3\", \"Specification for the procedures to be used in producing and transporting concrete\"], [\"BS5328: Part 4\", \"Specification for the procedures to be used in sampling, testing and\\nassessing compliances of concrete\"], [\"BS6699\", \"Ground granulated blast furnace slag for use with Portland cement\"], [\"BS7542\", \"Method of test of curing compounds for concrete\"], [\"DIN 1048\", \"Testing of concrete: Testing of hardened concrete\"], [\"BS 1377\", \"Method of test for soils for civil engineering purposes\"], [\"BS 5930:1999\", \"Code of practice for site investigation\"], [\"BS 6031:1981\", \"Code of practice for earthworks\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Reference\", \"Title\"]]",
+      "surrounding": {
+        "leading": "### The structural design works will comply (or used for guidance) with the following standards and guides:\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0002": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0002",
+      "blockid": "d24e0cfea352734c5b6a0af3f539d100",
+      "heading": "Self-weight of materials is calculated using the following material unit weights.",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.2 Self-Weight Of Materials"
+      ],
+      "dimension": [
+        16,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Material\", \"Unit Weight (kN/m<sup>3</sup>)\"], [\"Normal reinforced Cement Concrete\", \"25.0\"], [\"Lightweight Concrete\", \"10.0\"], [\"Structural Steel\", \"78.5\"], [\"Concrete block (solid block partitions)\", \"20.0\"], [\"Lightweight partition (AAC Blocks)\", \"7.0\"], [\"Hollow Concrete Blockwork (200mm thk)\", \"14.5\"], [\"Ceramic tiles\", \"23.0\"], [\"Sand/Cement Screed\", \"20.0\"], [\"Light weight screed\", \"10.0\"], [\"Tarmac\", \"22.0\"], [\"Density of soil (refer to SI report)\", \"19.0\"], [\"Density of submerged soil\", \"10.0\"], [\"Unit weight of water\", \"10.0\"], [\"Glass\", \"25.0\"], [\"Void Former\", \"0.25\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Material\", \"Unit Weight (kN/m<sup>3</sup>)\"]]",
+      "surrounding": {
+        "leading": "### Self-weight of materials is calculated using the following material unit weights.\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0003": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0003",
+      "blockid": "6e3a2036fe7cfa03602333440e7803aa",
+      "heading": "The following allowance is considered for the weight of the entire cladding or wall system supported by the structure:",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.3 CLADDING/ WALLS"
+      ],
+      "dimension": [
+        5,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Wall Type\", \"Load\"], [\"Glazing / Cladding along slab perimeter\", \"5.0 kN/m per m\"], [\"Lightweight block wall\", \"4.5 kN/m per m\"], [\"Normal weight block wall\", \"5.5 kN/m per m\"], [\"Drywall\", \"4.0 kN/m per m\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Wall Type\", \"Load\"]]",
+      "surrounding": {
+        "leading": "### The following allowance is considered for the weight of the entire cladding or wall system supported by the structure:\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0004": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0004",
+      "blockid": "3835e9ffbe6c2fb4463b63813f3c66c4",
+      "heading": "The following table defines the uniform superimposed dead loads and the live loads to be adopted in the structural design:",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.6 Superimposed Dead LoadS (SDL) and Imposed (LIVE) Loads (LL)"
+      ],
+      "dimension": [
+        30,
+        8
+      ],
+      "format": "json",
+      "content": "[[\"Location / Usage\", \"Finishes\\n(kPa)\", \"Ceiling / Services\\n(kPa)\", \"Partitions\\n(kPa)\", \"Other\", \"SDL\\n(kPa)\", \"LL\\n(kPa)\", \"Remarks\"], [\"\", \"Residential (Internal Area)\", \"\", \"\", \"\", \"\", \"\", \"\"], [\"Apartment\", \"1.5\", \"0.5\", \"2.9\", \"-\", \"4.9\", \"2.0\", \"75mm Floor finish\"], [\"Balconies\", \"1.5\", \"0.5\", \"-\", \"0.3\", \"2.3\", \"3.0\", \"75mm Floor finish+30mm light weight(10kN/m3) filling\"], [\"Stairs\", \"1.10\", \"0.5\", \"-\", \"-\", \"1.6\", \"4.8\", \"30mm screed (20kN/m3) +20mm finishes(23kN/m3)\"], [\"Carpark/ Driveway\", \"1\", \"0.5\", \"\", \"-\", \"1.5\", \"3.5\", \"Epoxy paint finishes+0.5 kPa for parking curbs\"], [\"Lobbies/Public Corridor\", \"1.5\", \"0.5\", \"\", \"-\", \"2\", \"4.8\", \"75mm Floor finish\"], [\"Store/Waste room\", \"1.7\", \"0.5\", \"2.4\", \"-\", \"4.6\", \"4.8\", \"100mm light weight screed(10kN/m3) +30mm finishes(23kN/m3)\"], [\"Retail\", \"1.7\", \"0.5\", \"2.4\", \"-\", \"4.6\", \"4.8\", \"100mm light weight screed(10kN/m3) +30mm finishes(23kN/m3)\"], [\"Loading/\\nUnloading bay\", \"1.1\", \"0.5\", \"-\", \"2.35\", \"3.95\", \"20.0\", \"30mm screed (20kN/m3) +20mm finishes(23kN/m3)\"], [\"Gym, Class, SPA\", \"4.1\", \"0.5\", \"-\", \"-\", \"4.6\", \"5.0\", \"170mm screed(20kN/m3) +30mm finishes(23kN/m3)\"], [\"\", \"External Area\", \"\", \"\", \"\", \"\", \"\", \"\"], [\"Outdoor deck/\\nLandscaping\", \"10.15\", \"1.0\", \"-\", \"-\", \"11.15\", \"4.8\", \"0.4m soil(19kN/m3) +100mm finishes(23kN/m3) +\\n0.25kPa waterproofing\"], [\"Landscape-01\", \"14.6\", \"1.0\", \"-\", \"-\", \"15.6\", \"4.8\", \"0.65m soil(19kN/m3) +100mm screed(20kN/m3) +\\n0.25kPa waterproofing\"], [\"Landscape-02\", \"26.0\", \"1.0\", \"-\", \"-\", \"27.0\", \"4.8\", \"1.25m soil(19kN/m3) +100mm screed(20kN/m3) +\\n0.25kPa waterproofing\"], [\"Landscape-03\", \"30.75\", \"1.0\", \"-\", \"-\", \"32\", \"4.8\", \"1.5m soil(19kN/m3) +100mm finishes(20kN/m3) +\\n0.25kPa waterproofing\"], [\"Communal Terrace\", \"2.63\", \"0.5\", \"-\", \"-\", \"3.1\", \"4.8\", \"60mm finishes(23kN/m3) +50mm screed(20kN/m3) +0.25kPa waterproofing\"], [\"Kids Pool-0.2m\", \"3.15\", \"0.5\", \"-\", \"-\", \"3.65\", \"2.0\", \"50mm finishes including water proofing(23kN/m3) +2 kPa RC upstands\"], [\"Plunge Pool-0.90m\", \"7.15\", \"0.5\", \"-\", \"-\", \"7.65\", \"9.0\", \"50mm finishes including water proofing(23kN/m3) +6 kPa RC upstands\"], [\"Pool-1.2m\", \"7.15\", \"0.5\", \"-\", \"-\", \"7.65\", \"12\", \"50mm finishes including water proofing(23kN/m3) +6 kPa RC upstands\"], [\"Pool-1.4m\", \"7.15\", \"0.5\", \"-\", \"-\", \"7.65\", \"14\", \"50mm finishes including water proofing(23kN/m3) +6 kPa RC upstands\"], [\"Driveway/ External Paving\", \"4.6\", \"-\", \"-\", \"-\", \"4.6\", \"5/20\", \"200mm paving(23kN/m3), fire truck loading applied over any 20SQM area in isolation\"], [\"Inaccessible roof\", \"1.0\", \"0.5\", \"-\", \"-\", \"1.5\", \"1.5\", \"50mm screed(20kN/m3)\"], [\"\", \"Technical Area\", \"\", \"\", \"\", \"\", \"\", \"\"], [\"MEP-Light, Electrical room\", \"4.0\", \"0.5\", \"1.5\", \"-\", \"6.0\", \"5.0\", \"200mm Finishes(20kN/m3) + Light equipment\"], [\"MEP -Medium, MEP store / Fire pump room\", \"6.0\", \"0.5\", \"2.0\", \"-\", \"8.5\", \"7.5\", \"200mm Finishes(20kN/m3) + 2kN/m2 Plinth, Light equipment (HVAC/Pump room)\"], [\"MEP -Heavy\\nMachine room\", \"6.0\", \"0.5\", \"2.0\", \"-\", \"8.5\", \"15\", \"200mm Finishes(20kN/m3) + 2kN/m2 Plinth, Heavy equipment (Transformer/Generator)\"], [\"Water Tank\", \"1.98\", \"-\", \"-\", \"-\", \"1.98\", \"40\", \"75mm finish(23kN/m3) +0.25 kPa waterproofing, allowance for 4m water depth\"], [\"Sump\", \"0.25\", \"-\", \"-\", \"-\", \"0.25\", \"20\", \"0.25kPa waterproofing, allowance for 2m water depth\"], [\"MEP-BMU\", \"2.5\", \"0.5\", \"-\", \"-\", \"3.0\", \"21\", \"100mm Plinth(25kN/m3)\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Location / Usage\", \"Finishes\\n(kPa)\", \"Ceiling / Services\\n(kPa)\", \"Partitions\\n(kPa)\", \"Other\", \"SDL\\n(kPa)\", \"LL\\n(kPa)\", \"Remarks\"]]",
+      "surrounding": {
+        "leading": "### The following table defines the uniform superimposed dead loads and the live loads to be adopted in the structural design:\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0005": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0005",
+      "blockid": "ec9fd7ecacc4a410bbf39e5a83cf162e",
+      "heading": "The coefficient for thermal expansion adopted for various materials are as per the following table.",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.10 Thermal Loading"
+      ],
+      "dimension": [
+        6,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Material\", \"Thermal Expansion Coefficient\"], [\"Concrete\", \"12 x10<sup>-6</sup> <sup>o</sup>C\"], [\"Steel\", \"12 x10<sup>-6</sup> <sup>o</sup>C\"], [\"Stainless Steel\", \"18 x10<sup>-6</sup> <sup>o</sup>C\"], [\"Aluminium\", \"24 x10<sup>-6</sup> <sup>o</sup>C\"], [\"Block work\", \"6 x10<sup>-6</sup> <sup>o</sup>C Min - Max 12 x10<sup>-6</sup> <sup>o</sup>C\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Material\", \"Thermal Expansion Coefficient\"]]",
+      "surrounding": {
+        "leading": "### The coefficient for thermal expansion adopted for various materials are as per the following table.\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0006": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0006",
+      "blockid": "2e28416eac321490b10fe587faf1c3e1",
+      "heading": "A. Ultimate Limit State Combinations",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.12 Load Combinations"
+      ],
+      "dimension": [
+        9,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Combination\", \"Reference\"], [\"1.4 (D+F)\", \"EQ 1 in ASCE07-16 section 2.3.1\"], [\"1.2 (D+T+F) +1.6 (L+H) + 0.5Lr\", \"EQ 2 in ASCE07-16 section 2.3.1\"], [\"1.2 D+ 1.6 Lr + L\", \"EQ 3 in ASCE07-16 section 2.3.1\"], [\"1.2 D+ 1.6 Lr + 0.5W\", \"EQ 3 in ASCE07-16 section 2.3.1\"], [\"1.2 D+ 1.0 W+ L + 0.5Lr\", \"EQ 4 in ASCE07-16 section 2.3.1\"], [\"0.9D + 1.0W + 1.6 H\", \"EQ 5 in ASCE07-16 section 2.3.1\"], [\"(1.2 + 0.2SDs) D± ρE+ L + 1.6H\", \"EQ 6 in ASCE07-16 section 2.3.6\"], [\"(0.9-0.2 SDs) D ± ρE +1.6 H\", \"EQ 7 in ASCE07-16 section 2.3.6\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Combination\", \"Reference\"]]",
+      "surrounding": {
+        "leading": "### A. Ultimate Limit State Combinations\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0007": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0007",
+      "blockid": "062c073d17344a602aa07568c4125fc5",
+      "heading": "C. Serviceability Load Combinations",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.12 Load Combinations"
+      ],
+      "dimension": [
+        11,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Combination\", \"Reference\"], [\"1.0 D + 1.0 F\", \"EQ 1 in ASCE07-16 section 2.4.1\"], [\"1.0 D + 1.0 T + 1.0 F + 1.0 L + 1.0 H\", \"EQ 2 in ASCE07-16 section 2.4.1\"], [\"1.0 D + 1.0 Lr + 1.0 H + 1.0 F\", \"EQ 3 in ASCE07-16 section 2.4.1\"], [\"1.0 D + 1.0 H + 1.0 F + 0.75 L + 0.75 T+ 0.75 Lr\", \"EQ 4 in ASCE07-16 section 2.4.1\"], [\"1.0 D + 0.6 W + 1.0 H\", \"EQ 5 in ASCE07-16 section 2.4.1\"], [\"1.0 D + 1.0 F + 0.75 L + 0.75 (0.6 W) + 1.0 H\", \"EQ 6 in ASCE07-16 section 2.4.1\"], [\"0.6 D + 1.0 H + 1.0 W\", \"EQ 7 in ASCE07-16 section 2.4.1\"], [\"(1.0+0.14 SDs) D + 1.0 H + 1.0 F ± 0.7 E\", \"EQ 8 in ASCE07-16 section 2.4.5\"], [\"(1.0+0.105 SDs) D + 1.0 H + 1.0 F + 0.75 L ± 0.525 E\", \"EQ 9 in ASCE07-16 section 2.4.5\"], [\"(0.6-0.14 SDs) D ± 0.7 E + 1.0 H\", \"EQ 10 in ASCE07-16 section 2.4.5\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Combination\", \"Reference\"]]",
+      "surrounding": {
+        "leading": "### C. Serviceability Load Combinations\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0008": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0008",
+      "blockid": "a3537bd4b29a837cdd78ac394e35b928",
+      "heading": "A. Structural Irregularities are checked as per Table 12.3-1 and 12.3.2 ASCE-7-16.",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.13 SERVICEABILITY VERIFICATIONS"
+      ],
+      "dimension": [
+        17,
+        4
+      ],
+      "format": "json",
+      "content": "[[\"HORIZONTAL STRUCTURAL IRREGULARITIES\", \"\", \"\", \"\"], [\"\", \"TYPE\", \"ASSESSMENT\", \"DESIGN IMPLICATION\"], [\"1a\", \"Torsion\", \"Yes\", \"Torsional Amplification has been considered in ETABS analysis.\"], [\"1b\", \"Extreme torsion\", \"Yes\", \"NA (No condition specified for SDC-C)\"], [\"2\", \"Re-entrant corners\", \"Yes\", \"NA (No condition specified for SDC-C)\"], [\"3\", \"Diaphragm discontinuity\", \"Yes\", \"NA (No condition specified for SDC-C)\"], [\"4\", \"Out-of-plane offset\", \"Yes\", \"Overstrength factor considered for transfer elements\"], [\"5\", \"Nonparallel system\", \"No\", \"Not Applicable/not present\"], [\"VERTICAL STRUCTURAL IRREGULARITIES\", \"\", \"\", \"\"], [\"\", \"TYPE\", \"ASSESSMENT\", \"DESIGN IMPLICATION\"], [\"1a\", \"Stiffness-Soft Story\", \"Yes\", \"NA (No condition specified for SDC-C)\"], [\"1b\", \"Stiffness-Extreme Soft Story\", \"Yes\", \"NA (No condition specified for SDC-C)\"], [\"2\", \"Weight(mass)\", \"Yes\", \"NA (No condition specified for SDC-C)\"], [\"3\", \"Vertical Geometry\", \"Yes\", \"NA (No condition specified for SDC-C)\"], [\"4\", \"In-plane discontinuity\", \"Yes\", \"Overstrength factor considered for transfer elements\"], [\"5a\", \"Weak Story\", \"Yes\", \"NA (No condition specified for SDC-C)\"], [\"5b\", \"Extreme weak story\", \"No\", \"Not Applicable/not present\"]]",
+      "caption": "",
+      "footnotes": [],
+      "surrounding": {
+        "leading": "### A. Structural Irregularities are checked as per Table 12.3-1 and 12.3.2 ASCE-7-16.\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0009": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0009",
+      "blockid": "c450735bfc54157ce90dd6d329572050",
+      "heading": "Immediate and long-term defections from SAFE in accordance with ACI-318 as per below limitations:",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.13 SERVICEABILITY VERIFICATIONS"
+      ],
+      "dimension": [
+        5,
+        3
+      ],
+      "format": "json",
+      "content": "[[\"Type of Member\", \"Deflection Considered\", \"Deflection Limitation\"], [\"Flat roofs not supporting or attached to non-structural elements likely to be damaged by large deflections\", \"Immediate due to Live Load\", \"L/180\"], [\"Floors not supporting or attached to non-structural elements likely to be damaged by large deflections\", \"Immediate due to Live Load\", \"L/360\"], [\"Roof or floor construction supporting or attached to non-structural elements likely to be damaged by large deflections\", \"That part of the total deflection occurring after attachment of nonstructural elements (sum of the longterm deflection due to all sustained loads and the immediate deflection due to any additional live load)\", \"L/480\"], [\"Roof or floor construction supporting or attached to Non-structural elements not likely to be damaged by large deflections\", \"That part of the total deflection occurring after attachment of nonstructural elements (sum of the longterm deflection due to all sustained loads and the immediate deflection due to any additional live load)\", \"L/240\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Type of Member\", \"Deflection Considered\", \"Deflection Limitation\"]]",
+      "surrounding": {
+        "leading": "### Immediate and long-term defections from SAFE in accordance with ACI-318 as per below limitations:\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0010": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0010",
+      "blockid": "fdf8243710631d10896b90c15fdd5a55",
+      "heading": "Crack widths in RC elements as per ACI-224R-01",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.13 SERVICEABILITY VERIFICATIONS"
+      ],
+      "dimension": [
+        7,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Exposure Condition\", \"Crack Width Limit (mm)\"], [\"Dry air or protective membrane\", \"0.41\"], [\"Humidity, moist air, soil\", \"0.30\"], [\"De-icing chemicals\", \"0.18\"], [\"Seawater, seawater spray, wetting and drying\", \"0.15\"], [\"Water retaining structures\", \"0.10\"], [\"Concrete piles, cracking under permanent loads\", \"0.15\"]]",
+      "caption": "",
+      "footnotes": [],
+      "surrounding": {
+        "leading": "### Crack widths in RC elements as per ACI-224R-01\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0011": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0011",
+      "blockid": "2f5a4d246b1e1d58df104ebdf4fd0b68",
+      "heading": "The following table identifies the necessary fire rating required for specific structural elements.",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.16 Fire PROTECTION"
+      ],
+      "dimension": [
+        4,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Structural Element\", \"Rating (Hours)\"], [\"Floor slabs, beams, lintels and capping\", \"2\"], [\"Columns and walls\", \"3\"], [\"Parapets\", \"1\"]]",
+      "caption": "",
+      "footnotes": [],
+      "surrounding": {
+        "leading": "### The following table identifies the necessary fire rating required for specific structural elements.\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0012": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0012",
+      "blockid": "ddf3bd401f3837c10d1ce851b2e4ad95",
+      "heading": "2.18 Reinforced Concrete",
+      "parent_headings": [
+        "2. DESIGN CRITERIA"
+      ],
+      "dimension": [
+        8,
+        3
+      ],
+      "format": "json",
+      "content": "[[\"Structural Element\", \"Minimum Grade f’c/fcu (N/mm<sup>2</sup>)\", \"Comments\"], [\"Raft, pad Foundations\", \"40 (50)\", \"Consider Use of GGBS/PFA to enhance durability\"], [\"Columns\", \"48(60)/40(50)\", \"Grade Varies as per building height\"], [\"Core & Shear Walls\", \"48(60)/40(50)\", \"Grade Varies as per building height\"], [\"Beams (in-situ RC) – super-structure\", \"40(50)\", \"\"], [\"Slabs (in-situ RC) – super-structure\", \"40(50)\", \"\"], [\"Slabs on Basement & Ground. Retaining walls\", \"40(50)\", \"\"], [\"Mass Concrete & Blinding\", \"20 (25)\", \"Non-structural use\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Structural Element\", \"Minimum Grade f’c/fcu (N/mm<sup>2</sup>)\", \"Comments\"]]",
+      "surrounding": {
+        "leading": "## 2.18 Reinforced Concrete\nConcrete is to be specified in accordance with all the requirements of ACI 301-02, ACI 305R-99 for Hot Weather Concreting, ACI 318 Building Code Requirements for Reinforced Concrete and CIRIA Publication C577 Guide to The Construction of Reinforced Concrete in the Arabian Peninsula.\nThe following minimum concrete grades will be used in the design of the various elements in the structure. Concrete grade refers to the compressive cylindrical strength (f<sub>ck</sub>) with values given in MPa (N/mm<sup>2</sup>) (equivalent cube strengths (f<sub>cu</sub>) shown in brackets).\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0013": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0013",
+      "blockid": "7b709c49af67802ed91ae98377a104c6",
+      "heading": "The cover to reinforcement to be provided in the design as per Table 12:",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.20 Durability"
+      ],
+      "dimension": [
+        9,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Structural Element\", \"Cover (mm)\"], [\"Bored cast in-situ piles\", \"75\"], [\"Pile caps and foundations and retaining wall:\\n- Earth faces at bottom of raft/pile cap to suit pile socket length\\n- All other earth faces of pile caps and foundations\\n- For earth side face of retaining wall\\n- Top face of pile cap/raft\", \"75\\n50\\n50\\n40\"], [\"Suspended slabs\\n- Non-exposed\\n- Exposed\", \"25\\n30\"], [\"Water tank walls\", \"50\"], [\"Beams, lintels and capping\", \"40\"], [\"Columns\", \"40\"], [\"Walls\\n- Internal/external\\n- Earth face\", \"40\\n50\"], [\"Pre-stressed slabs exposed to earth/weather\", \"25\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Structural Element\", \"Cover (mm)\"]]",
+      "surrounding": {
+        "leading": "### The cover to reinforcement to be provided in the design as per Table 12:\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0014": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0014",
+      "blockid": "65d982d05384ca3f6e006455bc668be2",
+      "heading": "The following software will be used in the analysis",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.26 Structural Analysis and Software Packages"
+      ],
+      "dimension": [
+        7,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Software\", \"Purpose\"], [\"Strand 7\", \"3D Finite Element modelling of structure;\\nanalysis & design\"], [\"ETABS v 22 (or higher)\", \"3D Finite Element modelling of structure.\\nanalysis & design\"], [\"SAFE v 22\", \"Finite Element modelling of concrete floors\\nand raft foundations\"], [\"PROKON v 5.2\", \"Design of structural beams, walls & columns\"], [\"S-Concrete\", \"Design of structural RC beams, walls & columns\"], [\"S-Steel\", \"Design of structural steel beams and columns\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Software\", \"Purpose\"]]",
+      "surrounding": {
+        "leading": "### The following software will be used in the analysis\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0015": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0015",
+      "blockid": "e8428c84382a5179606173a8bf8161a6",
+      "heading": "Stiffness modifiers for ETABS models to be used in the structural analysis will be taken as follows.",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.26 Structural Analysis and Software Packages"
+      ],
+      "dimension": [
+        10,
+        13
+      ],
+      "format": "json",
+      "content": "[[\"Structural Element\", \"Service Model\", \"\", \"\", \"\", \"\", \"\", \"Design / ULT Model\", \"\", \"\", \"\", \"\", \"\"], [\"Structural Element\", \"f11\", \"f22\", \"f12\", \"m11\", \"m22\", \"m12\", \"f11\", \"f22\", \"f12\", \"m11\", \"m22\", \"m12\"], [\"RC Walls\", \"1.0\", \"\", \"\", \"1.0\", \"\", \"\", \"0.7\", \"\", \"\", \"0.7\", \"\", \"\"], [\"Coupling Beams Shell)\", \"0.5\", \"\", \"\", \"0.5\", \"\", \"\", \"0.35\", \"\", \"\", \"0.35\", \"\", \"\"], [\"RC Slabs\", \"1.0\", \"\", \"\", \"0.35\", \"\", \"\", \"1.0\", \"\", \"\", \"0.25\", \"\", \"\"], [\"PT Slabs\", \"1.0\", \"\", \"\", \"0.5\", \"\", \"\", \"1.0\", \"\", \"\", \"0.35\", \"\", \"\"], [\"\", \"A\", \"As2\", \"As3\", \"J\", \"I22\", \"I11\", \"A\", \"As2\", \"As3\", \"J\", \"I22\", \"I11\"], [\"RC Columns\", \"1.0\", \"\", \"\", \"1.0\", \"\", \"\", \"1.0\", \"\", \"\", \"0.7\", \"\", \"\"], [\"RC Beams\", \"1.0\", \"\", \"\", \"0.5\", \"\", \"\", \"1.0\", \"\", \"\", \"0.35\", \"\", \"\"], [\"Peripheral RC Beams\", \"1.0\", \"\", \"\", \"0.5\", \"0.5\", \"0.5\", \"1.0\", \"\", \"\", \"0.10\", \"0.35\", \"0.35\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Structural Element\", \"Service Model\", \"\", \"\", \"\", \"\", \"\", \"Design / ULT Model\", \"\", \"\", \"\", \"\", \"\"], [\"Structural Element\", \"f11\", \"f22\", \"f12\", \"m11\", \"m22\", \"m12\", \"f11\", \"f22\", \"f12\", \"m11\", \"m22\", \"m12\"]]",
+      "surrounding": {
+        "leading": "### Stiffness modifiers for ETABS models to be used in the structural analysis will be taken as follows.\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0016": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0016",
+      "blockid": "e3ad4cf92c32a8553e89fd5a40515c87",
+      "heading": "Table 14: Stiffness Modifiers for ETABS Models",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.26 Structural Analysis and Software Packages"
+      ],
+      "dimension": [
+        10,
+        7
+      ],
+      "format": "json",
+      "content": "[[\"Structural Element\", \"Design / ULT Model\", \"\", \"\", \"\", \"\", \"\"], [\"Structural Element\", \"f11\", \"f22\", \"f12\", \"m11\", \"m22\", \"m12\"], [\"RC Walls\", \"0.7\", \"\", \"\", \"0.7\", \"\", \"\"], [\"Coupling Beams Shell)\", \"0.35\", \"\", \"\", \"0.35\", \"\", \"\"], [\"RC Slabs\", \"0.5\", \"\", \"\", \"0.25\", \"\", \"\"], [\"PT Slabs\", \"1.0\", \"\", \"\", \"0.35\", \"\", \"\"], [\"\", \"A\", \"As2\", \"As3\", \"J\", \"I22\", \"I11\"], [\"RC Columns\", \"1.0\", \"\", \"\", \"0.7\", \"\", \"\"], [\"RC Beams\", \"1.0\", \"\", \"\", \"0.35\", \"\", \"\"], [\"Peripheral RC Beams\", \"1.0\", \"\", \"\", \"0.15\", \"0.35\", \"0.35\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Structural Element\", \"Design / ULT Model\", \"\", \"\", \"\", \"\", \"\"], [\"Structural Element\", \"f11\", \"f22\", \"f12\", \"m11\", \"m22\", \"m12\"]]",
+      "surrounding": {
+        "leading": "### Table 14: Stiffness Modifiers for ETABS Models\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0017": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0017",
+      "blockid": "06ecb68592dd06daf6413209f3db6b1d",
+      "heading": "Stiffness modifiers for SAFE models to be used in the structural analysis will be taken as follows.",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.26 Structural Analysis and Software Packages"
+      ],
+      "dimension": [
+        4,
+        7
+      ],
+      "format": "json",
+      "content": "[[\"Structural Element\", \"Design / ULT Model\", \"\", \"\", \"\", \"\", \"\"], [\"Structural Element\", \"f11\", \"f22\", \"f12\", \"m11\", \"m22\", \"m12\"], [\"RC Slabs\", \"1.0\", \"\", \"\", \"1.0\", \"\", \"\"], [\"PT Slabs\", \"1.0\", \"\", \"\", \"1.0\", \"\", \"\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Structural Element\", \"Design / ULT Model\", \"\", \"\", \"\", \"\", \"\"], [\"Structural Element\", \"f11\", \"f22\", \"f12\", \"m11\", \"m22\", \"m12\"]]",
+      "surrounding": {
+        "leading": "### Stiffness modifiers for SAFE models to be used in the structural analysis will be taken as follows.\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0018": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0018",
+      "blockid": "7e7792420b76b6f252ccddd2666e54bc",
+      "heading": "Table 16: Stiffness Modifiers for SAFE Models for Slab Strength Design under Lateral Forces",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.26 Structural Analysis and Software Packages"
+      ],
+      "dimension": [
+        4,
+        7
+      ],
+      "format": "json",
+      "content": "[[\"Structural Element\", \"Design / ULT Model\", \"\", \"\", \"\", \"\", \"\"], [\"Structural Element\", \"f11\", \"f22\", \"f12\", \"m11\", \"m22\", \"m12\"], [\"RC Slabs\", \"0.5\", \"\", \"\", \"0.5\", \"\", \"\"], [\"PT Slabs\", \"1.0\", \"\", \"\", \"0.7\", \"\", \"\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Structural Element\", \"Design / ULT Model\", \"\", \"\", \"\", \"\", \"\"], [\"Structural Element\", \"f11\", \"f22\", \"f12\", \"m11\", \"m22\", \"m12\"]]",
+      "surrounding": {
+        "leading": "### Table 16: Stiffness Modifiers for SAFE Models for Slab Strength Design under Lateral Forces\n",
+        "trailing": ""
+      }
+    },
+    "tb-b35166dbd9d6a20e3cbcc50225e19576-0019": {
+      "id": "tb-b35166dbd9d6a20e3cbcc50225e19576-0019",
+      "blockid": "13d5204c2393f897836b473f652dd228",
+      "heading": "H. Response Spectrum Case Data",
+      "parent_headings": [
+        "2. DESIGN CRITERIA",
+        "2.26 Structural Analysis and Software Packages"
+      ],
+      "dimension": [
+        6,
+        2
+      ],
+      "format": "json",
+      "content": "[[\"Variable\", \"Value\"], [\"Modal Combination\", \"Complete Quadratic Combination (CQC)\"], [\"Directional Combination\", \"Square Root of the Sum of the Square (SRSS)\"], [\"% Eccentricity\", \"0.05 for response spectrum case and static load case\"], [\"Direction and Eccentricity\", \"Both directions (+/- ecc.)\"], [\"Damping\", \"0.05\"]]",
+      "caption": "",
+      "footnotes": [],
+      "table_header": "[[\"Variable\", \"Value\"]]",
+      "surrounding": {
+        "leading": "### H. Response Spectrum Case Data\n",
+        "trailing": ""
+      }
+    }
+  }
+}
