@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 
 from engmem.codes.answer import has_equation, pages, status_lines, why
+from engmem.codes.quick import LimitRow, condition_of, limits_in, symbol_notes
 from engmem.codes.search import Candidate
 from engmem.codes.traverse import ChainNode, ChainResult
 from engmem.query.markdown import _escape
@@ -49,6 +50,12 @@ def friendly_markdown(
     out.append("")
     out.append(STATUS_LINE[chain.status])
     out.append("")
+    rows = _limit_rows(nodes, entry)
+    out.extend(_short_answer(rows))
+    out.extend(_where(rows, nodes))
+    if rows:
+        out.append("**Code text**")
+        out.append("")
 
     groups: dict[str, list[ChainNode]] = {}
     tables: list[ChainNode] = []
@@ -145,3 +152,68 @@ def _mentioned(nodes: list[ChainNode]) -> set[str]:
 
 def _one_line(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _limit_rows(nodes: list[ChainNode], entry) -> list[LimitRow]:
+    rows: list[LimitRow] = []
+    for n in nodes:
+        c = n.clause
+        if n.depth != 0 or c.kind in ("chapter", "section", "table"):
+            continue
+        found = limits_in(c.text)
+        if found:
+            rows.append(
+                LimitRow(
+                    c.clause_id,
+                    condition_of(c.text, c.clause_id),
+                    tuple(found),
+                    pages(n),
+                )
+            )
+    return rows
+
+
+def _short_answer(rows: list[LimitRow]) -> list[str]:
+    if not rows:
+        return []
+    first = rows[0]
+    out = [
+        f"### Short answer\n**{_escape(', '.join(first.limits))}** "
+        f"({_escape(first.clause_id)}, {first.page}). {_escape(first.when)}.",
+        "",
+        "| When | Requirement | Clause |",
+        "|---|---|---|",
+    ]
+    for r in rows:
+        out.append(
+            f"| {_escape(r.when)} | **{_escape(', '.join(r.limits))}** | {_escape(r.clause_id)} ({r.page}) |"
+        )
+    out.append("")
+    out.append(
+        "*Limits are read by pattern from the clause wording. The code text below is the authority.*"
+    )
+    out.append("")
+    return out
+
+
+def _where(rows: list[LimitRow], nodes: list[ChainNode]) -> list[str]:
+    if not rows:
+        return []
+    texts = [", ".join(r.limits) for r in rows]
+    texts += [
+        n.clause.text
+        for n in nodes
+        if n.clause.clause_id in {r.clause_id for r in rows}
+    ]
+    notes = symbol_notes(texts)
+    if not notes:
+        return []
+    out = ["**Where:**"]
+    out.extend(f"- {n}" for n in notes)
+    if any(n.endswith("†") for n in notes):
+        out.append("")
+        out.append(
+            "*† read automatically from the notation chapter; not yet reviewed.*"
+        )
+    out.append("")
+    return out
