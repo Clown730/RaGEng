@@ -64,3 +64,15 @@ def test_people_are_document_roles(chat):
 def test_across_projects_states_the_denominator(chat):
     text, _ = chat.ask("concrete grades in our projects", ConversationState())
     assert "5 project(s)" in text and "of 5" in text
+
+
+def test_follow_up_hint_does_not_repeat_the_filter(chat):
+    st = ConversationState()
+    chat.ask("Show me school projects in Dubai", st)
+    text, _ = chat.ask("Which of those had piles?", st)
+    assert "Follow up" in text and "had piles" not in text.split("Follow up")[1]
+
+
+def test_pile_details_say_what_is_not_extracted(chat):
+    text, _ = chat.ask("Give me the pile details of DMC", ConversationState())
+    assert "does not read pile type" in text

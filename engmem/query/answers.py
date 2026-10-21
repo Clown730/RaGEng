@@ -96,6 +96,11 @@ def field_answer(
             lines.append(evidence_line(v.also_rejected))
         if v.strength == "rejected" and v.also_rejected is not None:
             lines.append(evidence_line(v.also_rejected))
+    if field == "foundation" and max_evidence > 2:
+        lines.append(
+            "  Note: these are the passages that matched. The extractor does not read pile type, "
+            "size or capacity; open the cited pages for those."
+        )
     if field == "document_people":
         lines.append(
             "  Note: these are document roles (prepared / checked / approved). They do not list "

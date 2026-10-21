@@ -26,7 +26,7 @@ def to_markdown(text: str) -> str:
             out.append("")
             continue
         if i == 0 and not stripped.startswith("("):
-            out.append(f"**{_escape(stripped)}**")
+            out.append(_title(stripped))
             continue
         if stripped.startswith("CODE TEXT"):
             in_code_text = True
@@ -41,7 +41,10 @@ def to_markdown(text: str) -> str:
             out.append(f"> {_escape(stripped)}  ")
             continue
         if stripped.startswith('"') and indent >= 4:
-            out.append(f"    - {_escape(stripped)}")
+            # Nested only under a list item; after a bold line, four spaces
+            # would render as a code block.
+            nested = bool(out) and out[-1].lstrip().startswith("- ")
+            out.append(f"{'    ' if nested else ''}- {_escape(stripped)}")
             continue
         if stripped.startswith("- "):
             level = "  " if indent >= 4 else ""
@@ -53,6 +56,15 @@ def to_markdown(text: str) -> str:
             continue
         out.append(f"{_escape(stripped)}  ")
     return "\n".join(out).strip() + "\n"
+
+
+def _title(line: str) -> str:
+    """Bold a short title whole; for a long first line bold only the label
+    before the first colon."""
+    if len(line) <= 90 or ": " not in line:
+        return f"**{_escape(line)}**"
+    label, rest = line.split(": ", 1)
+    return f"**{_escape(label)}:** {_escape(rest)}"
 
 
 def _escape(text: str) -> str:

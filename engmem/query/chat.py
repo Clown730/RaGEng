@@ -90,9 +90,12 @@ class Chat:
                 + ", ".join(p.name for p in unknown)
             )
         if hits:
-            lines.append(
-                "  Follow up with e.g. 'which of those had piles?' or 'details of the first one'."
+            ask = (
+                "'which of those had piles?' or "
+                if "foundation" not in filters
+                else ""
             )
+            lines.append(f"  Follow up with e.g. {ask}'details of the first one'.")
         return "\n".join(lines)
 
     def _fact(self, q, intent, state, rows) -> str:
