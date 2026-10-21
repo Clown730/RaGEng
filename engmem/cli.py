@@ -9,6 +9,8 @@ Run from the project root:
     python -m engmem crop 9.6.1.2
     python -m engmem stats
     python -m engmem unresolved
+
+Project register and conversation: see engmem/cli_projects.py.
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ import sys
 
 from lightrag.ai_call_trace import stage, start_trace
 
+from engmem.cli_projects import add_project_commands
 from engmem.codes.answer import chain_as_dict, format_answer
 from engmem.codes.build import build_code_document
 from engmem.codes.crops import render_crops
@@ -213,6 +216,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--doc")
     r.add_argument("--out", default="data/engmem/crops")
     r.set_defaults(func=cmd_crop)
+    add_project_commands(sub)
     return p
 
 

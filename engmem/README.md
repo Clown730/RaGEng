@@ -105,3 +105,56 @@ these in your own `.env` (it is not in git):
 
 Also: `StartGuid.md` contains plain-text passwords and is committed. Change
 those passwords and remove them from the file.
+
+## Project register and conversation (Phase 3)
+
+Facts about past projects, pulled from their documents by rules, each with
+the sentence and page it came from. No AI.
+
+```powershell
+.\.venv\Scripts\python.exe -m engmem projects build resources\DBR     # one sub-folder per project, or "[Project] file" names
+.\.venv\Scripts\python.exe -m engmem projects show
+.\.venv\Scripts\python.exe -m engmem projects show "Citizen School"
+
+.\.venv\Scripts\python.exe -m engmem chat "Show me school projects we have done in Dubai"
+.\.venv\Scripts\python.exe -m engmem chat "Which of those had piles?"
+.\.venv\Scripts\python.exe -m engmem chat "Give me the pile details from School 1"
+.\.venv\Scripts\python.exe -m engmem chat "Who prepared the Gurugram report?"
+.\.venv\Scripts\python.exe -m engmem chat "concrete grades in our projects"
+.\.venv\Scripts\python.exe -m engmem chat "minimum shear reinforcement for beams"   # goes to the code library
+.\.venv\Scripts\python.exe -m engmem chat                 # interactive; --reset forgets, --conv names a conversation, --debug shows routing
+```
+
+| Part | File | What it does |
+|---|---|---|
+| Read | `projects/reader.py` | PDF pages and DOCX paragraphs / table rows, each with a location ("p. 19", "para 61", "table 10 row 2") |
+| Rules | `projects/rules.py` | location, building type, foundation, codes cited, concrete grades, storeys, project number, people in document roles |
+| Summary | `projects/summary.py` | one answer per field: best strength, evidence, conflicts (e.g. two project numbers) |
+| Build | `projects/build.py` | groups files by project, skips files whose pages repeat another file (page-range splits) |
+| Store | `projects/schema.sql`, `projects/store.py` | projects, documents, facts, conversation state |
+| Route | `query/router.py` | rules turn the question into an intent; 'unknown' when nothing matches |
+| State | `query/state.py` | last result list ("which of those", "School 2"), selected project, code edition |
+| Answer | `query/answers.py`, `query/chat.py` | template answers; code questions go to the code library |
+
+### Evidence strength
+
+| Strength | Meaning | Example |
+|---|---|---|
+| confirmed | stated as a decision or description | "the proposed foundation system for this project is piled foundations" |
+| indicated | implied by design criteria | "Settlements of the piled footings will be limited to 10mm" |
+| mentioned | only in a table or generic text | cover table row "Bored cast in-situ piles \| 75" |
+| rejected | ruled out | "raft foundations ... is not recommended" |
+
+A field with no fact is **unknown**, never "no". Counts across projects use
+confirmed values only and always state the number of projects.
+
+### Known limits
+
+- Only fields the rules know are recorded; what reinforcement a project
+  actually used needs drawings or calculations (not in the register yet).
+- People are only those named next to document roles (Prepared / Checked /
+  Approved By); initials in title blocks are not read yet.
+- Location is taken only from "located in / situated in / project at"
+  sentences; a code being used (e.g. Dubai Building Code) does not place a
+  project.
+- No drawings yet, so drawing questions say so.
