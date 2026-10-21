@@ -19,7 +19,7 @@ def test_structure_is_kept_and_nothing_becomes_a_code_block():
     )
     md = to_markdown(text)
     assert md.startswith("**DMC · piles: Yes - confirmed**")
-    assert '    - "piled foundations are recommended"' in md
+    assert '\n- "piled foundations are recommended"' in md
     assert "- raft: indicated" in md
     assert "**[9.6.1.2]** p. 149" in md
     assert "> 9.6.1.2 As,min shall be" in md
@@ -29,3 +29,13 @@ def test_structure_is_kept_and_nothing_becomes_a_code_block():
 def test_emphasis_characters_are_escaped():
     md = to_markdown("Title\n  A_s * 2")
     assert "A\\_s \\* 2" in md
+
+
+def test_evidence_nests_only_under_a_list_item():
+    md = to_markdown('P\n  - piles: x\n      "q1"  (a, p. 1)\n')
+    assert '    - "q1"' in md
+
+
+def test_long_first_line_bolds_only_the_label():
+    md = to_markdown("Citizen School · People: unknown. " + "None of its documents. " * 5)
+    assert md.startswith("**Citizen School · People:** unknown.")
