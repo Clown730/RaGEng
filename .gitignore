@@ -100,3 +100,6 @@ memory-bank
 local_*report*.md
 local_check_*.md
 start_local.ps1
+
+# Per-role model routes; holds API keys. Copy role_query_models.env.example to start.
+role_query_models.env
