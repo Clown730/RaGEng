@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $BackendPort = 9622
@@ -6,7 +6,7 @@ $WebUiPort = 5173
 $LogDir = Join-Path $Root "logs"
 $BackendLog = Join-Path $LogDir "backend.log"
 $WebUiLog = Join-Path $LogDir "webui.log"
-$WorkingDir = Join-Path $Root "data\rag_storage"
+$WorkingDir = Join-Path $Root "data\rag_storage_dbr"
 $InputDir = Join-Path $Root "data\inputs"
 
 New-Item -ItemType Directory -Path $LogDir -Force | Out-Null
