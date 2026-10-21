@@ -101,10 +101,31 @@ def find_entries(
 def _fold(store: CodeStore, doc_id: str, rows, label: str) -> list[Candidate]:
     hits = {r["clause_id"]: r for r in rows}
     out: list[Candidate] = []
+    seen: set[str] = set()
     for cid, r in hits.items():
         if _has_matching_ancestor(store, doc_id, cid, hits):
             continue
-        out.append(Candidate(cid, r["kind"], r["title"], r["score"], label))
+        candidate = Candidate(cid, r["kind"], r["title"], r["score"], label)
+        if r["kind"] == "table":
+            # A table is applied by its clause, which carries the conditions;
+            # start from that clause (traversal still includes the table).
+            parent = store.clause(doc_id, cid)
+            parent = (
+                store.clause(doc_id, parent.parent_id)
+                if parent and parent.parent_id
+                else None
+            )
+            if parent is not None:
+                candidate = Candidate(
+                    parent.clause_id,
+                    parent.kind,
+                    parent.title or r["title"],
+                    r["score"],
+                    label,
+                )
+        if candidate.clause_id not in seen:
+            seen.add(candidate.clause_id)
+            out.append(candidate)
     # bm25: lower is better; prefer broader provisions on ties.
     return sorted(out, key=lambda c: (c.score, c.clause_id.count(".")))
 

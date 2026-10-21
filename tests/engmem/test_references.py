@@ -104,3 +104,15 @@ def test_resolver_explains_misses():
     # A stored table without its part letter still resolves.
     [tbl] = extract_references("22.7.4.1", "in accordance with Table 22.7.4.1(b).")
     assert r.resolve("22.7.4.1", tbl).dst_id == "Table 22.7.4.1"
+
+
+def test_section_of_previous_edition_is_not_a_link():
+    text = (
+        "Mechanical splices prequalified to Type 2 requirements of ACI CODE- 318-19 "
+        "Section 20.5.7.6 shall be deemed to satisfy Class L."
+    )
+    assert refs("25.5.7.2.5", text) == set()
+    # The current edition is still linked.
+    assert refs("1.1", "in accordance with ACI CODE-318-25 Section 20.5.1") == {
+        ("20.5.1", "refers_to")
+    }

@@ -26,11 +26,15 @@ Add `--json` to `ask`/`chain` for machine-readable output. The database is
 `data\engmem\engmem.sqlite` (git-ignored); `--db` changes it. Rebuilding a
 `--doc-id` replaces it completely.
 
-When you get the full ACI PDF, rebuild with it instead of the splits:
+The full book is in `resources\aci_full` (15 parts of 50 pages). Build from
+it, or straight from the original PDF:
 
 ```powershell
-.\.venv\Scripts\python.exe -m engmem build --doc-id ACI318M-25 --code "ACI 318M" --edition 2025 "path\to\ACI 318M-25.pdf"
+.\.venv\Scripts\python.exe -m engmem build --doc-id ACI318M-25 --code "ACI 318M" --edition 2025 resources\aci_full
 ```
+
+Full book: 697 pages, 1,952 clauses, 685 sections, 122 tables, 1,593
+commentary blocks, 2,017 links, built in about 14 s with 0 AI calls.
 
 ## How it works
 
@@ -49,14 +53,15 @@ When you get the full ACI PDF, rebuild with it instead of the splits:
 
 `complete` only when every reference resolved, no section was narrowed and
 no limit stopped the walk. Otherwise `incomplete`, with the reasons listed.
-With the current splits (pages 1–100, 140–220, 410–490) most chains that leave
-those pages are incomplete; that is the correct answer until the full PDF is
-loaded.
+## Known limits (measured on the full book)
 
-## Known limits (measured on the current splits)
-
-- 366 lines could not be attached to a clause: they are on the first page of
-  a split that starts mid-clause. The full PDF removes this.
+- 2 references point to clauses that do not exist in this edition's text:
+  17.7.3.1 → 17.5.1.3.1 and 25.5.7.2.5 → 20.5.7.6. Their pages are loaded
+  and parsed, so these look like errors in the code itself; check them by hand.
+- 9.6.1.2 prints "80,000 psi" in this metric edition (printed p. 149). The
+  page really says so; the metric value would be 550 MPa. Engineer to confirm.
+- 366 lines in the first 50 pages (cover, foreword, contents) belong to no
+  clause. That is expected.
 - Tables that span both columns may be read in the wrong order. Use `crop`.
 - Definitions (Chapter 2) are stored but not yet linked from symbols.
 - Only ACI 318's layout is parsed so far. IS 456 / Eurocode need their own

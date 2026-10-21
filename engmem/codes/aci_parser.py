@@ -21,7 +21,9 @@ from typing import Iterable
 
 import fitz  # PyMuPDF
 
-CLAUSE_HEAD = re.compile(r"^(R?)(\d{1,2}(?:\.\d{1,3}){1,6})(?:—|\s+)(.*)$")
+# The title may be on the next line, so the number can stand alone ("18.12.5").
+CLAUSE_HEAD = re.compile(r"^(R?)(\d{1,2}(?:\.\d{1,3}){1,6})(?:(?:—|\s+)(.*))?$")
+NUMBER_ONLY = re.compile(r"^R?\d{1,2}(?:\.\d{1,3}){1,6}$")
 TABLE_HEAD = re.compile(
     r"^Table\s+(R?\d{1,2}(?:\.\d{1,3}){1,6}(?:\([a-z0-9]+\))?)\s*—\s*(.*)$"
 )
@@ -131,11 +133,26 @@ def _page_lines(
             if key in seen:  # some pages carry the same text object twice
                 continue
             seen.add(key)
-            # Headings are bold, but the publisher sometimes sets just the
-            # number in regular weight ("9.3.1" + bold space + italic title).
-            bold = any("Bold" in s["font"] for s in line["spans"][:2])
+            bold = _is_bold_heading(line["spans"])
             out.append((text, bbox, bold, spans[0]["size"]))
     return out
+
+
+def _is_bold_heading(spans: list[dict]) -> bool:
+    """Headings are bold. The publisher sometimes sets just the number in
+    regular weight followed by a bold space ("9.3.1" + " " + italic title);
+    that pattern counts, but a regular number followed by bold text does not
+    (figure labels such as "1.25 Pne")."""
+    if not spans:
+        return False
+    if "Bold" in spans[0]["font"]:
+        return True
+    return (
+        len(spans) > 1
+        and NUMBER_ONLY.match(spans[0]["text"].strip()) is not None
+        and not spans[1]["text"].strip()
+        and "Bold" in spans[1]["font"]
+    )
 
 
 def _printed_page(lines) -> int | None:
@@ -172,6 +189,9 @@ def parse_code_pdfs(paths: Iterable[str | Path]) -> ParseResult:
     seen_printed: set[int] = set()
     current: dict[str, ParsedBlock | None] = {"L": None, "R": None}
     last_printed: int | None = None
+    # Chapters only move forward through the book, so a "1.25" seen in
+    # Chapter 22 is a number inside a figure, not a clause.
+    chapter_seen = 0
 
     for file_index, (_first, _name, path, doc) in enumerate(docs):
         printed_map: dict[int, int | None] = {}
@@ -224,6 +244,18 @@ def parse_code_pdfs(paths: Iterable[str | Path]) -> ParseResult:
             for text, bbox, bold in body:
                 col = "R" if bbox[0] >= mid else "L"
                 block = _heading_block(text, bold, current[col]) if bold else None
+                if block is not None and block.kind in (
+                    "section",
+                    "clause",
+                    "commentary",
+                ):
+                    chapter = int(
+                        block.clause_id.replace("Table ", "").lstrip("R").split(".")[0]
+                    )
+                    if chapter < chapter_seen:
+                        block = None
+                    else:
+                        chapter_seen = chapter
                 if block is not None:
                     current[col] = block
                     result.blocks.append(block)
@@ -262,5 +294,5 @@ def _heading_block(
             kind = "commentary"
         else:
             kind = "section" if clause_id.count(".") <= 2 else "clause"
-        return ParsedBlock(clause_id, kind, m.group(3))
+        return ParsedBlock(clause_id, kind, m.group(3) or "")
     return None

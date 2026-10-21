@@ -75,3 +75,28 @@ def test_query_terms_drop_filler_words():
         "shear",
         "reinforcement",
     ]
+
+
+def test_table_hit_starts_from_the_clause_that_applies_it(store):
+    _add(
+        store,
+        "25.4.2.3",
+        "clause",
+        None,
+        "25.4.2.3 ld shall be calculated in accordance with Table 25.4.2.3.",
+        None,
+        "Development",
+        1,
+    )
+    _add(
+        store,
+        "Table 25.4.2.3",
+        "table",
+        "Development length for deformed bars in tension",
+        "Table 25.4.2.3 Development length ...",
+        "25.4.2.3",
+        "Development",
+        2,
+    )
+    found = find_entries(store, DOC, "development length deformed bars tension")
+    assert [c.clause_id for c in found] == ["25.4.2.3"]

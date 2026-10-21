@@ -16,6 +16,11 @@ from engmem.codes.traverse import ChainNode, ChainResult
 
 EQUATION_HINT = re.compile(r"^\s*_{2,}\s*$|√", re.M)
 
+STATUS_TEXT = {
+    "complete": "COMPLETE",
+    "explicit_complete": "COMPLETE FOR EXPLICIT REFERENCES (check related clauses)",
+    "incomplete": "INCOMPLETE",
+}
 REASON_TEXT = {
     "page_not_loaded": "page not loaded",
     "not_found": "not found on loaded pages",
@@ -81,6 +86,14 @@ def status_lines(chain: ChainResult) -> list[str]:
         lines.append(
             f"Limit reached; links not followed from: {', '.join(chain.truncated)}"
         )
+    if chain.symbol_hints:
+        items = "; ".join(
+            f"{h.clause_id} ({', '.join(h.shared)})" for h in chain.symbol_hints
+        )
+        lines.append(
+            "Not linked by any reference, but the same section uses the same "
+            f"symbols; check: {items}"
+        )
     return lines
 
 
@@ -110,7 +123,7 @@ def format_answer(
         )
     if chain.ref_scope:
         out.append("Also under: " + "; ".join(_short(c) for c in chain.ref_scope))
-    status = chain.status.upper()
+    status = STATUS_TEXT[chain.status]
     out.append(f"Status: {status} · {len(chain.nodes)} clause(s)")
     for line in status_lines(chain):
         out.append(f"  - {line}")
@@ -160,6 +173,7 @@ def chain_as_dict(chain: ChainResult) -> dict:
             {"clause_id": c.clause_id, "title": c.title} for c in chain.ref_scope
         ],
         "unresolved": [asdict(u) for u in chain.unresolved],
+        "symbol_hints": [asdict(h) for h in chain.symbol_hints],
         "section_notes": [asdict(s) for s in chain.section_notes],
         "truncated": chain.truncated,
         "missing_entries": chain.missing_entries,

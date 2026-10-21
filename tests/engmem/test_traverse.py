@@ -165,3 +165,47 @@ def test_symbols_in_running_text():
         "ϕ",
         "Vc",
     ]
+
+
+def test_same_section_clause_sharing_factor_symbols_is_hinted(store):
+    add(
+        store,
+        "25.4.2",
+        "section",
+        "25.4.2 Development in tension",
+        title="Development in tension",
+    )
+    add(
+        store,
+        "25.4.2.3",
+        "clause",
+        "25.4.2.3 ld shall be calculated by Table 25.4.2.3.",
+        parent="25.4.2",
+    )
+    add(
+        store,
+        "Table 25.4.2.3",
+        "table",
+        "Table 25.4.2.3 fy ψ tψ eψ g / 2.1λ√fc′",
+        parent="25.4.2.3",
+    )
+    add(
+        store,
+        "25.4.2.5",
+        "clause",
+        "25.4.2.5 Modification factors ψt, ψe, ψg and λ per Table 25.4.2.5.",
+        parent="25.4.2",
+    )
+    add(
+        store,
+        "25.4.2.2",
+        "clause",
+        "25.4.2.2 Ktr shall not be smaller than 0.5db.",
+        parent="25.4.2",
+    )
+    store.add_edges(DOC, [edge("25.4.2.3", "Table 25.4.2.3", "Table 25.4.2.3")])
+    chain = traverse(store, DOC, ["25.4.2.3"])
+    assert [(h.clause_id, h.shared) for h in chain.symbol_hints] == [
+        ("25.4.2.5", ["λ", "ψe", "ψg", "ψt"])
+    ]
+    assert chain.status == "explicit_complete" and not chain.complete

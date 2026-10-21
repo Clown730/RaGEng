@@ -32,6 +32,7 @@ FOLLOW_IN = ("exception_to",)
 SYMBOL = re.compile(
     r"(?<![\w,])(?:[A-Z][a-z]{1,3}(?:,[a-z]{2,4})?|[a-z]{1,2}′|[ϕφλβγρε][a-z]{0,3})(?![\w′])"
 )
+FACTOR_SYMBOL = re.compile(r"[ψλϕφβγρεαℓ](?: ?[a-z](?![a-z]))?")
 DEFINED_IN = re.compile(
     rf"({SYMBOL.pattern})\s+(?:is|are|shall be)\s+(?:given|defined|calculated|determined|obtained)"
     r"\s+(?:in|by|from)\s+(?:accordance with\s+)?(?:Chapter\s+)?$"
@@ -90,6 +91,12 @@ class SectionNote:
 
 
 @dataclass
+class SymbolHint:
+    clause_id: str
+    shared: list[str]
+
+
+@dataclass
 class ChainResult:
     doc_id: str
     entry_ids: list[str]
@@ -104,9 +111,12 @@ class ChainResult:
     cycles_skipped: int = 0
     missing_entries: list[str] = field(default_factory=list)
     section_notes: list[SectionNote] = field(default_factory=list)
+    # Same-section clauses that share symbols with the chain but are not
+    # linked by any explicit reference (e.g. the ψ factors of 25.4.2.5).
+    symbol_hints: list[SymbolHint] = field(default_factory=list)
 
     @property
-    def complete(self) -> bool:
+    def explicit_complete(self) -> bool:
         return not (
             self.unresolved
             or self.truncated
@@ -115,8 +125,14 @@ class ChainResult:
         )
 
     @property
+    def complete(self) -> bool:
+        return self.explicit_complete and not self.symbol_hints
+
+    @property
     def status(self) -> str:
-        return "complete" if self.complete else "incomplete"
+        if self.complete:
+            return "complete"
+        return "explicit_complete" if self.explicit_complete else "incomplete"
 
 
 def traverse(
@@ -205,7 +221,43 @@ def traverse(
     result.ref_scope = _scope(
         store, doc_id, [n.clause for n in result.nodes if n.depth > 0], shown
     )
+    result.symbol_hints = _symbol_hints(store, doc_id, result.nodes, collected)
     return result
+
+
+def factor_symbols(text: str) -> set[str]:
+    """Greek and ℓ symbols with their subscript letter: ψt, ψe, λ, ϕ, ℓd.
+    Garbled subscripts ("ψ tψ e") are joined back."""
+    return {m.replace(" ", "") for m in FACTOR_SYMBOL.findall(text)}
+
+
+def _symbol_hints(
+    store: CodeStore, doc_id: str, nodes: list[ChainNode], collected: set[str]
+) -> list[SymbolHint]:
+    """When the entry is a single clause (not a whole section), list the other
+    clauses of its section that use the same factor symbols. Codes often rely
+    on such symbols without an explicit reference."""
+    used: set[str] = set()
+    for n in nodes:
+        used |= factor_symbols(n.clause.text)
+    if not used:
+        return []
+    hints: list[SymbolHint] = []
+    seen: set[str] = set()
+    for n in nodes:
+        if n.via != "entry" or n.clause.kind == "section" or not n.clause.parent_id:
+            continue
+        parent = n.clause.parent_id
+        if store.clause(doc_id, parent) is None or parent in seen:
+            continue
+        seen.add(parent)
+        for d in _descendants(store, doc_id, parent):
+            if d.clause_id in collected or d.kind == "commentary":
+                continue
+            shared = sorted(used & factor_symbols(d.text))
+            if shared:
+                hints.append(SymbolHint(d.clause_id, shared))
+    return hints
 
 
 def _descendants(store: CodeStore, doc_id: str, cid: str) -> list[ClauseRow]:

@@ -35,7 +35,9 @@ CUE_BEFORE = re.compile(
 )
 # A number right after another standard's name is that standard's section.
 EXTERNAL_BEFORE = re.compile(
-    r"\b(?:ASCE|SEI|ASTM|AASHTO|AWS|ISO|EN|IBC|ACI\s+(?!CODE-318)\d{3}(?:\.\d)?R?|Articles?)\b"
+    r"(?:\b(?:ASCE|SEI|ASTM|AASHTO|AWS|ISO|EN|IBC|ACI\s+(?!CODE-318)\d{3}(?:\.\d)?R?|Articles?)\b"
+    # Another edition of this code, e.g. "ACI CODE- 318-19" (text may break after the hyphen).
+    r"|\bACI\s+CODE-\s*318-(?!25\b)\d{2}\b)"
     r"(?:[^.;]|(?<=\d)\.(?=\d)){0,100}$"
 )
 UNIT_AFTER = re.compile(r"^\s*(?:MPa|mm|m\b|kN|N\b|psi|percent|%|in\.|times|×)")
