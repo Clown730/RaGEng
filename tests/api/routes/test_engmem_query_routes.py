@@ -106,7 +106,7 @@ def test_follow_up_uses_the_same_conversation(client):
 def test_code_question_goes_to_the_clause_library(client):
     body = ask(client, "minimum flexural reinforcement for beams")
     assert body["metadata"]["intent"] == "code"
-    assert "9.6.1.3" in body["response"] and "COMPLETE" in body["response"]
+    assert "9.6.1.3" in body["response"] and "Complete" in body["response"]
 
 
 def test_unplaced_question_and_bypass_fall_back_to_lightrag(client):
