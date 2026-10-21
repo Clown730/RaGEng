@@ -10,6 +10,7 @@ Matches nested under another match are folded into the highest one, so
 
 from __future__ import annotations
 
+import difflib
 import re
 from dataclasses import dataclass
 
@@ -79,10 +80,87 @@ def query_terms(question: str) -> list[str]:
     return [w for w in dict.fromkeys(words) if w not in STOPWORDS and not w.isdigit()]
 
 
+def correct_terms(
+    store: CodeStore, doc_id: str, question: str
+) -> tuple[str, dict[str, str]]:
+    """Fix misspelled words against the code's own heading words. A word is
+    only changed when it is not itself a heading word and one close match
+    exists (so "colaumn" -> "column"). Returns the question and the changes."""
+    vocab: set[str] = set()
+    for (title,) in store.conn.execute(
+        "SELECT DISTINCT title FROM clause WHERE doc_id = ? AND title IS NOT NULL",
+        (doc_id,),
+    ):
+        vocab.update(w.rstrip("s") for w in re.findall(r"[a-z]{4,}", title.lower()))
+    changes: dict[str, str] = {}
+    for term in query_terms(question):
+        if len(term) < 5 or term in vocab or term.rstrip("s") in vocab:
+            continue
+        near = difflib.get_close_matches(term, vocab, n=2, cutoff=0.8)
+        if len(near) == 1:
+            changes[term] = near[0]
+    for wrong, right in changes.items():
+        question = re.sub(rf"\b{re.escape(wrong)}\b", right, question, flags=re.I)
+    return question, changes
+
+
 def find_entries(
     store: CodeStore, doc_id: str, question: str, limit: int = 5
 ) -> list[Candidate]:
     terms = query_terms(question)
+    if not terms:
+        return []
+    found = _search_passes(store, doc_id, terms, limit)
+    chapter = _member_chapter(store, doc_id, terms)
+    if chapter and not _in_chapter(found, chapter):
+        # The question names a member (columns, beams, walls): start from that
+        # member's chapter instead of a better-worded clause in another one.
+        rest = [t for t in terms if not _is_member_word(t)]
+        inside = _search_passes(store, doc_id, rest, limit, within=chapter)
+        if inside:
+            inside = [
+                Candidate(c.clause_id, c.kind, c.title, c.score, "member")
+                for c in inside
+            ]
+            return (inside[:3] + [c for c in found if c not in inside])[:limit]
+    return found
+
+
+# Member words and the chapter heading that holds their rules.
+MEMBERS = {
+    "column": "Columns",
+    "beam": "Beams",
+    "wall": "Walls",
+    "footing": "Foundations",
+}
+
+
+def _is_member_word(term: str) -> bool:
+    return term.rstrip("s") in MEMBERS
+
+
+def _member_chapter(store: CodeStore, doc_id: str, terms: list[str]) -> str | None:
+    named = {MEMBERS[t.rstrip("s")] for t in terms if _is_member_word(t)}
+    if len(named) != 1:
+        return None
+    row = store.conn.execute(
+        "SELECT clause_id FROM clause WHERE doc_id = ? AND kind = 'chapter' AND title = ?",
+        (doc_id, named.pop()),
+    ).fetchone()
+    return row["clause_id"] if row else None
+
+
+def _in_chapter(found: list[Candidate], chapter: str) -> bool:
+    return bool(found) and found[0].clause_id.split(".")[0] == chapter
+
+
+def _search_passes(
+    store: CodeStore,
+    doc_id: str,
+    terms: list[str],
+    limit: int,
+    within: str | None = None,
+) -> list[Candidate]:
     if not terms:
         return []
     quoted = [f'"{t}"' for t in terms]
@@ -92,7 +170,9 @@ def find_entries(
         ("any_word", " OR ".join(quoted)),
     ]
     for label, fts_query in passes:
-        rows = store.search(doc_id, fts_query, limit=50)
+        rows = store.search(doc_id, fts_query, limit=500 if within else 50)
+        if within:
+            rows = [r for r in rows if r["clause_id"].split(".")[0] == within]
         if rows:
             ranked = _prefer_default_member(
                 store, doc_id, _fold(store, doc_id, rows, label), terms

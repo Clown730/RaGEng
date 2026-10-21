@@ -6,7 +6,7 @@ from __future__ import annotations
 import re
 
 from engmem.codes.answer import format_answer
-from engmem.codes.search import find_entries
+from engmem.codes.search import correct_terms, find_entries
 from engmem.codes.traverse import traverse
 from engmem.projects.store import ProjectRow, ProjectStore
 from engmem.projects.summary import FIELD_LABELS, project_summary
@@ -91,9 +91,7 @@ class Chat:
             )
         if hits:
             ask = (
-                "'which of those had piles?' or "
-                if "foundation" not in filters
-                else ""
+                "'which of those had piles?' or " if "foundation" not in filters else ""
             )
             lines.append(f"  Follow up with e.g. {ask}'details of the first one'.")
         return "\n".join(lines)
@@ -191,7 +189,24 @@ class Chat:
         if not intent.code_family and state.code_doc != doc_id:
             assumed = f"(Using {loaded[doc_id]}, the only code loaded. Say another code to switch.)\n"
         state.code_doc = doc_id
+        q, fixed = correct_terms(self.codes, doc_id, q)
         candidates = find_entries(self.codes, doc_id, q)
+        if fixed:
+            assumed += (
+                "(Read "
+                + ", ".join(f"'{a}' as '{b}'" for a, b in fixed.items())
+                + ".)\n"
+            )
+        if candidates and candidates[0].match == "member":
+            assumed += (
+                "(You named a member, so this starts from that member's chapter. "
+                "Other matches below may lie in other chapters.)\n"
+            )
+        elif candidates and candidates[0].match == "any_word":
+            assumed += (
+                "(No clause heading contains all your words, so this is the closest "
+                "text match. Check that the entry clause is the member you meant.)\n"
+            )
         if not candidates:
             return assumed + f"No clause in {loaded[doc_id]} matches that question."
         state.last_code_entry = candidates[0].clause_id
