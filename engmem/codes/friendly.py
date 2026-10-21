@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 
+from engmem.codes.crops import crop_markdown
 from engmem.codes.answer import has_equation, pages, status_lines, why
 from engmem.codes.quick import LimitRow, condition_of, limits_in, symbol_notes
 from engmem.codes.search import Candidate
@@ -34,6 +35,8 @@ def friendly_markdown(
     notes: list[str],
     show_all: bool,
     short_answer: bool = True,
+    images: bool = False,
+    hint_text: dict[str, str] | None = None,
 ) -> str:
     nodes = chain.nodes if show_all else [n for n in chain.nodes if n.depth == 0]
     by_id = {n.clause.clause_id: n for n in chain.nodes}
@@ -68,15 +71,35 @@ def friendly_markdown(
             tables.append(n)
             continue
         groups.setdefault(c.parent_id or "", []).append(n)
+    budget = 4  # page images per answer: keeps the reply light
     for parent_id, members in groups.items():
         parent = by_id.get(parent_id)
         if parent is not None and parent.clause.kind in ("chapter", "section"):
             title = _one_line(parent.clause.text)
+        elif members[0].via == "entry" and chain.scope:
+            title = f"{chain.scope[-1].clause_id} {chain.scope[-1].title or ''}".strip()
         else:
             title = f"Related: {why(members[0])}"
         out.append(f"### {_escape(title)}")
         for n in members:
             out.append(_clause_block(n, show_all))
+            if images and has_equation(n.clause.text) and budget > 0:
+                budget -= 1
+                out.extend(
+                    crop_markdown(n.spans, f"{n.clause.clause_id} {pages(n)}", 1)
+                )
+    if tables and images:
+        for n in tables:
+            if budget <= 0:
+                break
+            shots = crop_markdown(n.spans, f"{n.clause.clause_id} {pages(n)}", 2)
+            if shots:
+                budget -= 1
+                out.append(
+                    f"**{_escape(_one_line(n.clause.text.splitlines()[0]))}** ({pages(n)}), as printed:"
+                )
+                out.extend(shots)
+        tables = [] if budget < 4 else tables
     if tables:
         listing = ", ".join(
             f"{_escape(_one_line(n.clause.text.splitlines()[0]))} ({pages(n)})"
@@ -93,6 +116,13 @@ def friendly_markdown(
                     f"> {_escape(ln.strip())}  " for ln in n.clause.text.splitlines()
                 )
     out.append("")
+    if hint_text:
+        out.append(
+            "**Also check** (same symbols, but no explicit link from the clause above):"
+        )
+        for cid, text in hint_text.items():
+            out.append(f"- **{_escape(cid)}** {_escape(_one_line(text)[:170])}…")
+        out.append("")
     out.extend(_checks(chain, nodes, by_id))
     if candidates and len(candidates) > 1:
         others = "; ".join(

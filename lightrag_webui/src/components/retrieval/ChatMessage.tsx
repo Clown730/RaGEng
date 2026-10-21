@@ -3,7 +3,7 @@ import { Message } from '@/api/lightrag'
 import useTheme from '@/hooks/useTheme'
 import { cn } from '@/lib/utils'
 
-import ReactMarkdown from 'react-markdown'
+import ReactMarkdown, { defaultUrlTransform } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeReact from 'rehype-react'
 import rehypeRaw from 'rehype-raw'
@@ -266,6 +266,9 @@ export const ChatMessage = ({
                 rehypeReact
               ]}
               skipHtml={false}
+              // Page crops from the code library arrive as PNG data URIs; every
+              // other URL keeps the default safety filter.
+              urlTransform={(url) => (url.startsWith('data:image/png;base64,') ? url : defaultUrlTransform(url))}
               components={mainMarkdownComponents}
             >
               {finalDisplayContent}

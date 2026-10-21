@@ -22,9 +22,15 @@ from engmem.store.db import CodeStore
 
 
 class Chat:
-    def __init__(self, projects: ProjectStore, codes: CodeStore | None = None):
+    def __init__(
+        self,
+        projects: ProjectStore,
+        codes: CodeStore | None = None,
+        images: bool = False,
+    ):
         self.projects = projects
         self.codes = codes
+        self.images = images  # embed page crops (UI); the terminal prints none
         self.meta: dict = {}  # what the last code answer rested on
 
     def ask(self, question: str, state: ConversationState) -> tuple[str, Intent]:
@@ -239,7 +245,17 @@ class Chat:
             notes=notes,
             show_all=False,
             short_answer=top.match in ("heading", "all_words", "member"),
+            images=self.images,
+            hint_text=self._hint_text(doc_id, chain),
         )
+
+    def _hint_text(self, doc_id, chain) -> dict[str, str]:
+        out: dict[str, str] = {}
+        for h in chain.symbol_hints[:5]:
+            row = self.codes.clause(doc_id, h.clause_id)
+            if row is not None and row.kind not in ("table", "chapter", "section"):
+                out[h.clause_id] = row.text
+        return out
 
     def _outline(self, label, doc_id, top, notes, candidates) -> str:
         """The question only reached a whole chapter: list its sections and let
@@ -287,6 +303,8 @@ class Chat:
             else None,
             notes=[],
             show_all=True,
+            images=self.images,
+            hint_text=self._hint_text(doc_id, chain),
         )
 
     def _unknown(self, q, intent, state, rows) -> str:

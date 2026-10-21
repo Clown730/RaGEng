@@ -5,6 +5,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import base64
+
 import fitz  # PyMuPDF
 
 from engmem.store.db import SpanRow
@@ -36,3 +38,32 @@ def render_crops(
             pix.save(str(path))
             written.append(path)
     return written
+
+
+def crop_png(span: SpanRow, *, zoom: float = 1.6) -> bytes | None:
+    """PNG bytes of one clause region, or None when the source PDF is not
+    available on this machine (the answer then simply has no image)."""
+    try:
+        with fitz.open(span.file_path) as doc:
+            x0, y0, x1, y1 = span.bbox
+            page = doc[span.page_index]
+            clip = (
+                fitz.Rect(x0 - MARGIN, y0 - MARGIN, x1 + MARGIN, y1 + MARGIN)
+                & page.rect
+            )
+            return page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), clip=clip).tobytes(
+                "png"
+            )
+    except Exception:  # missing or moved PDF: no image, never an error
+        return None
+
+
+def crop_markdown(spans: list[SpanRow], label: str, max_images: int = 2) -> list[str]:
+    """Markdown image lines (PNG data URIs) for the first spans of a clause."""
+    out: list[str] = []
+    for span in spans[:max_images]:
+        png = crop_png(span)
+        if png:
+            data = base64.b64encode(png).decode("ascii")
+            out.append(f"![{label}](data:image/png;base64,{data})")
+    return out

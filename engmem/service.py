@@ -93,7 +93,7 @@ class EngmemService:
         projects, codes = self._open()
         try:
             state = ConversationState.from_dict(projects.load_state(conversation_id))
-            chat = Chat(projects, codes)
+            chat = Chat(projects, codes, images=True)
             text, intent = chat.ask(question, state)
             self._note_weak(question, intent.kind, chat.meta)
             if intent.kind == "unknown":
