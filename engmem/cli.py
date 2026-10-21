@@ -8,6 +8,7 @@ Run from the project root:
     python -m engmem search "development length"
     python -m engmem crop 9.6.1.2
     python -m engmem stats
+    python -m engmem unresolved
 """
 
 from __future__ import annotations
@@ -73,6 +74,19 @@ def cmd_stats(args, store: CodeStore) -> None:
         print(f"{d['doc_id']}: {d['code']} {d['edition']} (built {d['built_at']})")
         print(f"  {store.counts(d['doc_id'])}")
         print(f"  unresolved by reason: {store.unresolved_by_reason(d['doc_id'])}")
+
+
+def cmd_unresolved(args, store: CodeStore) -> None:
+    doc_id = _doc_id(store, args.doc)
+    rows = store.conn.execute(
+        "SELECT src_id, dst_ref, reason, evidence FROM clause_edge"
+        " WHERE doc_id = ? AND dst_id IS NULL ORDER BY reason, src_id",
+        (doc_id,),
+    ).fetchall()
+    for r in rows:
+        print(f"{r['src_id']} -> {r['dst_ref']}  [{r['reason']}]")
+        print(f"    {(r['evidence'] or '')[:160]}")
+    print(f"{len(rows)} unresolved reference(s)")
 
 
 def cmd_search(args, store: CodeStore) -> None:
@@ -164,6 +178,10 @@ def build_parser() -> argparse.ArgumentParser:
             "--commentary", action="store_true", help="include commentary text"
         )
         sp.add_argument("--json", action="store_true")
+
+    u = sub.add_parser("unresolved", help="list references that could not be resolved")
+    u.add_argument("--doc")
+    u.set_defaults(func=cmd_unresolved)
 
     q = sub.add_parser("search", help="find entry clauses")
     q.add_argument("question")

@@ -20,6 +20,7 @@ No model is called for building, searching or answering.
 .\.venv\Scripts\python.exe -m engmem chain 9.6.1 9.6.3             # start from known clauses
 .\.venv\Scripts\python.exe -m engmem crop 9.6.1.2                  # page image (equations!)
 .\.venv\Scripts\python.exe -m engmem stats
+.\.venv\Scripts\python.exe -m engmem unresolved                   # references that could not be resolved
 ```
 
 Add `--json` to `ask`/`chain` for machine-readable output. The database is

@@ -100,4 +100,6 @@ def test_cli_ask_and_crop(built, tmp_path, capsys):
     )
     cli_main(["--db", str(db), "crop", "9.6.1.2", "--out", str(tmp_path)])
     [png] = list(tmp_path.glob("*.png"))
+    cli_main(["--db", str(db), "unresolved"])
+    assert "unresolved reference(s)" in capsys.readouterr().out
     assert png.stat().st_size > 1000
