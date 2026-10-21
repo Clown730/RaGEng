@@ -100,3 +100,52 @@ def test_table_hit_starts_from_the_clause_that_applies_it(store):
     )
     found = find_entries(store, DOC, "development length deformed bars tension")
     assert [c.clause_id for c in found] == ["25.4.2.3"]
+
+
+def test_plain_member_option_ranks_before_prestressed_sibling(store):
+    _add(
+        store,
+        "20.5.1.3",
+        "section",
+        "Specified concrete cover requirements",
+        "20.5.1.3 Specified concrete cover requirements",
+        None,
+        "Cover",
+        1,
+    )
+    _add(
+        store,
+        "20.5.1.3.2",
+        "clause",
+        "Specified concrete cover for cast-in-place prestressed concrete members",
+        "20.5.1.3.2 cover beams prestressed",
+        "20.5.1.3",
+        "Cover",
+        2,
+    )
+    _add(
+        store,
+        "20.5.1.3.1",
+        "clause",
+        "Specified concrete cover for cast-in-place nonprestressed concrete members",
+        "20.5.1.3.1 cover beams",
+        "20.5.1.3",
+        "Cover",
+        3,
+    )
+    _add(
+        store,
+        "20.5.1.3.4",
+        "clause",
+        None,
+        "20.5.1.3.4 bundled bars",
+        "20.5.1.3",
+        "Cover",
+        4,
+    )
+    found = find_entries(store, DOC, "concrete cover for beams")
+    assert found[0].clause_id == "20.5.1.3.1"
+    assert (
+        find_entries(store, DOC, "concrete cover for prestressed beams")[0].clause_id
+        == "20.5.1.3.2"
+    )

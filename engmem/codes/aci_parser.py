@@ -37,6 +37,7 @@ NOISE = re.compile(
     r"Copyrighted|^CODE$|^COMMENTARY$|^[-`,\s]+$|^ACI CODE-318|^PART \d+:"
 )
 PAGE_NUMBER = re.compile(r"^\d{1,4}$")
+CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
 
 HEADER_MAX_Y = 50.0
 FOOTER_MIN_Y = 755.0
@@ -98,13 +99,17 @@ def join_lines(lines: Iterable[str]) -> str:
             out = line
         elif out.endswith("\xad"):
             out = out[:-1] + line
+        elif re.search(r"[a-z]-$", out) and line[:1].islower():
+            out = out[:-1] + line  # "devel-" + "oped"
         else:
             out += "\n" + line
     return out.replace("\xad", "")
 
 
 def _clean(text: str) -> str:
-    return re.sub(r"[ \t]+", " ", text.translate(_SPACES)).strip()
+    # The text layer carries stray control characters (e.g. \x07 before "(b)").
+    text = CONTROL_CHARS.sub("", text.translate(_SPACES))
+    return re.sub(r"[ \t]+", " ", text).strip()
 
 
 def _sha256(path: Path) -> str:

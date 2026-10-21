@@ -135,23 +135,49 @@ def _merge_duplicates(blocks: list[ParsedBlock]) -> tuple[list[ParsedBlock], lis
 
 
 def _settle_kind(b: ParsedBlock) -> None:
-    """'21.2.1 Strength reduction factors ϕ shall be ...' is a provision, not
-    a heading, even though its number has three parts."""
+    """Decide heading vs provision by content, not only by number depth:
+    '21.2.1 Strength reduction factors ϕ shall be ...' is a provision, and
+    '20.5.1.3 Specified concrete cover requirements' is a heading."""
     if b.kind == "section" and b.clause_id.count(".") == 2:
         if " shall " in b.text or len(b.text) > 200:
             b.kind = "clause"
+    elif b.kind == "clause" and _looks_like_heading(b.text):
+        b.kind = "section"
+
+
+def _looks_like_heading(text: str) -> bool:
+    body = HEADING_ID.sub("", text).strip()
+    return (
+        bool(body)
+        and len(body) <= 100
+        and " shall " not in f" {body} "
+        and "." not in body
+    )
 
 
 def _title(b: ParsedBlock, chapter_titles: dict[str, str]) -> str | None:
     if b.kind == "chapter":
         return chapter_titles.get(b.clause_id) or b.heading_rest or None
     if b.kind == "table":
-        return b.heading_rest or None
+        return _wrapped_title(b) or None
     if b.kind == "section" or (b.kind == "commentary" and b.clause_id.count(".") <= 2):
         # Section headings carry no body; their whole text is the title.
         heading = " ".join(HEADING_ID.sub("", b.text).split()).rstrip(" _")
         return heading if len(heading) <= 160 else b.heading_rest
     return None
+
+
+def _wrapped_title(b: ParsedBlock) -> str:
+    """Table captions wrap: 'Specified concrete cover for' + 'cast-in-place
+    nonprestressed concrete members'. Join continuation lines that start in
+    lowercase."""
+    title = b.heading_rest.strip()
+    for line in b.lines[1:3]:
+        if line[:1].islower():
+            title = f"{title} {line.strip()}"
+        else:
+            break
+    return title
 
 
 def _parent(b: ParsedBlock, known: set[str]) -> str | None:

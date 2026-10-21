@@ -116,3 +116,12 @@ def test_section_of_previous_edition_is_not_a_link():
     assert refs("1.1", "in accordance with ACI CODE-318-25 Section 20.5.1") == {
         ("20.5.1", "refers_to")
     }
+
+
+def test_list_items_are_separate_sentences():
+    text = (
+        "18.10.2.3 Reinforcement shall be developed in accordance with 25.4, 25.5, and "
+        "(a) through (d): (a) Except at the top of a wall, reinforcement need not extend "
+        "more than ld. \x07(b) At locations of yielding, develop 1.25fy in accordance with 25.4."
+    )
+    assert refs("18.10.2.3", text) == {("25.4", "refers_to"), ("25.5", "refers_to")}

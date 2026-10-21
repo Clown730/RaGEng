@@ -50,7 +50,9 @@ EXCEPTION_TO = re.compile(
 )
 APPLIES_UNDER = re.compile(r"according to\s*$")
 CONDITION_START = re.compile(r"^\s*(?:If|Where|When|Unless)\b")
-SENTENCE_SPLIT = re.compile(r"(?<=[.;])\s+(?=[A-Z(])")
+# Sentences, plus list items "(a) ..." so a "need not" in item (a) does not
+# turn the lead-in's references into exceptions.
+SENTENCE_SPLIT = re.compile(r"(?<=[.;:])\s+(?=[A-Z(])|\s+(?=\([a-z]\)\s+[A-Z])")
 # Zero-width split so segment offsets line up with the sentence.
 SEGMENT_SPLIT = re.compile(r"(?=,\s*but\b)|(?=,\s*and\s+(?:the|for)\b)")
 
@@ -64,7 +66,7 @@ class RawRef:
 
 
 def normalize_text(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"\s+", " ", re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", " ", text)).strip()
 
 
 def extract_references(src_id: str, text: str) -> list[RawRef]:

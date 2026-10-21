@@ -21,6 +21,13 @@ function Test-PortInUse {
     )
 }
 
+# PowerShell 5.1 drops the inner quotes of a -Command argument, so a project
+# path with a space ("RAG LM") broke "cd". -EncodedCommand passes it intact.
+function ConvertTo-EncodedCommand {
+    param([string]$Command)
+    return [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($Command))
+}
+
 function Wait-ForPort {
     param(
         [int]$Port,
@@ -48,9 +55,9 @@ cd "$Root"
 `$env:PYTHONUTF8 = "1"
 `$env:PYTHONIOENCODING = "utf-8"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-.\.venv\Scripts\python.exe -m lightrag.api.lightrag_server --host 0.0.0.0 --port $BackendPort --working-dir "$WorkingDir" --input-dir "$InputDir" *> "$BackendLog"
+.\.venv\Scripts\python.exe -m lightrag.api.lightrag_server --host 0.0.0.0 --port $BackendPort --working-dir "$WorkingDir" --input-dir "$InputDir" *>&1 | Out-File -FilePath "$BackendLog" -Encoding utf8
 "@
-    Start-Process powershell.exe -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", $BackendCommand -WorkingDirectory $Root -WindowStyle Hidden
+    Start-Process powershell.exe -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-EncodedCommand", (ConvertTo-EncodedCommand $BackendCommand) -WorkingDirectory $Root -WindowStyle Hidden
     Write-Host "Backend starting on http://localhost:$BackendPort" -ForegroundColor Cyan
 
     if (Wait-ForPort -Port $BackendPort -TimeoutSeconds 40) {
@@ -69,9 +76,9 @@ cd "$WebUiDir"
 `$env:PYTHONUTF8 = "1"
 `$env:PYTHONIOENCODING = "utf-8"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-bun run dev *> "$WebUiLog"
+bun run dev *>&1 | Out-File -FilePath "$WebUiLog" -Encoding utf8
 "@
-    Start-Process powershell.exe -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", $WebUiCommand -WorkingDirectory $WebUiDir -WindowStyle Hidden
+    Start-Process powershell.exe -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-EncodedCommand", (ConvertTo-EncodedCommand $WebUiCommand) -WorkingDirectory $WebUiDir -WindowStyle Hidden
     Write-Host "WebUI starting on http://localhost:$WebUiPort" -ForegroundColor Cyan
 
     if (Wait-ForPort -Port $WebUiPort -TimeoutSeconds 30) {

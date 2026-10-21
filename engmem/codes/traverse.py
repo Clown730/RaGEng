@@ -34,8 +34,9 @@ SYMBOL = re.compile(
 )
 FACTOR_SYMBOL = re.compile(r"[ψλϕφβγρεαℓ](?: ?[a-z](?![a-z]))?")
 DEFINED_IN = re.compile(
-    rf"({SYMBOL.pattern})\s+(?:is|are|shall be)\s+(?:given|defined|calculated|determined|obtained)"
-    r"\s+(?:in|by|from)\s+(?:accordance with\s+)?(?:Chapter\s+)?$"
+    rf"({SYMBOL.pattern})\s+(?:is|are|shall be)\s+"
+    r"(?:(?:given|defined|calculated|determined|obtained)\s+(?:in|by|from)\s+(?:accordance with\s+)?"
+    r"|in accordance with\s+)(?:Chapter\s+)?$"
 )
 NOT_SYMBOLS = {
     "If",
@@ -289,11 +290,30 @@ def _narrow(
     followed: list[str] = []
     if symbols:
         patterns = [re.compile(rf"(?<![\w,]){re.escape(s)}(?![\w′])") for s in symbols]
-        followed = [
-            d.clause_id
+        using = [
+            d
             for d in descendants
             if d.kind in ("clause", "table") and any(p.search(d.text) for p in patterns)
         ]
+        # Prefer clauses that state the symbol in their opening line, i.e.
+        # define it ("Strength reduction factors ϕ shall be ..."); their
+        # tables come along as sub-items.
+        defining = [
+            d
+            for d in using
+            if any(p.search(d.text.split("\n", 1)[0]) for p in patterns)
+        ]
+        # A table is applied by its clause: follow the clause (its tables come
+        # along as sub-items), e.g. Table 19.2.4.1(a) -> 19.2.4.1.
+        inside = {d.clause_id for d in descendants}
+        followed = list(
+            dict.fromkeys(
+                d.parent_id
+                if d.kind == "table" and d.parent_id in inside
+                else d.clause_id
+                for d in (defining or using)
+            )
+        )
     return SectionNote(
         section_id, from_id, symbols, followed, len(descendants) - len(followed)
     )
