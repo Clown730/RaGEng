@@ -1,0 +1,91 @@
+# engmem: engineering memory, minimum AI
+
+Structured retrieval that sits beside LightRAG (like `calc/`). This first
+part is the **code library**: design codes parsed into clauses with
+explicit cross-references, followed to the end before anything is answered.
+No model is called for building, searching or answering.
+
+## Quick start (from the project root)
+
+```powershell
+# 1. Build ACI 318M-25 from the page-range splits (about 5 s, 0 AI calls)
+.\.venv\Scripts\python.exe -m engmem build --doc-id ACI318M-25 --code "ACI 318M" --edition 2025 resources\test "resources\ACI 318M-25-140-150.pdf"
+
+# 2. Ask: finds the entry clause, follows links, prints original text + pages
+.\.venv\Scripts\python.exe -m engmem ask "minimum flexural reinforcement for beams"
+.\.venv\Scripts\python.exe -m engmem ask "minimum shear reinforcement for beams" --commentary
+
+# 3. Other commands
+.\.venv\Scripts\python.exe -m engmem search "development length"   # entry candidates only
+.\.venv\Scripts\python.exe -m engmem chain 9.6.1 9.6.3             # start from known clauses
+.\.venv\Scripts\python.exe -m engmem crop 9.6.1.2                  # page image (equations!)
+.\.venv\Scripts\python.exe -m engmem stats
+```
+
+Add `--json` to `ask`/`chain` for machine-readable output. The database is
+`data\engmem\engmem.sqlite` (git-ignored); `--db` changes it. Rebuilding a
+`--doc-id` replaces it completely.
+
+When you get the full ACI PDF, rebuild with it instead of the splits:
+
+```powershell
+.\.venv\Scripts\python.exe -m engmem build --doc-id ACI318M-25 --code "ACI 318M" --edition 2025 "path\to\ACI 318M-25.pdf"
+```
+
+## How it works
+
+| Step | File | What it does |
+|---|---|---|
+| Parse | `codes/aci_parser.py` | Reads each PDF line with its position and font. CODE = left column, COMMENTARY = right. A clause starts at a **bold** number ("9.6.1.2 …"); references in body text are never bold. Overlapping splits are read once; a gap in page numbers resets the open clause. |
+| Links | `codes/references.py` | Finds references only after a cue ("in accordance with 25.4", "Table 9.6.3.4", "except as provided in 9.6.1.3"), so numbers like 0.5 or 2.5tf are ignored. Types: `refers_to`, `exception_in`, `exception_to`, `applies_under`. |
+| Resolve | `codes/references.py` | Each reference is resolved or gets a reason: `page_not_loaded`, `not_found`, `not_in_contents` (a number or another standard), `unknown_page` (contents pages not loaded). |
+| Store | `store/schema.sql`, `store/db.py` | SQLite: code + edition, files, pages, clauses, page/bbox spans, edges, full-text index. |
+| Search | `codes/search.py` | Full-text search over clause titles and their parent titles first, then body text. Nested hits fold into the highest section. |
+| Traverse | `codes/traverse.py` | From the entry: sub-clauses, references, exceptions both ways, conditions, parent scope, commentary. Detects cycles. A reference to a whole section is narrowed to sub-clauses using the symbol it names ("Tth is given in 22.7" → 22.7.4.1) and recorded as a note. |
+| Answer | `codes/answer.py` | Original text in traversal order, each with page and why it is included, and a status block. |
+| Crops | `codes/crops.py` | Renders the clause's page area to PNG. The PDF text layer garbles equations; the crop is exact. |
+
+### Status: complete vs incomplete
+
+`complete` only when every reference resolved, no section was narrowed and
+no limit stopped the walk. Otherwise `incomplete`, with the reasons listed.
+With the current splits (pages 1–100, 140–220, 410–490) most chains that leave
+those pages are incomplete; that is the correct answer until the full PDF is
+loaded.
+
+## Known limits (measured on the current splits)
+
+- 366 lines could not be attached to a clause: they are on the first page of
+  a split that starts mid-clause. The full PDF removes this.
+- Tables that span both columns may be read in the wrong order. Use `crop`.
+- Definitions (Chapter 2) are stored but not yet linked from symbols.
+- Only ACI 318's layout is parsed so far. IS 456 / Eurocode need their own
+  `codes/<code>_parser.py` producing the same blocks.
+
+## Phase 0: measurement and the current .env
+
+Every `/query` and `/calculate` request now logs one line:
+
+```
+[trace] query[mix] 4.21s | keywords 1.10s (1 AI) | retrieval 0.35s (0 AI) | answer 2.70s (1 AI) | AI calls: 2 [keyword=1, query=1]
+```
+
+and every ingestion batch logs `[trace] ingest batch: N file(s) in Xs | AI calls: …`
+by role (`extract`, `vlm`, …). Use these numbers for the baseline before
+changing settings.
+
+Your local assessment found settings that cannot work as they are. Change
+these in your own `.env` (it is not in git):
+
+| Setting now | Problem | Change to |
+|---|---|---|
+| `LLM_MODEL` / `QUERY_LLM_MODEL=qwen3-coder-30b-a3b-instruct` on LM Studio | model not downloaded; too big for 8 GB VRAM | an installed model, e.g. Ollama `qwen3:8b` (`LLM_BINDING=ollama`, `LLM_BINDING_HOST=http://localhost:11434`) |
+| `EMBEDDING_MODEL=...nomic...@q4_k_m`, `EMBEDDING_DIM=768` | file on disk is Q8_0; the main store `data/rag_storage` holds 3072-dim vectors | for a **new** working dir: `bge-m3` via Ollama, `EMBEDDING_DIM=1024`. Never point a new model at the old store. |
+| `RERANK_BINDING_HOST=http://host.containers.internal:8000/rerank`, `RERANK_BY_DEFAULT=True` | container-only host; nothing listening | `RERANK_BY_DEFAULT=False` until a reranker runs locally |
+| `MAX_GLEANING` not set | defaults to 1: two extraction calls per chunk | `MAX_GLEANING=0` |
+| `VLM_PROCESS_ENABLE=true`, `MINERU_LOCAL_IMAGE_ANALYSIS=true` | a vision call per image | `false` for the pilot |
+| `ENABLE_LLM_CACHE=false` | nothing reused between runs | `true` |
+| `start_project.ps1` uses `data/rag_storage` | 3072-dim store built with OpenAI embeddings | keep it untouched; use a new `--working-dir` for local-only data |
+
+Also: `StartGuid.md` contains plain-text passwords and is committed. Change
+those passwords and remove them from the file.
