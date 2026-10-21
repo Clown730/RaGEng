@@ -197,8 +197,27 @@ class Chat:
         state.last_code_entry = candidates[0].clause_id
         chain = traverse(self.codes, doc_id, [candidates[0].clause_id])
         return assumed + format_answer(
-            chain, code_label=loaded[doc_id], question=q, candidates=candidates
+            chain,
+            code_label=loaded[doc_id],
+            question=q,
+            candidates=candidates,
+            show_all=False,
         )
+
+    def _code_more(self, q, intent, state, rows) -> str:
+        if self.codes is None or not state.code_doc or not state.last_code_entry:
+            return "Ask a code question first, then I can show all its clauses."
+        doc_id = state.code_doc
+        label = next(
+            (
+                f"{d['code']} ({d['edition']})"
+                for d in self.codes.docs()
+                if d["doc_id"] == doc_id
+            ),
+            doc_id,
+        )
+        chain = traverse(self.codes, doc_id, [state.last_code_entry])
+        return format_answer(chain, code_label=label, show_all=True)
 
     def _unknown(self, q, intent, state, rows) -> str:
         return (

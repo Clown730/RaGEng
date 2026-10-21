@@ -112,6 +112,7 @@ def format_answer(
     candidates: list[Candidate] | None = None,
     include_commentary: bool = False,
     timings: str | None = None,
+    show_all: bool = True,
 ) -> str:
     out: list[str] = []
     out.append(f"{code_label}" + (f'  ·  "{question}"' if question else ""))
@@ -135,8 +136,14 @@ def format_answer(
     for line in status_lines(chain):
         out.append(f"  - {line}")
     out.append("")
+    shown = chain.nodes if show_all else [n for n in chain.nodes if n.depth == 0]
     out.append("CODE TEXT (original wording; the PDF page is the authority)")
-    for node in chain.nodes:
+    if len(shown) < len(chain.nodes):
+        out.append(
+            f"Showing the entry clause and its own parts ({len(shown)} of "
+            f"{len(chain.nodes)}). The status above covers all {len(chain.nodes)}."
+        )
+    for node in shown:
         c = node.clause
         flag = "  [equation: check page crop]" if has_equation(c.text) else ""
         out.append(f"\n[{c.clause_id}] {pages(node)} · {why(node)}{flag}")
@@ -146,6 +153,10 @@ def format_answer(
             out.append(f"  Commentary {node.commentary.clause_id}:")
             for line in node.commentary.text.splitlines():
                 out.append(f"    {line}")
+    if len(shown) < len(chain.nodes):
+        rest = ", ".join(n.clause.clause_id for n in chain.nodes if n.depth > 0)
+        out.append(f"\nNot shown: {rest}")
+        out.append(f"Say 'show all {len(chain.nodes)} clauses' to read them.")
     if timings:
         out.append("")
         out.append(timings)

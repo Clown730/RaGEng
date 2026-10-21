@@ -153,6 +153,11 @@ def route(
     )
     code_family = re.search(CODE_FAMILIES, question)
 
+    if state.last_code_entry and re.search(
+        r"\b(show|read|give)\b.*\b(all|every|rest)\b.*\bclauses?\b|\bshow all\b", q
+    ):
+        return Intent("code_more", reason="expand the last code answer")
+
     if re.search(r"\b(drawings?|sheet|dwg)\b", q):
         target = named or _resolve_reference(q, state)
         return Intent("drawing", projects=target, reason="drawing request")
