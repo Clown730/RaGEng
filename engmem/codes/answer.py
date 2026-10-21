@@ -63,7 +63,7 @@ def _short(clause) -> str:
     )
 
 
-def status_lines(chain: ChainResult) -> list[str]:
+def status_lines(chain: ChainResult, compact: bool = False) -> list[str]:
     lines: list[str] = []
     if chain.missing_entries:
         lines.append(
@@ -76,7 +76,13 @@ def status_lines(chain: ChainResult) -> list[str]:
         lines.append(
             f"{len(items)} reference(s) {REASON_TEXT.get(reason, reason)}: {'; '.join(items)}"
         )
-    for note in chain.section_notes:
+    notes = chain.section_notes
+    if compact and len(notes) > 4:
+        extra = len(notes) - 4
+        notes = notes[:4]
+    else:
+        extra = 0
+    for note in notes:
         sym = ", ".join(note.symbols) or (
             f"title words {', '.join(note.words)}"
             if note.words
@@ -89,10 +95,19 @@ def status_lines(chain: ChainResult) -> list[str]:
         if note.candidates:
             line += f"; likely relevant (not read): {', '.join(note.candidates)}"
         lines.append(line)
+    if extra:
+        lines.append(f"...and {extra} more sections cited but not fully read.")
     if chain.truncated:
-        lines.append(
-            f"Limit reached; links not followed from: {', '.join(chain.truncated)}"
-        )
+        if compact and len(chain.truncated) > 8:
+            lines.append(
+                f"Limit reached; links not followed from {len(chain.truncated)} clauses "
+                f"(first 8: {', '.join(chain.truncated[:8])}). The question is broad: "
+                "ask about one member or one clause to narrow it."
+            )
+        else:
+            lines.append(
+                f"Limit reached; links not followed from: {', '.join(chain.truncated)}"
+            )
     if chain.symbol_hints:
         items = "; ".join(
             f"{h.clause_id} ({', '.join(h.shared)})" for h in chain.symbol_hints
@@ -133,7 +148,7 @@ def format_answer(
         out.append("Also under: " + "; ".join(_short(c) for c in chain.ref_scope))
     status = STATUS_TEXT[chain.status]
     out.append(f"Status: {status} · {len(chain.nodes)} clause(s)")
-    for line in status_lines(chain):
+    for line in status_lines(chain, compact=not show_all):
         out.append(f"  - {line}")
     out.append("")
     shown = chain.nodes if show_all else [n for n in chain.nodes if n.depth == 0]

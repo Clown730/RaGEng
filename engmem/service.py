@@ -41,7 +41,9 @@ class EngmemAnswer:
 
 class EngmemService:
     def __init__(self, db_path: str | Path | None = None, enabled: bool | None = None):
-        self.db_path = _absolute(db_path or os.getenv("ENGMEM_DB", str(DEFAULT_DB_PATH)))
+        self.db_path = _absolute(
+            db_path or os.getenv("ENGMEM_DB", str(DEFAULT_DB_PATH))
+        )
         # ENGMEM_FALLBACK=false: unplaced questions get a clear message and no
         # model is ever called (nothing reaches LightRAG or Ollama).
         self.fallback_allowed = os.getenv("ENGMEM_FALLBACK", "true").lower() in (
