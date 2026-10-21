@@ -11,12 +11,30 @@ Matches nested under another match are folded into the highest one, so
 from __future__ import annotations
 
 import difflib
+import json
+import os
 import re
+from pathlib import Path
 from dataclasses import dataclass
 
 from engmem.store.db import CodeStore
 
 STOPWORDS = {
+    "anything",
+    "can",
+    "could",
+    "detail",
+    "details",
+    "explain",
+    "help",
+    "info",
+    "information",
+    "know",
+    "rule",
+    "rules",
+    "something",
+    "want",
+    "would",
     "a",
     "about",
     "according",
@@ -80,14 +98,20 @@ def query_terms(question: str) -> list[str]:
     return [w for w in dict.fromkeys(words) if w not in STOPWORDS and not w.isdigit()]
 
 
-# Everyday words the code states differently.
-SYNONYMS = {
-    "sizing": "dimensional",
-    "size": "dimensional",
-    "sizes": "dimensional",
-    "dimension": "dimensional",
-    "dimensions": "dimensional",
-}
+# Everyday words the code states differently: resources/engmem_synonyms.json
+# (override with ENGMEM_SYNONYMS), edited by hand, no code change needed.
+SYNONYMS_FILE = (
+    Path(__file__).resolve().parents[2] / "resources" / "engmem_synonyms.json"
+)
+
+
+def synonyms() -> dict[str, str]:
+    path = Path(os.getenv("ENGMEM_SYNONYMS", str(SYNONYMS_FILE)))
+    try:
+        words = json.loads(path.read_text(encoding="utf-8")).get("words", {})
+        return {str(k).lower(): str(v).lower() for k, v in words.items()}
+    except (OSError, ValueError, AttributeError):
+        return {}
 
 
 def correct_terms(
@@ -103,9 +127,10 @@ def correct_terms(
     ):
         vocab.update(w.rstrip("s") for w in re.findall(r"[a-z]{4,}", title.lower()))
     changes: dict[str, str] = {}
+    mapping = synonyms()
     for term in query_terms(question):
-        if term in SYNONYMS:
-            changes[term] = SYNONYMS[term]
+        if term in mapping:
+            changes[term] = mapping[term]
     # A word split in two ("rein forcement") is rejoined when the whole is a heading word.
     words = re.findall(r"[a-z]+", question.lower())
     consumed: set[str] = set()
@@ -119,7 +144,7 @@ def correct_terms(
             changes[f"{a} {b}"] = joined
             consumed.update((a, b))
     for term in query_terms(question):
-        if term in consumed or term in SYNONYMS:
+        if term in consumed or term in mapping:
             continue
         if len(term) < 5 or term in vocab or term.rstrip("s") in vocab:
             continue
@@ -370,3 +395,12 @@ def _has_matching_ancestor(store: CodeStore, doc_id: str, cid: str, hits) -> boo
         row = store.clause(doc_id, parent)
         parent = row.parent_id if row else None
     return False
+
+
+def unknown_words(store: CodeStore, doc_id: str, question: str) -> list[str]:
+    """Question words that appear nowhere in this code ("strap")."""
+    out = []
+    for t in query_terms(question):
+        if len(t) >= 5 and not store.search(doc_id, f'"{t}"', limit=1):
+            out.append(t)
+    return out[:3]

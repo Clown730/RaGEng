@@ -6,7 +6,12 @@ from __future__ import annotations
 import re
 
 from engmem.codes.friendly import friendly_markdown
-from engmem.codes.search import Candidate, correct_terms, find_entries
+from engmem.codes.search import (
+    Candidate,
+    correct_terms,
+    find_entries,
+    unknown_words,
+)
 from engmem.codes.traverse import traverse
 from engmem.projects.store import ProjectRow, ProjectStore
 from engmem.projects.summary import FIELD_LABELS, project_summary
@@ -20,6 +25,7 @@ class Chat:
     def __init__(self, projects: ProjectStore, codes: CodeStore | None = None):
         self.projects = projects
         self.codes = codes
+        self.meta: dict = {}  # what the last code answer rested on
 
     def ask(self, question: str, state: ConversationState) -> tuple[str, Intent]:
         rows = self.projects.projects()
@@ -197,19 +203,34 @@ class Chat:
             notes.append(
                 "Read " + ", ".join(f"'{a}' as '{b}'" for a, b in fixed.items()) + "."
             )
-        if candidates and candidates[0].match == "member":
+        missing = unknown_words(self.codes, doc_id, q)
+        if missing:
+            notes.append(
+                "The code does not use the word "
+                + ", ".join(f"'{w}'" for w in missing)
+                + ", so it was not searched for."
+            )
+        top = candidates[0] if candidates else None
+        if top and top.match == "member":
             notes.append(
                 "You named a member, so this starts from that member's chapter."
             )
-        elif candidates and candidates[0].match == "any_word":
+        elif top and top.match == "any_word":
             notes.append(
                 "No clause heading contains all your words, so this is the closest text "
                 "match. Check that the entry clause is what you meant."
             )
+        self.meta = {
+            "entry": top.clause_id if top else None,
+            "match": top.match if top else None,
+            "unknown_words": missing,
+        }
         if not candidates:
             return f"No clause in {loaded[doc_id]} matches that question."
         state.last_code_entry = candidates[0].clause_id
-        chain = traverse(self.codes, doc_id, [candidates[0].clause_id])
+        if top.kind == "chapter":
+            return self._outline(loaded[doc_id], doc_id, top, notes, candidates)
+        chain = traverse(self.codes, doc_id, [top.clause_id])
         return friendly_markdown(
             chain,
             code_label=loaded[doc_id],
@@ -217,7 +238,29 @@ class Chat:
             candidates=candidates,
             notes=notes,
             show_all=False,
+            short_answer=top.match in ("heading", "all_words", "member"),
         )
+
+    def _outline(self, label, doc_id, top, notes, candidates) -> str:
+        """The question only reached a whole chapter: list its sections and let
+        the user pick, instead of printing dozens of unrelated clauses."""
+        lines = [f"**{label}** · Chapter {top.clause_id} {top.title or ''}".rstrip()]
+        lines += [f"*{n}*" for n in notes]
+        lines += [
+            "",
+            "I could not find a clause that answers this directly. This chapter covers:",
+            "",
+        ]
+        for ch in self.codes.children(doc_id, top.clause_id):
+            if ch.kind in ("section", "clause") and ch.title:
+                lines.append(f"- **{ch.clause_id}** {ch.title}")
+        others = "; ".join(
+            f"{c.clause_id} {c.title or ''}".strip() for c in candidates[1:4]
+        )
+        if others:
+            lines += ["", f"*Other matches: {others}.*"]
+        lines += ["", "*Ask about one of these, for example by its heading.*"]
+        return "\n".join(lines) + "\n"
 
     def _code_more(self, q, intent, state, rows) -> str:
         if self.codes is None or not state.code_doc or not state.last_code_entry:

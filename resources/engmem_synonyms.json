@@ -1,0 +1,10 @@
+{
+  "note": "Everyday word -> the word this code uses. Edit freely; no code change or restart of the build is needed. Keep one code word per entry. An engineer should confirm each mapping is a true equivalent.",
+  "words": {
+    "sizing": "dimensional",
+    "size": "dimensional",
+    "sizes": "dimensional",
+    "dimension": "dimensional",
+    "dimensions": "dimensional"
+  }
+}

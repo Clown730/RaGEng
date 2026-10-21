@@ -16,6 +16,7 @@ Project register and conversation: see engmem/cli_projects.py.
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 import json
 import sys
 
@@ -160,6 +161,12 @@ def cmd_selftest(args, store: CodeStore) -> None:
     print(selftest.report(result, args.show))
 
 
+def cmd_review(args, store: CodeStore) -> None:
+    from engmem.query.log import review
+
+    print(review(Path(args.db).parent / "weak_questions.jsonl"))
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="python -m engmem", description=__doc__.splitlines()[0]
@@ -198,6 +205,9 @@ def build_parser() -> argparse.ArgumentParser:
     u = sub.add_parser("unresolved", help="list references that could not be resolved")
     u.add_argument("--doc")
     u.set_defaults(func=cmd_unresolved)
+
+    w = sub.add_parser("review", help="list questions that were answered weakly")
+    w.set_defaults(func=cmd_review)
 
     t = sub.add_parser("selftest", help="ask the code about its own headings")
     t.add_argument("--doc")

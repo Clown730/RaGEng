@@ -33,6 +33,7 @@ def friendly_markdown(
     candidates: list[Candidate] | None,
     notes: list[str],
     show_all: bool,
+    short_answer: bool = True,
 ) -> str:
     nodes = chain.nodes if show_all else [n for n in chain.nodes if n.depth == 0]
     by_id = {n.clause.clause_id: n for n in chain.nodes}
@@ -50,7 +51,7 @@ def friendly_markdown(
     out.append("")
     out.append(STATUS_LINE[chain.status])
     out.append("")
-    rows = _limit_rows(nodes, entry)
+    rows = _limit_rows(nodes, entry) if short_answer else []
     out.extend(_short_answer(rows))
     out.extend(_where(rows, nodes))
     if rows:

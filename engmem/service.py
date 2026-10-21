@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from engmem.projects.store import ProjectStore
+from engmem.query.log import log_question
 from engmem.query.chat import Chat
 from engmem.query.markdown import to_markdown
 from engmem.query.state import ConversationState
@@ -92,7 +93,9 @@ class EngmemService:
         projects, codes = self._open()
         try:
             state = ConversationState.from_dict(projects.load_state(conversation_id))
-            text, intent = Chat(projects, codes).ask(question, state)
+            chat = Chat(projects, codes)
+            text, intent = chat.ask(question, state)
+            self._note_weak(question, intent.kind, chat.meta)
             if intent.kind == "unknown":
                 self.last_miss = "no rule matched the question"
                 return None
@@ -113,6 +116,21 @@ class EngmemService:
         finally:
             projects.close()
             codes.close()
+
+    def _note_weak(self, question: str, kind: str, meta: dict) -> None:
+        problem = None
+        if kind == "unknown":
+            problem = "unplaced"
+        elif kind == "code":
+            if meta.get("unknown_words"):
+                problem = "word_not_in_code"
+            elif meta.get("match") == "any_word":
+                problem = "loose_match"
+        if problem:
+            log_question(
+                self.db_path.parent / "weak_questions.jsonl",
+                {"question": question, "problem": problem, **meta},
+            )
 
     def no_answer(self, conversation_id: str) -> EngmemAnswer:
         text = (
