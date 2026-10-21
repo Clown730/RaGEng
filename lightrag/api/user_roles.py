@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from collections.abc import Callable
 from typing import Any
 
+from lightrag.ai_call_trace import count_ai_calls
 from lightrag.base import DocStatus
 from lightrag.utils import logger
 
@@ -72,7 +73,7 @@ def build_user_role_llm_funcs(
         meta = user_role_llm_override_meta(role)
         if not meta:
             continue
-        funcs[role.lower()] = role_llm_builder(role, meta)
+        funcs[role.lower()] = count_ai_calls("query", role_llm_builder(role, meta))
         logger.info(
             "Configured user-role LLM route for role '%s' (binding=%s, model=%s)",
             role,

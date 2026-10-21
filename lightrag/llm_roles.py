@@ -17,6 +17,8 @@ from dataclasses import dataclass, field
 from functools import partial
 from typing import Any, Callable, Mapping
 
+from lightrag.ai_call_trace import count_ai_calls
+
 from lightrag.utils import (
     get_env_value,
     logger,
@@ -181,7 +183,7 @@ class _RoleLLMMixin:
         model_kwargs: dict[str, Any],
     ) -> Callable[..., object]:
         spec = ROLES_BY_NAME[role_name]
-        return priority_limit_async_func_call(
+        queued = priority_limit_async_func_call(
             max_async,
             llm_timeout=timeout,
             queue_name=spec.queue_name,
@@ -193,6 +195,7 @@ class _RoleLLMMixin:
                 **model_kwargs,
             )
         )
+        return count_ai_calls(role_name, queued)
 
     def _rebuild_role_llm_funcs(self) -> None:
         """Wrap each role's raw_func with its own priority queue.

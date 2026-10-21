@@ -7,6 +7,7 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
+from lightrag.ai_call_trace import count_ai_calls, stage, start_trace
 from lightrag.api.utils_api import get_combined_auth_dependency
 from lightrag.api.user_roles import (
     resolve_user_role_calc_llm_func,
@@ -93,30 +94,41 @@ def create_calculate_routes(rag, api_key: str | None = None) -> APIRouter:
 
     @router.post("", response_model=CalculateResponse)
     async def calculate(request: CalculateRequest, token_info=Depends(auth)):
+        with start_trace("calculate"):
+            return await _calculate(request, token_info)
+
+    async def _calculate(request: CalculateRequest, token_info) -> CalculateResponse:
         selection = await select_parser_variant_rag_for_query(rag, token_info)
         query_rag = selection.rag
         llm_func = resolve_user_role_calc_llm_func(rag, token_info)
+        if llm_func is rag.llm_model_func:
+            # User-role funcs are already counted; the base func is not.
+            llm_func = count_ai_calls("calc", llm_func)
         # RAG retrieval
         try:
             param = QueryParam(mode="hybrid", only_need_context=True)
             role_query_llm = resolve_user_role_llm_func(rag, token_info)
-            if role_query_llm is None:
-                rag_result = await query_rag.aquery_llm(request.query, param=param)
-            else:
-                rag_result = await query_rag.aquery_llm(
-                    request.query,
-                    param=param,
-                    query_llm_func=role_query_llm,
-                )
+            with stage("retrieval"):
+                if role_query_llm is None:
+                    rag_result = await query_rag.aquery_llm(
+                        request.query, param=param
+                    )
+                else:
+                    rag_result = await query_rag.aquery_llm(
+                        request.query,
+                        param=param,
+                        query_llm_func=role_query_llm,
+                    )
             rag_context = rag_result.get("llm_response", {}).get("content", "")
         except Exception as e:
             raise HTTPException(500, detail=f"RAG retrieval failed: {e}")
 
         # Prompt A with retry
         validate_fn = lambda ex: _validate_extraction(ex, config)
-        extraction = await call_prompt_a_with_retry(
-            llm_func, rag_context, request.query, config, validate_fn=validate_fn
-        )
+        with stage("plan"):
+            extraction = await call_prompt_a_with_retry(
+                llm_func, rag_context, request.query, config, validate_fn=validate_fn
+            )
 
         err = _validate_extraction(extraction, config)
         if err:
@@ -138,23 +150,28 @@ def create_calculate_routes(rag, api_key: str | None = None) -> APIRouter:
         )
 
         try:
-            result = solve(extraction, element_config, config, merged_knowns)
+            with stage("solve"):
+                result = solve(extraction, element_config, config, merged_knowns)
         except CalculationError as e:
-            clarification = await call_prompt_clarify(llm_func, request.query, extraction, str(e))
+            with stage("clarify"):
+                clarification = await call_prompt_clarify(
+                    llm_func, request.query, extraction, str(e)
+                )
             return CalculateResponse(
                 report=clarification,
                 error=None,
                 metadata={"parser_variant": selection.metadata},
             )
 
-        report = await call_prompt_b(
-            llm_func,
-            python_results=result,
-            code_reference=result["code_reference"],
-            source_chunk=result["source_chunk"],
-            equation=extraction.get("equation", ""),
-            safety_disclaimer=config["safety_disclaimer"],
-        )
+        with stage("report"):
+            report = await call_prompt_b(
+                llm_func,
+                python_results=result,
+                code_reference=result["code_reference"],
+                source_chunk=result["source_chunk"],
+                equation=extraction.get("equation", ""),
+                safety_disclaimer=config["safety_disclaimer"],
+            )
 
         return CalculateResponse(
             report=report,

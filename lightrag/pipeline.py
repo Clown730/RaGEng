@@ -53,6 +53,7 @@ from lightrag.parser.routing import (
     resolve_file_parser_directives,
     resolve_stored_document_parser_engine,
 )
+from lightrag.ai_call_trace import ai_call_delta, process_ai_call_counts
 from lightrag.utils import (
     CacheData,
     _serialize_cache_variant,
@@ -1141,6 +1142,8 @@ class _PipelineMixin:
         pipeline_status["job_name"] = self._format_job_name(
             to_process_docs, total_files
         )
+        batch_started = time.perf_counter()
+        ai_calls_before = process_ai_call_counts()
 
         # Lock one registry snapshot for the whole batch; build one parse
         # queue per distinct queue_group (always includes "native").
@@ -1279,6 +1282,15 @@ class _PipelineMixin:
             for w in workers:
                 w.cancel()
             await asyncio.gather(*workers, return_exceptions=True)
+            # Process-wide delta: concurrent queries in this window are
+            # counted too (their roles are listed separately).
+            calls = ai_call_delta(ai_calls_before)
+            logger.info(
+                f"[trace] ingest batch: {total_files} file(s) in "
+                f"{time.perf_counter() - batch_started:.1f}s | AI calls: "
+                f"{sum(calls.values())} "
+                f"[{', '.join(f'{k}={v}' for k, v in sorted(calls.items()))}]"
+            )
 
         # If the batch aborted on an internal storage error, the shared
         # cross-file flush buffers may still hold records from the documents

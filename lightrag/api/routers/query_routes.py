@@ -6,6 +6,7 @@ import json
 import re
 from typing import Any, Dict, List, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException
+from lightrag.ai_call_trace import start_trace
 from lightrag.base import QueryParam
 from lightrag.api.utils_api import get_combined_auth_dependency
 from lightrag.api.user_roles import (
@@ -541,11 +542,14 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
             # Force stream=False for /query endpoint regardless of include_references setting
             param.stream = False
             # Unified approach: always use aquery_llm for both cases
-            result = await _aquery_llm_for_role(
-                request.query,
-                param=param,
-                token_info=token_info,
-            )
+            # Logs one "[trace] ..." line with stage times and AI calls.
+            # For streaming, it ends when the stream object is returned.
+            with start_trace(f"query[{param.mode}]"):
+                result = await _aquery_llm_for_role(
+                    request.query,
+                    param=param,
+                    token_info=token_info,
+                )
 
             # Extract LLM response and references from unified result
             llm_response = result.get("llm_response", {})
@@ -903,11 +907,14 @@ def create_query_routes(rag, api_key: Optional[str] = None, top_k: int = 60):
             param = request.to_query_params(stream_mode)
 
             # Unified approach: always use aquery_llm for all cases
-            result = await _aquery_llm_for_role(
-                request.query,
-                param=param,
-                token_info=token_info,
-            )
+            # Logs one "[trace] ..." line with stage times and AI calls.
+            # For streaming, it ends when the stream object is returned.
+            with start_trace(f"query[{param.mode}]"):
+                result = await _aquery_llm_for_role(
+                    request.query,
+                    param=param,
+                    token_info=token_info,
+                )
             stream_gen = _build_stream_generator(
                 result=result,
                 include_references=request.include_references,

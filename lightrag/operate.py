@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from lightrag.exceptions import (
     PipelineCancelledException,
 )
+from lightrag.ai_call_trace import stage
 from lightrag.utils import (
     logger,
     compute_mdhash_id,
@@ -3852,9 +3853,10 @@ async def kg_query(
     if last_user_turn and last_user_turn.strip() != query.strip():
         retrieval_query = f"{last_user_turn}\n{query}"
 
-    hl_keywords, ll_keywords = await get_keywords_from_query(
-        retrieval_query, query_param, global_config, hashing_kv
-    )
+    with stage("keywords"):
+        hl_keywords, ll_keywords = await get_keywords_from_query(
+            retrieval_query, query_param, global_config, hashing_kv
+        )
 
     logger.debug(f"High-level keywords: {hl_keywords}")
     logger.debug(f"Low-level  keywords: {ll_keywords}")
@@ -3875,17 +3877,18 @@ async def kg_query(
     hl_keywords_str = ", ".join(hl_keywords) if hl_keywords else ""
 
     # Build query context (unified interface)
-    context_result = await _build_query_context(
-        retrieval_query,
-        ll_keywords_str,
-        hl_keywords_str,
-        knowledge_graph_inst,
-        entities_vdb,
-        relationships_vdb,
-        text_chunks_db,
-        query_param,
-        chunks_vdb,
-    )
+    with stage("retrieval"):
+        context_result = await _build_query_context(
+            retrieval_query,
+            ll_keywords_str,
+            hl_keywords_str,
+            knowledge_graph_inst,
+            entities_vdb,
+            relationships_vdb,
+            text_chunks_db,
+            query_param,
+            chunks_vdb,
+        )
 
     if context_result is None:
         logger.info("[kg_query] No query context could be built; returning no-result.")
@@ -3955,13 +3958,15 @@ async def kg_query(
         )
         response = cached_response
     else:
-        response = await use_model_func(
-            user_query,
-            system_prompt=sys_prompt,
-            history_messages=query_param.conversation_history,
-            enable_cot=True,
-            stream=query_param.stream,
-        )
+        # With stream=True this times only until the stream object is returned.
+        with stage("answer"):
+            response = await use_model_func(
+                user_query,
+                system_prompt=sys_prompt,
+                history_messages=query_param.conversation_history,
+                enable_cot=True,
+                stream=query_param.stream,
+            )
 
         if hashing_kv and hashing_kv.global_config.get("enable_llm_cache"):
             queryparam_dict = {
@@ -5953,7 +5958,8 @@ async def naive_query(
         logger.error("Tokenizer not found in global configuration.")
         return QueryResult(content=PROMPTS["fail_response"])
 
-    chunks = await _get_vector_context(query, chunks_vdb, query_param, None)
+    with stage("retrieval"):
+        chunks = await _get_vector_context(query, chunks_vdb, query_param, None)
 
     if chunks is None or len(chunks) == 0:
         logger.info(
@@ -6109,13 +6115,15 @@ async def naive_query(
         )
         response = cached_response
     else:
-        response = await use_model_func(
-            user_query,
-            system_prompt=sys_prompt,
-            history_messages=query_param.conversation_history,
-            enable_cot=True,
-            stream=query_param.stream,
-        )
+        # With stream=True this times only until the stream object is returned.
+        with stage("answer"):
+            response = await use_model_func(
+                user_query,
+                system_prompt=sys_prompt,
+                history_messages=query_param.conversation_history,
+                enable_cot=True,
+                stream=query_param.stream,
+            )
 
         if hashing_kv and hashing_kv.global_config.get("enable_llm_cache"):
             queryparam_dict = {

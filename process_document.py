@@ -2,11 +2,8 @@
 """
 Example script demonstrating parser integration with RAGAnything
 
-This example shows how to:
-1. Process documents with RAGAnything using configurable parsers
-2. Perform pure text queries using aquery() method
-3. Perform multimodal queries with specific multimodal content using aquery_with_multimodal() method
-4. Handle different types of multimodal content (tables, equations) in queries
+Processes (ingests) one document with RAGAnything using a configurable parser.
+It does not run any queries afterwards.
 """
 
 import os
@@ -257,54 +254,10 @@ async def process_with_rag(
             file_name=file_name,
         )
 
-        # Example queries - demonstrating different query approaches
-        logger.info("\nQuerying processed document:")
-
-        # 1. Pure text queries using aquery()
-        text_queries = [
-            "What is the main content of the document?",
-            "What are the key topics discussed?",
-        ]
-
-        for query in text_queries:
-            logger.info(f"\n[Text Query]: {query}")
-            result = await rag.aquery(query, mode="hybrid")
-            logger.info(f"Answer: {result}")
-
-        # 2. Multimodal query with specific multimodal content using aquery_with_multimodal()
-        logger.info(
-            "\n[Multimodal Query]: Analyzing performance data in context of document"
-        )
-        multimodal_result = await rag.aquery_with_multimodal(
-            "Compare this performance data with any similar results mentioned in the document",
-            multimodal_content=[
-                {
-                    "type": "table",
-                    "table_data": """Method,Accuracy,Processing_Time
-                                RAGAnything,95.2%,120ms
-                                Traditional_RAG,87.3%,180ms
-                                Baseline,82.1%,200ms""",
-                    "table_caption": "Performance comparison results",
-                }
-            ],
-            mode="hybrid",
-        )
-        logger.info(f"Answer: {multimodal_result}")
-
-        # 3. Another multimodal query with equation content
-        logger.info("\n[Multimodal Query]: Mathematical formula analysis")
-        equation_result = await rag.aquery_with_multimodal(
-            "Explain this formula and relate it to any mathematical concepts in the document",
-            multimodal_content=[
-                {
-                    "type": "equation",
-                    "latex": "F1 = 2 \\cdot \\frac{precision \\cdot recall}{precision + recall}",
-                    "equation_caption": "F1-score calculation formula",
-                }
-            ],
-            mode="hybrid",
-        )
-        logger.info(f"Answer: {equation_result}")
+        # Ingestion only: the demo queries that used to run here made 4 extra
+        # LLM calls per document (two generic questions plus two multimodal
+        # queries on unrelated sample data) and added nothing to the index.
+        logger.info(f"Processed: {file_path}")
 
     except Exception as e:
         logger.error(f"Error processing with RAG: {str(e)}")
