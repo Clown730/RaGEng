@@ -93,14 +93,33 @@ def correct_terms(
     ):
         vocab.update(w.rstrip("s") for w in re.findall(r"[a-z]{4,}", title.lower()))
     changes: dict[str, str] = {}
+    # A word split in two ("rein forcement") is rejoined when the whole is a heading word.
+    words = re.findall(r"[a-z]+", question.lower())
+    consumed: set[str] = set()
+    for a, b in zip(words, words[1:]):
+        joined = a + b
+        if (
+            len(joined) >= 7
+            and joined.rstrip("s") in vocab
+            and not (a in vocab and b in vocab)
+        ):
+            changes[f"{a} {b}"] = joined
+            consumed.update((a, b))
     for term in query_terms(question):
+        if term in consumed:
+            continue
         if len(term) < 5 or term in vocab or term.rstrip("s") in vocab:
             continue
         near = difflib.get_close_matches(term, vocab, n=2, cutoff=0.8)
         if len(near) == 1:
             changes[term] = near[0]
     for wrong, right in changes.items():
-        question = re.sub(rf"\b{re.escape(wrong)}\b", right, question, flags=re.I)
+        question = re.sub(
+            rf"\b{re.escape(wrong).replace(chr(92) + ' ', chr(92) + 's+')}\b",
+            right,
+            question,
+            flags=re.I,
+        )
     return question, changes
 
 

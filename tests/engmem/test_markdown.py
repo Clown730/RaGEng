@@ -37,5 +37,7 @@ def test_evidence_nests_only_under_a_list_item():
 
 
 def test_long_first_line_bolds_only_the_label():
-    md = to_markdown("Citizen School · People: unknown. " + "None of its documents. " * 5)
+    md = to_markdown(
+        "Citizen School · People: unknown. " + "None of its documents. " * 5
+    )
     assert md.startswith("**Citizen School · People:** unknown.")

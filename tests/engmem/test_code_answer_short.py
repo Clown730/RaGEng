@@ -48,3 +48,28 @@ def test_chat_expands_last_code_answer(store):
     state = ConversationState(code_doc=DOC, last_code_entry="9.6.3")
     text, intent = chat.ask("show all 2 clauses", state)
     assert intent.kind == "code_more" and "LINKED-TEXT" in text
+
+
+def test_friendly_view_joins_lines_keeps_words_and_hides_nothing_silently(store):
+    from engmem.codes.friendly import friendly_markdown
+
+    add(store, "9.6", "section", "9.6 Limits", title="Limits")
+    add(
+        store,
+        "9.6.1",
+        "clause",
+        "9.6.1 Av shall be at least\nthe larger of (a)\n__\nand (b) 0.35bw.",
+        "9.6",
+    )
+    chain = traverse(store, DOC, ["9.6"])
+    md = friendly_markdown(
+        chain,
+        code_label="T",
+        question=None,
+        candidates=None,
+        notes=["Read x as y."],
+        show_all=True,
+    )
+    assert "**9.6.1** Av shall be at least the larger of (a) and (b) 0.35bw." in md
+    assert "*Read x as y.*" in md and "Complete" in md
+    assert "\n__\n" not in md

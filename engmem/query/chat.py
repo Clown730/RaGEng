@@ -5,8 +5,8 @@ from __future__ import annotations
 
 import re
 
-from engmem.codes.answer import format_answer
-from engmem.codes.search import correct_terms, find_entries
+from engmem.codes.friendly import friendly_markdown
+from engmem.codes.search import Candidate, correct_terms, find_entries
 from engmem.codes.traverse import traverse
 from engmem.projects.store import ProjectRow, ProjectStore
 from engmem.projects.summary import FIELD_LABELS, project_summary
@@ -185,37 +185,37 @@ class Chat:
             return f"Which code and edition? Loaded: {', '.join(loaded.values())}."
         if doc_id is None:
             return f"{intent.code_family} is not loaded. Loaded: {', '.join(loaded.values())}."
-        assumed = ""
+        notes: list[str] = []
         if not intent.code_family and state.code_doc != doc_id:
-            assumed = f"(Using {loaded[doc_id]}, the only code loaded. Say another code to switch.)\n"
+            notes.append(
+                f"Using {loaded[doc_id]}, the only code loaded. Say another code to switch."
+            )
         state.code_doc = doc_id
         q, fixed = correct_terms(self.codes, doc_id, q)
         candidates = find_entries(self.codes, doc_id, q)
         if fixed:
-            assumed += (
-                "(Read "
-                + ", ".join(f"'{a}' as '{b}'" for a, b in fixed.items())
-                + ".)\n"
+            notes.append(
+                "Read " + ", ".join(f"'{a}' as '{b}'" for a, b in fixed.items()) + "."
             )
         if candidates and candidates[0].match == "member":
-            assumed += (
-                "(You named a member, so this starts from that member's chapter. "
-                "Other matches below may lie in other chapters.)\n"
+            notes.append(
+                "You named a member, so this starts from that member's chapter."
             )
         elif candidates and candidates[0].match == "any_word":
-            assumed += (
-                "(No clause heading contains all your words, so this is the closest "
-                "text match. Check that the entry clause is the member you meant.)\n"
+            notes.append(
+                "No clause heading contains all your words, so this is the closest text "
+                "match. Check that the entry clause is what you meant."
             )
         if not candidates:
-            return assumed + f"No clause in {loaded[doc_id]} matches that question."
+            return f"No clause in {loaded[doc_id]} matches that question."
         state.last_code_entry = candidates[0].clause_id
         chain = traverse(self.codes, doc_id, [candidates[0].clause_id])
-        return assumed + format_answer(
+        return friendly_markdown(
             chain,
             code_label=loaded[doc_id],
             question=q,
             candidates=candidates,
+            notes=notes,
             show_all=False,
         )
 
@@ -231,8 +231,20 @@ class Chat:
             ),
             doc_id,
         )
+        entry = self.codes.clause(doc_id, state.last_code_entry)
         chain = traverse(self.codes, doc_id, [state.last_code_entry])
-        return format_answer(chain, code_label=label, show_all=True)
+        return friendly_markdown(
+            chain,
+            code_label=label,
+            question=None,
+            candidates=[
+                Candidate(entry.clause_id, entry.kind, entry.title, 0.0, "entry")
+            ]
+            if entry
+            else None,
+            notes=[],
+            show_all=True,
+        )
 
     def _unknown(self, q, intent, state, rows) -> str:
         return (

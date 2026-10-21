@@ -18,6 +18,8 @@ from engmem.query.markdown import to_markdown
 from engmem.query.state import ConversationState
 from engmem.store.db import DEFAULT_DB_PATH, CodeStore
 
+# These answers are already Markdown (clause text must not be re-escaped).
+MARKDOWN_KINDS = {"code", "code_more"}
 PROJECT_KINDS = {"list_all", "filter", "fact", "card", "across", "practice", "drawing"}
 
 
@@ -103,7 +105,7 @@ class EngmemService:
             projects.save_state(conversation_id, state.to_dict())
             return EngmemAnswer(
                 text,
-                to_markdown(text),
+                text if intent.kind in MARKDOWN_KINDS else to_markdown(text),
                 intent.kind,
                 conversation_id,
                 time.perf_counter() - t0,

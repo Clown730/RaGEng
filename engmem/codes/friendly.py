@@ -1,0 +1,147 @@
+"""A reader-friendly Markdown view of a clause chain, for the chat UI. No AI.
+
+The wording stays the code's own. What changes is the layout: PDF line breaks
+are joined into paragraphs, clauses are grouped under their heading, garbled
+equations and tables are replaced by a pointer to the PDF page, and the
+status is one plain line. The terminal `ask`/`chain` output is unchanged.
+"""
+
+from __future__ import annotations
+
+import re
+
+from engmem.codes.answer import has_equation, pages, status_lines, why
+from engmem.codes.search import Candidate
+from engmem.codes.traverse import ChainNode, ChainResult
+from engmem.query.markdown import _escape
+
+STATUS_LINE = {
+    "complete": "✅ **Complete.** Every clause this one refers to is included.",
+    "explicit_complete": (
+        "☑️ **Complete for the references it names.** Related clauses may still apply."
+    ),
+    "incomplete": "⚠️ **Not complete.** Some references were not followed (see below).",
+}
+
+
+def friendly_markdown(
+    chain: ChainResult,
+    *,
+    code_label: str,
+    question: str | None,
+    candidates: list[Candidate] | None,
+    notes: list[str],
+    show_all: bool,
+) -> str:
+    nodes = chain.nodes if show_all else [n for n in chain.nodes if n.depth == 0]
+    by_id = {n.clause.clause_id: n for n in chain.nodes}
+    out: list[str] = []
+    where = " › ".join(f"{c.clause_id} {c.title or ''}".strip() for c in chain.scope)
+    entry = candidates[0] if candidates else None
+    head = f"**{_escape(code_label)}**"
+    if entry:
+        head += f" · {_escape(entry.clause_id)} {_escape(entry.title or '')}".rstrip()
+    out.append(head)
+    if where:
+        out.append(f"*{_escape(where)}*")
+    for note in notes:
+        out.append(f"*{_escape(note)}*")
+    out.append("")
+    out.append(STATUS_LINE[chain.status])
+    out.append("")
+
+    groups: dict[str, list[ChainNode]] = {}
+    tables: list[ChainNode] = []
+    for n in nodes:
+        c = n.clause
+        if c.kind in ("chapter", "section") or c.clause_id == (
+            entry and entry.clause_id
+        ):
+            continue  # headings become group titles below
+        if c.kind == "table":
+            tables.append(n)
+            continue
+        groups.setdefault(c.parent_id or "", []).append(n)
+    for parent_id, members in groups.items():
+        parent = by_id.get(parent_id)
+        if parent is not None and parent.clause.kind in ("chapter", "section"):
+            title = _one_line(parent.clause.text)
+        else:
+            title = f"Related: {why(members[0])}"
+        out.append(f"### {_escape(title)}")
+        for n in members:
+            out.append(_clause_block(n, show_all))
+    if tables:
+        listing = ", ".join(
+            f"{_escape(_one_line(n.clause.text.splitlines()[0]))} ({pages(n)})"
+            for n in tables
+        )
+        out.append(
+            f"**Tables:** {listing}. Table values are not reliable in the PDF text; read them on the page."
+        )
+        if show_all:
+            for n in tables:
+                out.append("")
+                out.append(f"**{_escape(n.clause.clause_id)}** raw text:")
+                out.extend(
+                    f"> {_escape(ln.strip())}  " for ln in n.clause.text.splitlines()
+                )
+    out.append("")
+    out.extend(_checks(chain, nodes, by_id))
+    if candidates and len(candidates) > 1:
+        others = "; ".join(
+            f"{c.clause_id} {c.title or ''}".strip() for c in candidates[1:4]
+        )
+        out.append(f"*Not what you meant? Other matches: {_escape(others)}.*")
+    if len(nodes) < len(chain.nodes):
+        out.append(
+            f"*Showing {len(nodes)} of {len(chain.nodes)} clauses. "
+            f"Say 'show all {len(chain.nodes)} clauses' for the rest.*"
+        )
+    return "\n".join(out).strip() + "\n"
+
+
+def _clause_block(node: ChainNode, show_all: bool) -> str:
+    c = node.clause
+    # Drop only the bare underscore lines the PDF leaves for fraction bars.
+    body = [ln for ln in c.text.splitlines() if not re.match(r"^\s*_+\s*$", ln)]
+    text = _one_line(" ".join(body))
+    num = _escape(c.clause_id)
+    if text.startswith(c.clause_id):
+        text = text[len(c.clause_id) :].strip()
+    suffix = ""
+    if has_equation(c.text):
+        suffix = (
+            f"\n> ⚠️ *Equation or values follow in the code; the PDF text for them is "
+            f"scrambled. Check {pages(node)}.*"
+        )
+    via = "" if node.depth == 0 else f" *({why(node)})*"
+    return f"> **{num}** {_escape(text)} *({pages(node)})*{via}{suffix}\n"
+
+
+def _checks(chain: ChainResult, nodes: list[ChainNode], by_id) -> list[str]:
+    shown = {n.clause.clause_id for n in nodes}
+    lines: list[str] = []
+    hidden = [
+        n.clause.clause_id for n in chain.nodes if n.clause.clause_id not in shown
+    ]
+    # Clauses the visible text points to are the ones worth naming.
+    pointed = [h for h in hidden if h in _mentioned(nodes)]
+    if pointed:
+        lines.append(f"**Also read:** {', '.join(pointed)} (referred to above).")
+    status = status_lines(chain, compact=True)
+    if status and chain.status != "complete":
+        lines.append("**What to check:**")
+        lines.extend(f"- {_escape(s)}" for s in status[:3])
+    return lines
+
+
+def _mentioned(nodes: list[ChainNode]) -> set[str]:
+    found: set[str] = set()
+    for n in nodes:
+        found.update(re.findall(r"\b\d{1,2}(?:\.\d+){1,4}\b", n.clause.text))
+    return found
+
+
+def _one_line(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()

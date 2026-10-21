@@ -56,3 +56,10 @@ def test_named_member_starts_in_its_chapter(store):
     assert found[0].clause_id.split(".")[0] == "10"
     beams = find_entries(store, DOC, "minimum flexural reinforcement for beam")
     assert beams[0].clause_id.startswith("9.")
+
+
+def test_split_word_is_rejoined(store):
+    _library(store)
+    question, changes = correct_terms(store, DOC, "minimum rein forcement for column")
+    assert changes == {"rein forcement": "reinforcement"}
+    assert "reinforcement" in question
