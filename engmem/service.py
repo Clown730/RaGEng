@@ -41,7 +41,15 @@ class EngmemAnswer:
 
 class EngmemService:
     def __init__(self, db_path: str | Path | None = None, enabled: bool | None = None):
-        self.db_path = Path(db_path or os.getenv("ENGMEM_DB", str(DEFAULT_DB_PATH)))
+        self.db_path = _absolute(db_path or os.getenv("ENGMEM_DB", str(DEFAULT_DB_PATH)))
+        # ENGMEM_FALLBACK=false: unplaced questions get a clear message and no
+        # model is ever called (nothing reaches LightRAG or Ollama).
+        self.fallback_allowed = os.getenv("ENGMEM_FALLBACK", "true").lower() in (
+            "1",
+            "true",
+            "yes",
+        )
+        self.last_miss = ""
         if enabled is None:
             enabled = os.getenv("ENGMEM_ENABLED", "true").lower() in (
                 "1",
@@ -55,6 +63,7 @@ class EngmemService:
             "enabled": self.enabled,
             "db": str(self.db_path),
             "exists": self.db_path.exists(),
+            "fallback_allowed": self.fallback_allowed,
         }
         if not (self.enabled and self.db_path.exists()):
             return info
@@ -68,7 +77,12 @@ class EngmemService:
         return info
 
     def answer(self, question: str, conversation_id: str) -> EngmemAnswer | None:
-        if not (self.enabled and self.db_path.exists()):
+        self.last_miss = ""
+        if not self.enabled:
+            self.last_miss = "ENGMEM_ENABLED is off"
+            return None
+        if not self.db_path.exists():
+            self.last_miss = f"database not found: {self.db_path}"
             return None
         t0 = time.perf_counter()
         projects, codes = self._open()
@@ -76,10 +90,13 @@ class EngmemService:
             state = ConversationState.from_dict(projects.load_state(conversation_id))
             text, intent = Chat(projects, codes).ask(question, state)
             if intent.kind == "unknown":
+                self.last_miss = "no rule matched the question"
                 return None
             if intent.kind in PROJECT_KINDS and not projects.projects():
+                self.last_miss = "project register not built"
                 return None  # register not built: let LightRAG answer
             if intent.kind == "code" and not codes.docs():
+                self.last_miss = "code library not built"
                 return None  # code library not built
             projects.save_state(conversation_id, state.to_dict())
             return EngmemAnswer(
@@ -92,6 +109,15 @@ class EngmemService:
         finally:
             projects.close()
             codes.close()
+
+    def no_answer(self, conversation_id: str) -> EngmemAnswer:
+        text = (
+            "I could not place that question with the rules, and the AI fallback is "
+            f"switched off ({self.last_miss or 'no reason recorded'}). Name a project "
+            "(e.g. 'foundation of DMC'), ask for 'list of projects', or ask a code "
+            "topic ('minimum shear reinforcement per ACI')."
+        )
+        return EngmemAnswer(text, text, "no_answer", conversation_id, 0.0)
 
     @staticmethod
     def key(conversation_id: str | None, token_info: dict | None) -> str:
@@ -107,6 +133,12 @@ class EngmemService:
 
     def _open(self) -> tuple[ProjectStore, CodeStore]:
         return ProjectStore(self.db_path), CodeStore(self.db_path)
+
+
+def _absolute(path: str | Path) -> Path:
+    """A relative path is taken from the repo root, not the process folder."""
+    p = Path(path)
+    return p if p.is_absolute() else Path(__file__).resolve().parent.parent / p
 
 
 def conversation_key(conversation_id: str | None, token_info: dict | None) -> str:

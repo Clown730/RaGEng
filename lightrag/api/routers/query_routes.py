@@ -301,15 +301,30 @@ async def _project_list_answer(rag, query: str) -> Optional[str]:
 
 async def _engmem_answer(engmem, request: "QueryRequest", token_info):
     """Answer from the engineering memory (no AI) when it can place the
-    question; None means fall back to LightRAG. Never raises."""
-    if engmem is None or request.mode == "bypass":
+    question; None means fall back to LightRAG. Never raises. With
+    ENGMEM_FALLBACK=false the fallback is replaced by a plain message."""
+    if engmem is None:
         return None
+    key = request.conversation_id or ""
     try:
         key = engmem.key(request.conversation_id, token_info)
-        return await run_in_threadpool(engmem.answer, request.query, key)
+        if request.mode == "bypass":
+            engmem.last_miss = "bypass mode"
+            answer = None
+        else:
+            answer = await run_in_threadpool(engmem.answer, request.query, key)
     except Exception as e:  # the memory must never break /query
         logger.warning(f"engmem failed, falling back to LightRAG: {e}")
-        return None
+        engmem.last_miss = f"error: {e}"
+        answer = None
+    if answer is not None:
+        logger.info(f"query answered by engmem (intent={answer.intent}, 0 AI calls)")
+        return answer
+    if not engmem.fallback_allowed:
+        logger.info(f"query not answered, fallback off ({engmem.last_miss})")
+        return engmem.no_answer(key)
+    logger.info(f"query goes to LightRAG: {engmem.last_miss or 'engmem unavailable'}")
+    return None
 
 
 def _single_message_stream(payload: dict) -> StreamingResponse:

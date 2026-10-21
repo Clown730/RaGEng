@@ -152,3 +152,28 @@ def test_engmem_endpoints(client):
         client.post("/engmem/reset", json={"conversation_id": "x"}).json()["reset"]
         is True
     )
+
+
+def test_fallback_off_never_reaches_lightrag(client):
+    client.service.fallback_allowed = False
+    body = ask(client, "tell me a joke")
+    assert "switched off" in body["response"]
+    assert body["metadata"]["answered_by"] == "engmem"
+    assert ask(client, "list all projects", mode="bypass")["response"].startswith(
+        "I could not place"
+    )
+    assert client.rag.calls == []
+    assert "Citizen School" in ask(client, "list all projects")["response"]
+
+
+def test_relative_db_path_is_taken_from_repo_root(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    service = EngmemService("data/engmem/engmem.sqlite", enabled=True)
+    assert service.db_path.is_absolute()
+    assert not str(service.db_path).startswith(str(tmp_path))
+
+
+def test_missing_database_says_why(tmp_path):
+    service = EngmemService(tmp_path / "none.sqlite", enabled=True)
+    assert service.answer("list all projects", "c") is None
+    assert "database not found" in service.last_miss
