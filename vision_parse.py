@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python --- update 1.0
 """
 Parse a PDF page-by-page with a vision LLM instead of MinerU, then insert the
 resulting markdown straight into LightRAG. Async + concurrent -> minutes, not
