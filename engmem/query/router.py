@@ -200,8 +200,13 @@ def route(
         return _fact_intent(q, named, field_name, filters)
 
     on_previous = bool(re.search(THOSE, q))
-    if filters and (
-        plural or on_previous or re.search(r"\b(show|list|find|which|what)\b", q)
+    # A city or country alone is not a project question ("weather in Dubai"):
+    # it needs a project word, or a building type / foundation to go with it.
+    only_place = set(filters) == {"location"} and not (plural or on_previous)
+    if (
+        filters
+        and not only_place
+        and (plural or on_previous or re.search(r"\b(show|list|find|which|what)\b", q))
     ):
         return Intent(
             "filter", filters=filters, on_previous=on_previous, reason="filter"

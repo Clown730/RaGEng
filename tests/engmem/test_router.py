@@ -87,3 +87,11 @@ def test_named_foundation_type_narrows_the_answer():
     assert i.kind == "fact" and i.field == "foundation"
     assert i.only_value == "piles" and i.value_query is None
     assert r("foundation details of Gurugram").only_value is None
+
+
+def test_place_name_alone_is_not_a_project_filter():
+    assert r("What is the weather in Dubai today?").kind == "unknown"
+    assert r("what is in dubai").kind == "unknown"
+    assert r("which projects are in Dubai").kind == "filter"
+    assert r("which schools are in Dubai").kind == "filter"
+    assert r("any piles in Dubai").kind == "filter"
