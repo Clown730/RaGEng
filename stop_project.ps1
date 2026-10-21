@@ -46,3 +46,5 @@ foreach ($ProcessId in $ProcessIds) {
 }
 
 Write-Host "Stopped LightRAG project ports." -ForegroundColor Green
+# Lookups that found nothing leave a non-zero exit code; stopping worked.
+exit 0

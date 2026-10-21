@@ -80,6 +80,7 @@ class Intent:
     filters: dict[str, str] = field(default_factory=dict)
     field: str | None = None
     value_query: str | None = None  # "did X have piles" -> 'piles'
+    only_value: str | None = None  # "pile details of X" -> show piles only
     on_previous: bool = False  # filter the previous result list ("which of those")
     code_family: str | None = None
     reason: str = ""
@@ -238,11 +239,15 @@ def _fact_intent(
             field_name, value_query = "building_type", filters["building_type"]
     if field_name is None and re.search(r"\bdetails?\b", q) and "foundation" in filters:
         field_name = "foundation"
+    only_value = None
+    if field_name == "foundation" and value_query is None:
+        only_value = filters.get("foundation")
     kind = "fact" if field_name else "card"
     return Intent(
         kind,
         projects=projects,
         field=field_name,
         value_query=value_query,
+        only_value=only_value,
         reason="project question",
     )

@@ -67,6 +67,14 @@ cd "$Root"
     }
 }
 
+# The bun installer puts bun in %USERPROFILE%\.bun\bin, which is not always
+# on PATH for a new shell. Use the full path when it is missing from PATH.
+$Bun = "bun"
+if (-not (Get-Command bun -ErrorAction SilentlyContinue)) {
+    $BunExe = Join-Path $env:USERPROFILE ".bun\bin\bun.exe"
+    if (Test-Path $BunExe) { $Bun = "& `"$BunExe`"" }
+}
+
 if (Test-PortInUse -Port $WebUiPort) {
     Write-Host "WebUI port $WebUiPort is already in use. Skipping WebUI start." -ForegroundColor Yellow
 } else {
@@ -76,7 +84,7 @@ cd "$WebUiDir"
 `$env:PYTHONUTF8 = "1"
 `$env:PYTHONIOENCODING = "utf-8"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-bun run dev *>&1 | Out-File -FilePath "$WebUiLog" -Encoding utf8
+$Bun run dev *>&1 | Out-File -FilePath "$WebUiLog" -Encoding utf8
 "@
     Start-Process powershell.exe -ArgumentList "-NoProfile", "-ExecutionPolicy", "Bypass", "-EncodedCommand", (ConvertTo-EncodedCommand $WebUiCommand) -WorkingDirectory $WebUiDir -WindowStyle Hidden
     Write-Host "WebUI starting on http://localhost:$WebUiPort" -ForegroundColor Cyan

@@ -80,3 +80,10 @@ def test_drawing_and_list():
     assert r("Find the drawing and show its location").kind == "drawing"
     assert r("list all projects").kind == "list_all"
     assert r("tell me a joke").kind == "unknown"
+
+
+def test_named_foundation_type_narrows_the_answer():
+    i = r("Give me the pile details from Gurugram")
+    assert i.kind == "fact" and i.field == "foundation"
+    assert i.only_value == "piles" and i.value_query is None
+    assert r("foundation details of Gurugram").only_value is None

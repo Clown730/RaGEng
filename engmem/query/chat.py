@@ -107,7 +107,11 @@ class Chat:
             )
         max_evidence = 4 if re.search(r"\bdetails?\b", q.lower()) else 2
         return answers.field_answer(
-            self.projects, p, intent.field, max_evidence=max_evidence
+            self.projects,
+            p,
+            intent.field,
+            max_evidence=max_evidence,
+            only=intent.only_value,
         )
 
     def _card(self, q, intent, state, rows) -> str:

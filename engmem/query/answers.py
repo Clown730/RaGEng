@@ -68,9 +68,16 @@ def unknown_text(store: ProjectStore, p: ProjectRow, field: str) -> str:
 
 
 def field_answer(
-    store: ProjectStore, p: ProjectRow, field: str, *, max_evidence: int = 2
+    store: ProjectStore,
+    p: ProjectRow,
+    field: str,
+    *,
+    max_evidence: int = 2,
+    only: str | None = None,
 ) -> str:
     fs = project_summary(store.facts(p.project_id)).get(field)
+    if only and (fs is None or fs.strength_of(only) is None):
+        return yes_no_answer(store, p, field, only)
     if fs is None or not fs.values:
         return unknown_text(store, p, field)
     if field == "codes_cited":
@@ -79,6 +86,8 @@ def field_answer(
     if fs.conflict:
         lines.append("  ! The documents disagree on this; check before relying on it.")
     for v in fs.values:
+        if only and v.value != only:
+            continue
         lines.append(f"  - {v.value}: {STRENGTH_WORDS[v.strength]}")
         for f in v.evidence[:max_evidence]:
             lines.append(evidence_line(f))
