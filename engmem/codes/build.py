@@ -21,6 +21,8 @@ class BuildReport:
     pages: int
     skipped_duplicate_pages: int
     orphan_lines: int
+    figure_lines: int = 0
+    pages_without_number: int = 0
     duplicate_ids: list[str] = field(default_factory=list)
     counts: dict[str, int] = field(default_factory=dict)
     unresolved_by_reason: dict[str, int] = field(default_factory=dict)
@@ -96,6 +98,8 @@ def build_code_document(
         pages=len(loaded),
         skipped_duplicate_pages=parsed.skipped_duplicate_pages,
         orphan_lines=parsed.orphan_lines,
+        figure_lines=parsed.figure_lines,
+        pages_without_number=parsed.pages_without_number,
         duplicate_ids=duplicate_ids,
         counts=store.counts(doc_id),
         unresolved_by_reason=store.unresolved_by_reason(doc_id),

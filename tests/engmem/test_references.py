@@ -125,3 +125,21 @@ def test_list_items_are_separate_sentences():
         "more than ld. \x07(b) At locations of yielding, develop 1.25fy in accordance with 25.4."
     )
     assert refs("18.10.2.3", text) == {("25.4", "refers_to"), ("25.5", "refers_to")}
+
+
+def test_not_required_inside_a_where_condition_is_a_condition():
+    text = (
+        "18.10.6.5 Where special boundary elements are not required by 18.10.6.2 or "
+        "18.10.6.3, (a) and (b) shall be satisfied: (a) Except where Vu is small, "
+        "transverse reinforcement shall satisfy 18.7.5.2."
+    )
+    assert refs("18.10.6.5", text) == {
+        ("18.10.6.2", "applies_under"),
+        ("18.10.6.3", "applies_under"),
+        ("18.7.5.2", "refers_to"),
+    }
+
+
+def test_reference_after_the_condition_is_not_a_condition():
+    text = "If Tu < ϕTth, where Tth is given in 22.7, torsion may be neglected."
+    assert refs("9.5.4.1", text) == {("22.7", "refers_to")}

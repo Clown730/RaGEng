@@ -64,7 +64,13 @@ def cmd_build(args, store: CodeStore) -> None:
     print(f"  unresolved references by reason: {report.unresolved_by_reason}")
     print(f"  overlapping pages skipped: {report.skipped_duplicate_pages}")
     print(
-        f"  lines not attached to a clause (split started mid-clause): {report.orphan_lines}"
+        f"  pages without a printed page number (cover, blank): {report.pages_without_number}"
+    )
+    print(
+        f"  lines before the first clause (cover, foreword, contents): {report.orphan_lines}"
+    )
+    print(
+        f"  figure labels and captions left out of clause text: {report.figure_lines}"
     )
     print(trace.summary())
 

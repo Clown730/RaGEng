@@ -144,6 +144,14 @@ def test_section_reference_is_narrowed_by_named_symbol(store):
         "22.7.6.1 Transverse reinforcement shall be provided.",
         parent="22.7",
     )
+    # A fourth sub-clause, so 22.7 is too big to read in full and is narrowed.
+    add(
+        store,
+        "22.7.7.1",
+        "clause",
+        "22.7.7.1 Longitudinal reinforcement shall be provided.",
+        parent="22.7",
+    )
     evidence = "If Tu < ϕTth, where Tth is given in 22.7, torsion may be neglected."
     store.add_edges(DOC, [edge("9.5.4.1", "22.7", "22.7", evidence=evidence)])
     chain = traverse(store, DOC, ["9.5.4.1"])
@@ -153,7 +161,7 @@ def test_section_reference_is_narrowed_by_named_symbol(store):
     assert (
         note.symbols == ["Tth"]
         and note.followed == ["22.7.4.1"]
-        and note.not_followed == 2
+        and note.not_followed == 3
     )
     assert chain.status == "incomplete"
 
@@ -209,3 +217,95 @@ def test_same_section_clause_sharing_factor_symbols_is_hinted(store):
         ("25.4.2.5", ["λ", "ψe", "ψg", "ψt"])
     ]
     assert chain.status == "explicit_complete" and not chain.complete
+
+
+def test_small_section_reference_is_read_in_full(store):
+    add(
+        store,
+        "18.10.2.3",
+        "clause",
+        "18.10.2.3 Mechanical splices shall conform to 18.2.7.",
+    )
+    add(
+        store,
+        "18.2.7",
+        "section",
+        "18.2.7 Mechanical splices",
+        title="Mechanical splices",
+    )
+    add(
+        store,
+        "18.2.7.1",
+        "clause",
+        "18.2.7.1 Splices shall be Class S.",
+        parent="18.2.7",
+    )
+    add(
+        store,
+        "18.2.7.2",
+        "clause",
+        "18.2.7.2 Splices shall not be within 2h.",
+        parent="18.2.7",
+    )
+    store.add_edges(
+        DOC,
+        [
+            edge(
+                "18.10.2.3",
+                "18.2.7",
+                "18.2.7",
+                evidence="Mechanical splices shall conform to 18.2.7.",
+            )
+        ],
+    )
+    chain = traverse(store, DOC, ["18.10.2.3"])
+    assert [n.clause.clause_id for n in chain.nodes] == [
+        "18.10.2.3",
+        "18.2.7",
+        "18.2.7.1",
+        "18.2.7.2",
+    ]
+    assert chain.section_notes == []
+
+
+def test_section_reference_narrowed_by_title_words(store):
+    add(
+        store,
+        "18.10.2.3",
+        "clause",
+        "18.10.2.3 Reinforcement shall be developed in tension in accordance with 25.4.",
+    )
+    add(store, "25.4", "section", "25.4 Development", title="Development and anchorage")
+    for i, title in enumerate(
+        [
+            "Development of deformed bars in tension",
+            "Development of standard hooks in compression",
+            "Anchorage of strands",
+            "Mechanical anchorage",
+        ],
+        start=2,
+    ):
+        add(
+            store,
+            f"25.4.{i}",
+            "section",
+            f"25.4.{i} {title}",
+            parent="25.4",
+            title=title,
+        )
+        add(store, f"25.4.{i}.1", "clause", f"25.4.{i}.1 text", parent=f"25.4.{i}")
+    store.add_edges(
+        DOC,
+        [
+            edge(
+                "18.10.2.3",
+                "25.4",
+                "25.4",
+                evidence="Reinforcement shall be developed in tension in accordance with 25.4.",
+            )
+        ],
+    )
+    chain = traverse(store, DOC, ["18.10.2.3"])
+    [note] = chain.section_notes
+    assert note.followed == ["25.4.2"] and note.words == ["develop", "tension"]
+    assert "25.4.2.1" in [n.clause.clause_id for n in chain.nodes]

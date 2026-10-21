@@ -89,6 +89,12 @@ class SectionNote:
     symbols: list[str]
     followed: list[str]  # sub-clauses followed because they use the symbols
     not_followed: int  # sub-clauses of the section that were not read
+    words: list[str] = field(
+        default_factory=list
+    )  # title words used when no symbol matched
+    candidates: list[str] = field(
+        default_factory=list
+    )  # tied sub-sections listed, not read
 
 
 @dataclass
@@ -271,6 +277,31 @@ def _descendants(store: CodeStore, doc_id: str, cid: str) -> list[ClauseRow]:
     return out
 
 
+_GENERIC = (
+    "the and for with shall accordance requirement requirements reinforcement member "
+    "members provided general where that this satisfy apply section chapter table "
+    "structural concrete design"
+)
+
+
+def stem(word: str) -> str:
+    w = word.lower()
+    for suffix in ("ments", "ment", "ings", "ing", "ed", "es", "s", "e"):
+        if w.endswith(suffix) and len(w) - len(suffix) >= 4:
+            return w[: -len(suffix)]
+    return w
+
+
+GENERIC_WORDS = {stem(w) for w in _GENERIC.split()}
+MAX_TITLE_MATCHES = 2
+SMALL_SECTION = 3
+
+
+def content_stems(text: str) -> set[str]:
+    stems = {stem(w) for w in re.findall(r"[A-Za-z]{3,}", text)}
+    return {s for s in stems if s not in GENERIC_WORDS}
+
+
 def symbols_in(text: str) -> list[str]:
     return [s for s in dict.fromkeys(SYMBOL.findall(text)) if s not in NOT_SYMBOLS]
 
@@ -287,8 +318,20 @@ def _narrow(
     descendants = [
         d for d in _descendants(store, doc_id, section_id) if d.kind != "commentary"
     ]
+    # A capitalised word that also occurs as an ordinary lowercase word
+    # ("Wall"/"wall", "Each"/"each") is English, not a symbol like Tth or Aps.
+    plain = " ".join([evidence, *(d.text for d in descendants)])
+    symbols = [
+        s
+        for s in symbols
+        if not (s[:1].isupper() and re.search(rf"\b{re.escape(s.lower())}\b", plain))
+    ]
     followed: list[str] = []
-    if symbols:
+    if len(descendants) <= SMALL_SECTION:
+        # A few sub-clauses: read them all rather than guess.
+        symbols = []
+        followed = [d.clause_id for d in descendants if d.parent_id == section_id]
+    elif symbols:
         patterns = [re.compile(rf"(?<![\w,]){re.escape(s)}(?![\w′])") for s in symbols]
         using = [
             d
@@ -314,8 +357,33 @@ def _narrow(
                 for d in (defining or using)
             )
         )
+    words: list[str] = []
+    candidates: list[str] = []
+    if not followed:
+        # No symbol to go on: follow the sub-sections whose titles share at
+        # least two content words with the citing sentence ("developed or
+        # spliced ... in tension in accordance with 25.4" -> 25.4.2).
+        cited = content_stems(before)
+        scored = []
+        for child in store.children(doc_id, section_id):
+            shared = cited & content_stems(child.title or "")
+            if child.kind == "section" and len(shared) >= 2:
+                scored.append((len(shared), child.clause_id, shared))
+        best = max((s for s, _, _ in scored), default=0)
+        top = [(cid, shared) for s, cid, shared in scored if s == best]
+        if top and len(top) <= MAX_TITLE_MATCHES:
+            followed = [cid for cid, _ in top]
+            words = sorted(set().union(*(shared for _, shared in top)))
+        else:
+            # Too many equally good sub-sections: list them, read none.
+            candidates = [cid for cid, _ in top]
+            words = sorted(set().union(*(shared for _, shared in top))) if top else []
+    covered = set(followed)
+    for cid in followed:
+        covered |= {d.clause_id for d in _descendants(store, doc_id, cid)}
+    not_read = sum(1 for d in descendants if d.clause_id not in covered)
     return SectionNote(
-        section_id, from_id, symbols, followed, len(descendants) - len(followed)
+        section_id, from_id, symbols, followed, not_read, words, candidates
     )
 
 

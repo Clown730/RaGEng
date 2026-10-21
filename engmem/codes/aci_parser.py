@@ -37,6 +37,8 @@ NOISE = re.compile(
     r"Copyrighted|^CODE$|^COMMENTARY$|^[-`,\s]+$|^ACI CODE-318|^PART \d+:"
 )
 PAGE_NUMBER = re.compile(r"^\d{1,4}$")
+FIG_CAPTION = re.compile(r"^Fig\.\s+R?\d{1,2}(?:\.\d{1,3})*")
+LIST_ITEM = re.compile(r"^\(([a-z])\)\s+\S")
 CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b-\x1f\x7f]")
 
 HEADER_MAX_Y = 50.0
@@ -53,6 +55,8 @@ class ParsedBlock:
     kind: str  # chapter | section | clause | table | commentary
     heading_rest: str
     parent_hint: str | None = None  # tables: the clause the table appeared in
+    parent_block: "ParsedBlock | None" = field(default=None, repr=False)
+    last_item: str | None = None  # last list letter seen, e.g. 'g' for "(g) ..."
     lines: list[str] = field(default_factory=list)
     # (file_index, page_index, printed_page) -> bbox union on that page
     spans: dict[tuple[int, int, int | None], list[float]] = field(default_factory=dict)
@@ -62,6 +66,9 @@ class ParsedBlock:
     ) -> None:
         if text:
             self.lines.append(text)
+            m = LIST_ITEM.match(text)
+            if m and self.kind != "table":
+                self.last_item = m.group(1)
         box = self.spans.get(key)
         if box is None:
             self.spans[key] = list(bbox)
@@ -89,7 +96,11 @@ class ParseResult:
     chapter_titles: dict[str, str]
     toc: list[tuple[str, str, int]]
     skipped_duplicate_pages: int = 0
-    orphan_lines: int = 0  # text before the first heading of a non-contiguous split
+    orphan_lines: int = (
+        0  # text before the first clause heading (cover, foreword, contents)
+    )
+    figure_lines: int = 0  # figure labels and captions left out of clause text
+    pages_without_number: int = 0  # cover and blank pages
 
 
 def join_lines(lines: Iterable[str]) -> str:
@@ -122,10 +133,10 @@ def _sha256(path: Path) -> str:
 
 def _page_lines(
     page: fitz.Page,
-) -> list[tuple[str, tuple[float, float, float, float], bool, float]]:
+) -> list[tuple[str, tuple[float, float, float, float], bool, float, int]]:
     seen: set[tuple] = set()
     out = []
-    for block in page.get_text("dict")["blocks"]:
+    for block_no, block in enumerate(page.get_text("dict")["blocks"]):
         for line in block.get("lines", []):
             spans = [s for s in line["spans"] if s["text"].strip()]
             if not spans:
@@ -139,8 +150,64 @@ def _page_lines(
                 continue
             seen.add(key)
             bold = _is_bold_heading(line["spans"])
-            out.append((text, bbox, bold, spans[0]["size"]))
+            out.append((text, bbox, bold, spans[0]["size"], block_no))
     return out
+
+
+def _figure_regions(page: fitz.Page, lines) -> tuple[list[fitz.Rect], set[int]]:
+    """Drawing areas that belong to a figure, and the text blocks of figure
+    captions. A figure's caption ("Fig. R18.10.2.3—...") sits below it; its
+    labels ("Floor slab", "(a) Elevation") are text inside the drawing and
+    must not be read as clause text. Drawings under a "Table ..." caption are
+    tables and are kept."""
+    captions = [
+        (bbox, bno) for text, bbox, _b, _s, bno in lines if FIG_CAPTION.match(text)
+    ]
+    if not captions:
+        return [], set()
+    try:
+        clusters = [
+            r
+            for r in page.cluster_drawings()
+            if r.width > 40
+            and r.height > 20
+            and r.y0 > HEADER_MAX_Y
+            and r.y1 < FOOTER_MIN_Y
+        ]
+    except Exception:  # older PyMuPDF without cluster_drawings
+        return [], {bno for _, bno in captions}
+    table_tops = [bbox for text, bbox, *_ in lines if TABLE_HEAD.match(text)]
+
+    def under_table_caption(r: fitz.Rect) -> bool:
+        return any(
+            0 <= r.y0 - t[3] <= 40 and t[0] < r.x1 and t[2] > r.x0 for t in table_tops
+        )
+
+    regions: list[fitz.Rect] = []
+    for cap, _ in captions:
+        # Walk upward from the caption through drawings that touch each other
+        # and overlap it horizontally; stop at the first gap.
+        top, x0, x1, gap = cap[1], cap[0], cap[2], 60
+        stack = sorted((r for r in clusters if r.y1 <= top + 5), key=lambda r: -r.y1)
+        for r in stack:
+            if top - r.y1 > gap:
+                break
+            if r.x1 < x0 or r.x0 > x1 or under_table_caption(r):
+                continue
+            regions.append(r)
+            top, x0, x1, gap = r.y0, min(x0, r.x0), max(x1, r.x1), 40
+    return regions, {bno for _, bno in captions}
+
+
+def _is_figure_label(text: str) -> bool:
+    """Only short, label-like text inside a figure is dropped; headings, list
+    items and prose are never removed, even if they overlap a drawing."""
+    return (
+        len(text) <= 40
+        and not CLAUSE_HEAD.match(text)
+        and not TABLE_HEAD.match(text)
+        and not LIST_ITEM.match(text)
+    )
 
 
 def _is_bold_heading(spans: list[dict]) -> bool:
@@ -161,7 +228,7 @@ def _is_bold_heading(spans: list[dict]) -> bool:
 
 
 def _printed_page(lines) -> int | None:
-    for text, bbox, _bold, _size in lines:
+    for text, bbox, *_ in lines:
         if bbox[1] < HEADER_MAX_Y and PAGE_NUMBER.match(text):
             return int(text)
     return None
@@ -205,6 +272,8 @@ def parse_code_pdfs(paths: Iterable[str | Path]) -> ParseResult:
             lines = _page_lines(page)
             printed = _printed_page(lines)
             printed_map[page_index] = printed
+            if printed is None:
+                result.pages_without_number += 1
             if printed is not None:
                 if printed in seen_printed:
                     result.skipped_duplicate_pages += 1
@@ -218,9 +287,21 @@ def parse_code_pdfs(paths: Iterable[str | Path]) -> ParseResult:
             key = (file_index, page_index, printed)
             mid = page.rect.width / 2 - 4
             toc_pending: str | None = None
+            figures, caption_blocks = _figure_regions(page, lines)
             body = []
-            for text, bbox, bold, size in lines:
+            for text, bbox, bold, size, block_no in lines:
                 if bbox[1] < HEADER_MAX_Y or bbox[1] > FOOTER_MIN_Y:
+                    continue
+                cx, cy = (bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2
+                if block_no in caption_blocks or (
+                    not bold
+                    and _is_figure_label(text)
+                    and any(
+                        r.x0 - 3 <= cx <= r.x1 + 3 and r.y0 - 3 <= cy <= r.y1 + 3
+                        for r in figures
+                    )
+                ):
+                    result.figure_lines += 1
                     continue
                 if bbox[0] >= SIDE_TAB_MIN_X:
                     m = SIDE_TAB.match(text)
@@ -261,6 +342,17 @@ def parse_code_pdfs(paths: Iterable[str | Path]) -> ParseResult:
                         block = None
                     else:
                         chapter_seen = chapter
+                open_block = current[col]
+                if (
+                    block is None
+                    and open_block is not None
+                    and open_block.kind == "table"
+                    and open_block.parent_block is not None
+                    and _continues_list(open_block.parent_block, text)
+                ):
+                    # "(h) ..." after a table continues the clause's list
+                    # (a)-(g); the table has ended.
+                    current[col] = open_block.parent_block
                 if block is not None:
                     current[col] = block
                     result.blocks.append(block)
@@ -276,19 +368,30 @@ def parse_code_pdfs(paths: Iterable[str | Path]) -> ParseResult:
     return result
 
 
+def _continues_list(block: ParsedBlock, text: str) -> bool:
+    m = LIST_ITEM.match(text)
+    return bool(m and block.last_item and ord(m.group(1)) == ord(block.last_item) + 1)
+
+
 def _heading_block(
     text: str, bold: bool, open_block: ParsedBlock | None
 ) -> ParsedBlock | None:
     m = TABLE_HEAD.match(text)
     if m:
         table_id = f"Table {m.group(1)}"
-        hint = (
-            open_block.clause_id
+        owner = (
+            open_block
             if open_block and open_block.kind != "table"
-            else (open_block.parent_hint if open_block else None)
+            else (open_block.parent_block if open_block else None)
         )
         kind = "commentary" if m.group(1).startswith("R") else "table"
-        return ParsedBlock(table_id, kind, m.group(2), parent_hint=hint)
+        return ParsedBlock(
+            table_id,
+            kind,
+            m.group(2),
+            parent_hint=owner.clause_id if owner else None,
+            parent_block=owner,
+        )
     m = CHAPTER_HEAD.match(text)
     if m:
         return ParsedBlock(m.group(1), "chapter", m.group(2) or "")

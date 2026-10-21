@@ -34,8 +34,10 @@ it, or straight from the original PDF:
 .\.venv\Scripts\python.exe -m engmem build --doc-id ACI318M-25 --code "ACI 318M" --edition 2025 resources\aci_full
 ```
 
-Full book: 697 pages, 1,952 clauses, 685 sections, 122 tables, 1,593
-commentary blocks, 2,017 links, built in about 14 s with 0 AI calls.
+Full book: 697 numbered pages (plus 5 cover/blank pages), 1,864 clauses,
+773 sections, 122 tables, 1,584 commentary blocks, 2,017 links, built in
+about 20–35 s with 0 AI calls. The build also reports figure labels it left
+out of clause text and the front-matter lines that belong to no clause.
 
 ## How it works
 
@@ -63,6 +65,14 @@ no limit stopped the walk. Otherwise `incomplete`, with the reasons listed.
   page really says so; the metric value would be 550 MPa. Engineer to confirm.
 - 366 lines in the first 50 pages (cover, foreword, contents) belong to no
   clause. That is expected.
+- Figure labels are removed only when they are short and inside a drawing
+  directly above a "Fig." caption. Labels beside a drawing, or that look like
+  list items ("(a) Elevation"), can remain in a clause's text (e.g. 18.10.2.3).
+  They create no links.
+- A reference to a whole section with no symbol is narrowed by title words
+  (≤ 2 sub-sections followed); otherwise the likely sub-sections are listed
+  as "likely relevant (not read)" and the chain stays incomplete.
+- Table text from equation-heavy tables is scrambled; use `crop`.
 - Tables that span both columns may be read in the wrong order. Use `crop`.
 - Definitions (Chapter 2) are stored but not yet linked from symbols.
 - Only ACI 318's layout is parsed so far. IS 456 / Eurocode need their own

@@ -48,7 +48,6 @@ EXCEPTION_IN = re.compile(
 EXCEPTION_TO = re.compile(
     r"\bneed not\b|\bshall not apply\b|\bshall not be required\b|\bnot required\b"
 )
-APPLIES_UNDER = re.compile(r"according to\s*$")
 CONDITION_START = re.compile(r"^\s*(?:If|Where|When|Unless)\b")
 # Sentences, plus list items "(a) ..." so a "need not" in item (a) does not
 # turn the lead-in's references into exceptions.
@@ -85,10 +84,12 @@ def extract_references(src_id: str, text: str) -> list[RawRef]:
             before = sentence[: m.start()]
             if EXCEPTION_IN.search(before):
                 edge = "exception_in"
+            elif _in_condition(sentence, m):
+                # "Where ... not required by 18.10.6.2, ..." is a condition,
+                # even though it contains "not required".
+                edge = "applies_under"
             elif _in_exception_segment(sentence, m) and not dst_ref.startswith("Table"):
                 edge = "exception_to"
-            elif APPLIES_UNDER.search(before) and CONDITION_START.match(sentence):
-                edge = "applies_under"
             else:
                 edge = "refers_to"
             refs.append(RawRef(dst_ref, target_id, edge, sentence[:300]))
@@ -97,6 +98,15 @@ def extract_references(src_id: str, text: str) -> list[RawRef]:
     for r in refs:
         unique.setdefault((r.dst_ref, r.edge_type), r)
     return list(unique.values())
+
+
+def _in_condition(sentence: str, m: re.Match) -> bool:
+    """The reference sits in the leading "If/Where/When/Unless ..." part of
+    the sentence, i.e. before the first comma."""
+    if not CONDITION_START.match(sentence):
+        return False
+    comma = sentence.find(", ")
+    return comma == -1 or m.start() < comma
 
 
 def _in_exception_segment(sentence: str, m: re.Match) -> bool:

@@ -77,11 +77,18 @@ def status_lines(chain: ChainResult) -> list[str]:
             f"{len(items)} reference(s) {REASON_TEXT.get(reason, reason)}: {'; '.join(items)}"
         )
     for note in chain.section_notes:
-        sym = ", ".join(note.symbols) or "no symbol"
-        lines.append(
+        sym = ", ".join(note.symbols) or (
+            f"title words {', '.join(note.words)}"
+            if note.words
+            else "no symbol or matching title"
+        )
+        line = (
             f"Section {note.section_id} (cited by {note.from_id}): followed {len(note.followed)} "
             f"sub-clause(s) using {sym}; {note.not_followed} not read"
         )
+        if note.candidates:
+            line += f"; likely relevant (not read): {', '.join(note.candidates)}"
+        lines.append(line)
     if chain.truncated:
         lines.append(
             f"Limit reached; links not followed from: {', '.join(chain.truncated)}"
