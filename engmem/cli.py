@@ -167,6 +167,22 @@ def cmd_review(args, store: CodeStore) -> None:
     print(review(Path(args.db).parent / "weak_questions.jsonl"))
 
 
+def cmd_bench(args, store: CodeStore) -> None:
+    from engmem.projects import bench
+    from engmem.projects.store import ProjectStore
+
+    projects = ProjectStore(args.db)
+    questions = bench.load_questions(args.questions)
+    result = bench.run(
+        projects, questions, use_reader=args.reader, model=args.model, k=args.k
+    )
+    print(bench.report(result))
+    if args.json:
+        Path(args.json).write_text(
+            json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="python -m engmem", description=__doc__.splitlines()[0]
@@ -205,6 +221,14 @@ def build_parser() -> argparse.ArgumentParser:
     u = sub.add_parser("unresolved", help="list references that could not be resolved")
     u.add_argument("--doc")
     u.set_defaults(func=cmd_unresolved)
+
+    bn = sub.add_parser("bench", help="measure open-question search (and reader)")
+    bn.add_argument("--questions", default="resources/engmem_bench.json")
+    bn.add_argument("--reader", action="store_true", help="also run the local model")
+    bn.add_argument("--model", default="qwen3:8b")
+    bn.add_argument("--k", type=int, default=5, help="passages given to the reader")
+    bn.add_argument("--json", help="write the full result here")
+    bn.set_defaults(func=cmd_bench)
 
     w = sub.add_parser("review", help="list questions that were answered weakly")
     w.set_defaults(func=cmd_review)

@@ -1,0 +1,24 @@
+{
+  "note": "Open-question benchmark on the five pilot reports. expect = strings that must appear together in one passage / the answer. expect_none = the reports do not state it; a correct system says so.",
+  "questions": [
+    {"q": "what diameter piles are used in DMC", "project": "DMC", "expect": ["1200mm"]},
+    {"q": "minimum pile spacing in DMC", "project": "DMC", "expect": ["2.5"]},
+    {"q": "design ground water level in DMC", "project": "DMC", "expect": ["2.46"]},
+    {"q": "concrete cover to pile reinforcement in DMC", "project": "DMC", "expect": ["75mm"]},
+    {"q": "allowable total settlement for raft in DMC", "project": "DMC", "expect": ["50mm"]},
+    {"q": "basic wind speed for Citizen School", "project": "Citizen School", "expect": ["45 m/s"]},
+    {"q": "rebar yield strength used in Citizen School", "project": "Citizen School", "expect": ["500"]},
+    {"q": "design wind velocity DHC Iconic Tower", "project": "DHC Iconic Tower", "expect": ["47m/s"]},
+    {"q": "concrete cover for concrete cast against earth in DHC", "project": "DHC Iconic Tower", "expect": ["75 mm"]},
+    {"q": "differential settlement limit for raft DHC", "project": "DHC Iconic Tower", "expect": ["10 mm"]},
+    {"q": "crack width limit for ground slab and basement walls DHC", "project": "DHC Iconic Tower", "expect": ["0.2mm"]},
+    {"q": "differential settlement limit for raft in H-VILLAS", "project": "H-VILLAS", "expect": ["25 mm"]},
+    {"q": "ultimate wind speed in H-VILLAS", "project": "H-VILLAS", "expect": ["47m/s"]},
+    {"q": "what foundation is anticipated for the tower area in Gurugram", "project": "Gurugram", "expect": ["raft pile"]},
+    {"q": "which code is used for pile design in Gurugram", "project": "Gurugram", "expect": ["IS 2911"]},
+    {"q": "which project uses 1200mm diameter piles", "expect": ["1200mm"]},
+    {"q": "what is the pile length in Gurugram", "project": "Gurugram", "expect_none": true},
+    {"q": "what is the pile diameter in H-VILLAS", "project": "H-VILLAS", "expect_none": true},
+    {"q": "what is the allowable bearing capacity in Citizen School", "project": "Citizen School", "expect_none": true}
+  ]
+}

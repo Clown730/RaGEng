@@ -33,3 +33,22 @@ CREATE TABLE IF NOT EXISTS conversation (
     state       TEXT NOT NULL,             -- JSON of engmem.query.state.ConversationState
     updated_at  TEXT NOT NULL
 );
+
+-- Passages: every project document cut into short located pieces, for open
+-- questions. Original text is kept; the search copy splits "1200mm" into
+-- "1200 mm" so numbers match.
+CREATE TABLE IF NOT EXISTS project_passage (
+    passage_id  INTEGER PRIMARY KEY,
+    project_id  TEXT NOT NULL REFERENCES project(project_id) ON DELETE CASCADE,
+    path        TEXT NOT NULL,
+    loc         TEXT NOT NULL,
+    text        TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS project_passage_project ON project_passage (project_id);
+
+CREATE VIRTUAL TABLE IF NOT EXISTS passage_fts USING fts5(
+    project_id UNINDEXED,
+    text,
+    tokenize = 'porter unicode61'
+);
+CREATE VIRTUAL TABLE IF NOT EXISTS passage_vocab USING fts5vocab(passage_fts, 'row');

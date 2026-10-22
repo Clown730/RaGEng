@@ -5,6 +5,8 @@
     "size": "dimensional",
     "sizes": "dimensional",
     "dimension": "dimensional",
-    "dimensions": "dimensional"
+    "dimensions": "dimensional",
+    "dia": "diameter",
+    "diameters": "diameter"
   }
 }

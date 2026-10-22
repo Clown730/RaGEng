@@ -1,0 +1,98 @@
+"""Open-question path: passages are found without rules; the reader's answer is
+accepted only when its quotes and numbers are in the source."""
+
+import pytest
+
+from engmem.projects.passages import Hit, add_passages, passages_of, search
+from engmem.projects.reader import Unit
+from engmem.query.reader import verify
+from engmem.projects.store import ProjectStore
+
+pytestmark = pytest.mark.offline
+
+
+def _store():
+    s = ProjectStore(":memory:")
+    s.reset_project("dmc", "DMC", ["dmc"])
+    units = [
+        Unit(
+            "r.docx",
+            "para 276",
+            "750mm, 1000mm & 1200mm diameter piles are considered for the foundation system.",
+            "para",
+        ),
+        Unit(
+            "r.docx",
+            "para 300",
+            "The slab is 450mm thick and cast with grade C40 concrete throughout.",
+            "para",
+        ),
+    ]
+    add_passages(s.conn, "dmc", "r.docx", units)
+    return s
+
+
+def test_any_topic_is_found_without_a_rule():
+    s = _store()
+    top = search(s.conn, "what dia for pile is used", "dmc")[0]
+    assert top.loc == "para 276" and "1200mm" in top.text
+    assert search(s.conn, "how thick is the slab", "dmc")[0].loc == "para 300"
+
+
+def test_misspelling_and_number_with_unit_match():
+    s = _store()
+    assert search(s.conn, "what dia for piel", "dmc")[0].loc == "para 276"
+    assert search(s.conn, "450 mm", "dmc")[0].loc == "para 300"
+
+
+def test_table_row_keeps_its_header():
+    unit = Unit(
+        "r.docx", "table 1 row 2", "Raft | 2500", "table_row", "Element | Thickness mm"
+    )
+    assert passages_of(unit) == ["Element | Thickness mm :: Raft | 2500"]
+
+
+def _hits():
+    return [
+        Hit(
+            1,
+            "dmc",
+            "r",
+            "para 276",
+            "Core area consists of 2500mm thick raft supported by 1200mm diameter piles.",
+            0.0,
+            2,
+            2,
+        )
+    ]
+
+
+def test_verified_answer_needs_real_quotes_and_numbers():
+    ok = {
+        "found": True,
+        "answer": "1200 mm diameter piles.",
+        "quotes": [{"n": 1, "text": "supported by 1200mm diameter piles"}],
+    }
+    assert verify(ok, _hits()).verdict == "verified"
+
+
+def test_invented_quote_or_number_is_rejected():
+    fake_quote = {
+        "found": True,
+        "answer": "900 mm.",
+        "quotes": [{"n": 1, "text": "supported by 900mm diameter piles"}],
+    }
+    assert verify(fake_quote, _hits()).verdict == "bad_quote"
+    wrong_number = {
+        "found": True,
+        "answer": "1500 mm piles.",
+        "quotes": [{"n": 1, "text": "supported by 1200mm diameter piles"}],
+    }
+    assert verify(wrong_number, _hits()).verdict == "bad_number"
+    assert verify({"found": False}, _hits()).verdict == "not_found"
+    assert (
+        verify(
+            {"found": True, "answer": "x", "quotes": [{"n": 9, "text": "x"}]}, _hits()
+        ).verdict
+        == "bad_quote"
+    )

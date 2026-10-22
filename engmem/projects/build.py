@@ -12,6 +12,7 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from engmem.projects.passages import add_passages
 from engmem.projects.reader import SUPPORTED, read_document
 from engmem.projects.rules import extract_facts, file_facts, name_facts
 from engmem.projects.store import ProjectStore
@@ -105,6 +106,7 @@ def build_projects(store: ProjectStore, root: str | Path) -> ProjectBuildReport:
             )
             store.add_doc(project_id, str(path), _sha256(path), len(units))
             store.add_facts(project_id, facts)
+            add_passages(store.conn, project_id, str(path), units)
             count += len(facts)
         report.projects[name] = [str(p) for p in kept]
         report.facts[name] = count
