@@ -16,6 +16,7 @@ from engmem.codes.traverse import traverse
 from engmem.projects.store import ProjectRow, ProjectStore
 from engmem.projects.summary import FIELD_LABELS, project_summary
 from engmem.query import answers
+from engmem.query.open_answer import answer_open
 from engmem.query.router import Intent, route
 from engmem.query.state import ConversationState
 from engmem.store.db import CodeStore
@@ -27,11 +28,17 @@ class Chat:
         projects: ProjectStore,
         codes: CodeStore | None = None,
         images: bool = False,
+        reader: bool = False,
+        reader_model: str = "qwen3:8b",
+        reader_prompt: str = "v2",
     ):
         self.projects = projects
         self.codes = codes
         self.images = images  # embed page crops (UI); the terminal prints none
         self.meta: dict = {}  # what the last code answer rested on
+        self.reader = reader  # a small local model summarises open answers
+        self.reader_model = reader_model
+        self.reader_prompt = reader_prompt
 
     def ask(self, question: str, state: ConversationState) -> tuple[str, Intent]:
         rows = self.projects.projects()
@@ -306,6 +313,17 @@ class Chat:
             images=self.images,
             hint_text=self._hint_text(doc_id, chain),
         )
+
+    def _open(self, q, intent, state, rows) -> str:
+        pid = None
+        if intent.projects and not intent.projects[0].startswith("?"):
+            pid = intent.projects[0]
+        if pid:
+            state.selected_project = pid
+        text, self.meta = answer_open(
+            self.projects, q, pid, self.reader, self.reader_model, self.reader_prompt
+        )
+        return text
 
     def _unknown(self, q, intent, state, rows) -> str:
         return (

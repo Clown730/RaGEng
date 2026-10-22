@@ -20,8 +20,17 @@ from engmem.query.state import ConversationState
 from engmem.store.db import DEFAULT_DB_PATH, CodeStore
 
 # These answers are already Markdown (clause text must not be re-escaped).
-MARKDOWN_KINDS = {"code", "code_more"}
-PROJECT_KINDS = {"list_all", "filter", "fact", "card", "across", "practice", "drawing"}
+MARKDOWN_KINDS = {"code", "code_more", "open"}
+PROJECT_KINDS = {
+    "list_all",
+    "filter",
+    "fact",
+    "card",
+    "across",
+    "practice",
+    "drawing",
+    "open",
+}
 
 
 @dataclass
@@ -40,6 +49,16 @@ class EngmemAnswer:
             "seconds": round(self.seconds, 4),
             "ai_calls": 0,
         }
+
+
+def reader_settings() -> dict:
+    """ENGMEM_READER=on turns the small local model on for open questions."""
+    on = os.getenv("ENGMEM_READER", "off").lower() in ("1", "true", "yes", "on")
+    return {
+        "reader": on,
+        "reader_model": os.getenv("ENGMEM_READER_MODEL", "qwen3:8b"),
+        "reader_prompt": os.getenv("ENGMEM_READER_PROMPT", "v2"),
+    }
 
 
 class EngmemService:
@@ -93,7 +112,7 @@ class EngmemService:
         projects, codes = self._open()
         try:
             state = ConversationState.from_dict(projects.load_state(conversation_id))
-            chat = Chat(projects, codes, images=True)
+            chat = Chat(projects, codes, images=True, **reader_settings())
             text, intent = chat.ask(question, state)
             self._note_weak(question, intent.kind, chat.meta)
             if intent.kind == "unknown":
@@ -121,6 +140,9 @@ class EngmemService:
         problem = None
         if kind == "unknown":
             problem = "unplaced"
+        elif kind == "open":
+            if meta.get("problem"):
+                problem = meta["problem"]
         elif kind == "code":
             if meta.get("unknown_words"):
                 problem = "word_not_in_code"

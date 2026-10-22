@@ -84,6 +84,7 @@ def run(
                 verdict=result.verdict,
                 read_s=round(result.seconds, 1),
                 answer=result.answer,
+                quotes=[x.get("text", "") for x in result.quotes],
                 detail=result.detail,
             )
             if none:

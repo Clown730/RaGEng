@@ -116,21 +116,48 @@ def verify(
         )
     if terms:
         stems = [t.rstrip("s") for t in terms]
-        best = max(_stems_present(str(q["text"]), stems) for q in good)
-        if best / len(stems) < COVERAGE:
-            return ReaderResult(
-                "weak_quote",
-                answer,
-                good,
-                detail=f"no quote covers the question's words {terms}",
-            )
+        weak = _weak_support(answer, good, stems)
+        if weak:
+            return ReaderResult("weak_quote", answer, good, detail=weak)
     allowed = _flat_words(quoted_text) | _flat_words(question)
-    invented = [w for w in _names(answer) if w.lower() not in allowed]
+    invented = [w for w in _names(answer) if not _known(w, allowed)]
     if invented:
         return ReaderResult(
             "bad_name", answer, good, detail=f"not in quotes: {invented[:4]}"
         )
     return ReaderResult("verified", answer, good)
+
+
+def _known(word: str, allowed: set[str]) -> bool:
+    """A name is known if it is in the source as written or as split into
+    letters and digits ("V700" is "v" + "700" in the split text)."""
+    parts = _flat_words(word)
+    return word.lower() in allowed or all(p in allowed for p in parts)
+
+
+def _sentences_of(text: str) -> list[str]:
+    return [x for x in re.split(r"(?<=[.;])\s+|\n", text) if x.strip()]
+
+
+def _weak_support(answer: str, quotes: list[dict], stems: list[str]) -> str:
+    """Empty when the answer is backed; otherwise why not. Each number in the
+    answer must sit in a quoted sentence that holds most of the question's
+    words, so "Wind Factor 51 m/s" cannot answer "basic wind speed" when
+    "basic wind speed of 45 m/s" is in the same passage. Without numbers, one
+    quote must hold most of the question's words."""
+    sentences = [x for q in quotes for x in _sentences_of(str(q["text"]))]
+    numbers = _numbers(answer)
+    need = COVERAGE * len(stems)
+    if not numbers:
+        best = max(_stems_present(str(q["text"]), stems) for q in quotes)
+        return "" if best >= need else f"no quote covers the question's words {stems}"
+    for n in sorted(numbers):
+        homes = [x for x in sentences if n in _numbers(x)]
+        if homes and max(_stems_present(x, stems) for x in homes) < need:
+            return (
+                f"the sentence holding {n} does not cover the question's words {stems}"
+            )
+    return ""
 
 
 def _flat_words(text: str) -> set[str]:

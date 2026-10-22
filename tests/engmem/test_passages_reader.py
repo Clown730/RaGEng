@@ -160,3 +160,48 @@ def test_quote_about_a_different_quantity_is_a_weak_quote():
         verify(wrong, hits, ["basic", "wind", "speed"], "basic wind speed").verdict
         == "weak_quote"
     )
+
+
+def test_alphanumeric_names_from_the_quote_are_not_flagged():
+    hits = _h("Design Wind velocity: V700=47m/s Ultimate wind speed (700 yr MRI) &")
+    ok = {
+        "found": True,
+        "answer": "Design Wind velocity: V700=47m/s Ultimate wind speed",
+        "quotes": [
+            {
+                "n": 1,
+                "text": "Design Wind velocity: V700=47m/s Ultimate wind speed (700 yr MRI)",
+            }
+        ],
+    }
+    assert (
+        verify(
+            ok, hits, ["design", "wind", "velocity"], "design wind velocity DHC"
+        ).verdict
+        == "verified"
+    )
+
+
+def test_a_number_from_a_neighbouring_sentence_in_one_quote_is_rejected():
+    hits = _h(
+        "A basic wind speed of 45 m/s (3 Sec Gust) will be adopted. Wind Factor 51 m/s for Ultimate and 30 m/s for Serviceability"
+    )
+    both = {
+        "found": True,
+        "answer": "The basic wind speed is 51 m/s for Ultimate.",
+        "quotes": [
+            {
+                "n": 1,
+                "text": "A basic wind speed of 45 m/s (3 Sec Gust) will be adopted. Wind Factor 51 m/s for Ultimate",
+            }
+        ],
+    }
+    assert (
+        verify(both, hits, ["basic", "wind", "speed"], "basic wind speed").verdict
+        == "weak_quote"
+    )
+    right = {**both, "answer": "The basic wind speed is 45 m/s."}
+    assert (
+        verify(right, hits, ["basic", "wind", "speed"], "basic wind speed").verdict
+        == "verified"
+    )

@@ -19,6 +19,7 @@ from engmem.projects.build import build_projects
 from engmem.projects.store import ProjectStore
 from engmem.query import answers
 from engmem.query.chat import Chat
+from engmem.service import reader_settings
 from engmem.query.state import ConversationState
 from engmem.store.db import CodeStore
 
@@ -69,7 +70,7 @@ def cmd_chat(args, codes: CodeStore) -> None:
             print(f"Conversation '{args.conv}' cleared.")
             if not args.question:
                 return
-        chat = Chat(store, codes)
+        chat = Chat(store, codes, **reader_settings())
         if args.question:
             _turn(chat, store, args.conv, " ".join(args.question), args.debug)
             return

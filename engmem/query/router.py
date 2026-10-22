@@ -8,6 +8,7 @@ import re
 from dataclasses import dataclass, field
 
 from engmem.projects.rules import CITIES
+from engmem.query.open_terms import extra_terms
 from engmem.projects.store import ProjectRow
 from engmem.query.state import ConversationState
 
@@ -76,7 +77,7 @@ YES_NO = r"^\s*(did|does|do|is|was|has|have|had|were|are)\b"
 
 @dataclass
 class Intent:
-    kind: str  # list_all | filter | fact | card | across | practice | code | drawing | unknown
+    kind: str  # list_all | filter | fact | card | across | practice | code | drawing | open | unknown
     projects: list[str] = field(default_factory=list)
     filters: dict[str, str] = field(default_factory=dict)
     field: str | None = None
@@ -136,6 +137,14 @@ def _filters(q: str) -> dict[str, str]:
             f["foundation"] = value
             break
     return f
+
+
+def _extras(q_rest: str, q: str) -> list[str]:
+    patterns = [p for _, p in FIELD_WORDS] + list(BUILDING_WORDS.values())
+    patterns += list(FOUNDATION_WORDS.values())
+    known = {w for c in CITIES for w in c.lower().split()}
+    known |= set(COUNTRIES) | {c.lower() for c in COUNTRIES.values()} | set(ORDINALS)
+    return extra_terms(q_rest, patterns, known, _ordinal(q))
 
 
 def route(
@@ -200,6 +209,8 @@ def route(
         filters.pop(
             "location", None
         )  # "the Gurugram project" names a project, not a filter
+        if _extras(q_rest, q):
+            return Intent("open", projects=named, reason="asks beyond the register")
         return _fact_intent(q, named, field_name, filters)
 
     on_previous = bool(re.search(THOSE, q))
@@ -211,6 +222,8 @@ def route(
         and not only_place
         and (plural or on_previous or re.search(r"\b(show|list|find|which|what)\b", q))
     ):
+        if _extras(q_rest, q):
+            return Intent("open", reason="filter plus a detail the register lacks")
         return Intent(
             "filter", filters=filters, on_previous=on_previous, reason="filter"
         )
@@ -219,10 +232,14 @@ def route(
         r"\b(list|show|all|what|which)\b.*\bprojects?\b|\bprojects?\b.*\b(list|have|done)\b",
         q,
     ):
+        if _extras(q_rest, q):
+            return Intent("open", reason="project question with a detail")
         return Intent("list_all", reason="list projects")
 
     target = _resolve_reference(q, state)
     if target:
+        if target[0] != "?ordinal" and _extras(q_rest, q):
+            return Intent("open", projects=target, reason="asks beyond the register")
         return _fact_intent(q, target, field_name, filters)
 
     return Intent("unknown", reason="no rule matched")
