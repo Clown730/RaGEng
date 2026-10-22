@@ -96,3 +96,12 @@ def test_invented_quote_or_number_is_rejected():
         ).verdict
         == "bad_quote"
     )
+
+
+def test_unreachable_ollama_is_reported_once_and_counts_no_call(monkeypatch):
+    from engmem.query import reader
+
+    monkeypatch.setattr(reader, "OLLAMA_URL", "http://127.0.0.1:1")
+    assert "not reachable" in reader.check("qwen3:8b", timeout=1)
+    result = reader.read("q", _hits(), timeout=1)
+    assert result.verdict == "error"

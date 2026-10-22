@@ -112,6 +112,22 @@ def _call(model: str, prompt: str, timeout: float) -> dict:
         raise
 
 
+def check(model: str = DEFAULT_MODEL, timeout: float = 5) -> str | None:
+    """None when Ollama answers and has the model; otherwise what to fix."""
+    try:
+        with urllib.request.urlopen(f"{OLLAMA_URL}/api/tags", timeout=timeout) as r:
+            names = {m["name"] for m in json.load(r).get("models", [])}
+    except (OSError, ValueError, KeyError) as e:
+        return (
+            f"Ollama is not reachable at {OLLAMA_URL} ({type(e).__name__}). Start it, or set "
+            "ENGMEM_OLLAMA_URL (for example http://127.0.0.1:11434)."
+        )
+    wanted = model if ":" in model else f"{model}:latest"
+    if wanted not in names:
+        return f"Ollama has no model '{model}'. Installed: {', '.join(sorted(names)) or 'none'}."
+    return None
+
+
 def read(
     question: str, hits: list[Hit], model: str = DEFAULT_MODEL, timeout: float = 120
 ) -> ReaderResult:
@@ -121,10 +137,10 @@ def read(
     t0 = time.perf_counter()
     try:
         with stage("read"):
-            record_ai_call("engmem_reader")
             reply = _call(
                 model, PROMPT.format(passages=passages, question=question), timeout
             )
+            record_ai_call("engmem_reader")  # counted only when the model replied
         text = reply["message"]["content"]
         text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
         result = verify(json.loads(text), hits)

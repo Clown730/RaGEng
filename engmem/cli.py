@@ -171,6 +171,12 @@ def cmd_bench(args, store: CodeStore) -> None:
     from engmem.projects import bench
     from engmem.projects.store import ProjectStore
 
+    if args.reader:
+        from engmem.query.reader import check
+
+        problem = check(args.model)
+        if problem:
+            sys.exit(f"Reader not run: {problem}")
     projects = ProjectStore(args.db)
     questions = bench.load_questions(args.questions)
     result = bench.run(
