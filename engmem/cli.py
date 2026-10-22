@@ -180,7 +180,12 @@ def cmd_bench(args, store: CodeStore) -> None:
     projects = ProjectStore(args.db)
     questions = bench.load_questions(args.questions)
     result = bench.run(
-        projects, questions, use_reader=args.reader, model=args.model, k=args.k
+        projects,
+        questions,
+        use_reader=args.reader,
+        model=args.model,
+        k=args.k,
+        prompt=args.prompt,
     )
     print(bench.report(result))
     if args.json:
@@ -232,6 +237,7 @@ def build_parser() -> argparse.ArgumentParser:
     bn.add_argument("--questions", default="resources/engmem_bench.json")
     bn.add_argument("--reader", action="store_true", help="also run the local model")
     bn.add_argument("--model", default="qwen3:8b")
+    bn.add_argument("--prompt", default="v1", choices=["v1", "v2"])
     bn.add_argument("--k", type=int, default=5, help="passages given to the reader")
     bn.add_argument("--json", help="write the full result here")
     bn.set_defaults(func=cmd_bench)

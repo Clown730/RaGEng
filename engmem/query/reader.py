@@ -17,13 +17,15 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 
-from engmem.projects.passages import Hit
+from engmem.projects.passages import Hit, split_digits
 from lightrag.ai_call_trace import record_ai_call, stage
 
 OLLAMA_URL = os.getenv("ENGMEM_OLLAMA_URL", "http://localhost:11434")
 DEFAULT_MODEL = os.getenv("ENGMEM_READER_MODEL", "qwen3:8b")
+COVERAGE = 0.6  # share of the question's words one quote must contain
 
-PROMPT = """You answer a question about an engineering project using ONLY the numbered passages.
+PROMPTS = {
+    "v1": """You answer a question about an engineering project using ONLY the numbered passages.
 Rules:
 - If the passages do not state the answer, set "found" to false and leave "answer" empty.
 - Never use outside knowledge. Never guess a number.
@@ -34,12 +36,30 @@ Passages:
 {passages}
 
 Question: {question}
-"""
+""",
+    # v2 asks for the exact quantity the question names, every value with its
+    # label, and accepts different wording ("considered", "limited to").
+    "v2": """You answer a question about an engineering project using ONLY the numbered passages.
+Rules:
+- Answer the exact quantity the question names (for "basic wind speed" use the sentence that says "basic wind speed", not a nearby factor).
+- If the passages give several values, list each one with its label.
+- A value stated with different wording still counts ("considered", "adopted", "limited to", "will be provided").
+- If the passages really do not state it, set "found" to false and leave "answer" empty. Never use outside knowledge. Never guess.
+- Do not name a project, place or company that is not written in the quoted passage.
+- "quotes" must be copied exactly, word for word, from the passage you name.
+Return JSON only: {{"found": true|false, "answer": "<one or two sentences>", "quotes": [{{"n": <passage number>, "text": "<exact quote>"}}]}}
+
+Passages:
+{passages}
+
+Question: {question}
+""",
+}
 
 
 @dataclass
 class ReaderResult:
-    verdict: str  # verified | not_found | bad_quote | bad_number | error
+    verdict: str  # verified | not_found | bad_quote | bad_number | weak_quote | bad_name | error
     answer: str = ""
     quotes: list[dict] = field(default_factory=list)
     seconds: float = 0.0
@@ -54,8 +74,23 @@ def _numbers(text: str) -> set[str]:
     return set(re.findall(r"\d+(?:\.\d+)?", text))
 
 
-def verify(parsed: dict, hits: list[Hit]) -> ReaderResult:
-    """The model's claim is accepted only when the source backs it."""
+def _stems_present(text: str, stems: list[str]) -> int:
+    body = split_digits(text).lower()
+    return sum(1 for st in stems if re.search(rf"\b{re.escape(st)}", body))
+
+
+def verify(
+    parsed: dict,
+    hits: list[Hit],
+    terms: list[str] | None = None,
+    question: str = "",
+) -> ReaderResult:
+    """The model's claim is accepted only when the source backs it.
+
+    Checks, all by code: every quote is in the passage it names; every number
+    in the answer is in a quote; a quote covers most of the question's key
+    words (so a nearby but different quantity is rejected); and no capitalised
+    name appears in the answer that is not in a quote or the question."""
     if not parsed.get("found"):
         return ReaderResult("not_found")
     quotes = parsed.get("quotes") or []
@@ -73,13 +108,39 @@ def verify(parsed: dict, hits: list[Hit]) -> ReaderResult:
                 "bad_quote", answer, quotes, detail="quote not in passage"
             )
         good.append(q)
-    quoted = set().union(*(_numbers(str(q["text"])) for q in good))
-    stray = _numbers(answer) - quoted
+    quoted_text = " ".join(str(q["text"]) for q in good)
+    stray = _numbers(answer) - _numbers(quoted_text)
     if stray:
         return ReaderResult(
             "bad_number", answer, good, detail=f"not in quotes: {sorted(stray)}"
         )
+    if terms:
+        stems = [t.rstrip("s") for t in terms]
+        best = max(_stems_present(str(q["text"]), stems) for q in good)
+        if best / len(stems) < COVERAGE:
+            return ReaderResult(
+                "weak_quote",
+                answer,
+                good,
+                detail=f"no quote covers the question's words {terms}",
+            )
+    allowed = _flat_words(quoted_text) | _flat_words(question)
+    invented = [w for w in _names(answer) if w.lower() not in allowed]
+    if invented:
+        return ReaderResult(
+            "bad_name", answer, good, detail=f"not in quotes: {invented[:4]}"
+        )
     return ReaderResult("verified", answer, good)
+
+
+def _flat_words(text: str) -> set[str]:
+    return {w.lower() for w in re.findall(r"[A-Za-z0-9]+", split_digits(text))}
+
+
+def _names(answer: str) -> list[str]:
+    """Capitalised or all-caps words after the first one: names, places, codes."""
+    words = re.findall(r"[A-Za-z][A-Za-z0-9]+", answer)[1:]
+    return [w for w in words if w[0].isupper() and len(w) >= 2]
 
 
 def _call(model: str, prompt: str, timeout: float) -> dict:
@@ -129,7 +190,12 @@ def check(model: str = DEFAULT_MODEL, timeout: float = 5) -> str | None:
 
 
 def read(
-    question: str, hits: list[Hit], model: str = DEFAULT_MODEL, timeout: float = 120
+    question: str,
+    hits: list[Hit],
+    model: str = DEFAULT_MODEL,
+    timeout: float = 120,
+    terms: list[str] | None = None,
+    prompt: str = "v1",
 ) -> ReaderResult:
     if not hits:
         return ReaderResult("not_found", detail="no passages")
@@ -138,12 +204,14 @@ def read(
     try:
         with stage("read"):
             reply = _call(
-                model, PROMPT.format(passages=passages, question=question), timeout
+                model,
+                PROMPTS[prompt].format(passages=passages, question=question),
+                timeout,
             )
             record_ai_call("engmem_reader")  # counted only when the model replied
         text = reply["message"]["content"]
         text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
-        result = verify(json.loads(text), hits)
+        result = verify(json.loads(text), hits, terms, question)
     except (OSError, ValueError, KeyError) as e:
         result = ReaderResult("error", detail=f"{type(e).__name__}: {e}")
     result.seconds = time.perf_counter() - t0

@@ -16,7 +16,7 @@
     {"q": "ultimate wind speed in H-VILLAS", "project": "H-VILLAS", "expect": ["47m/s"]},
     {"q": "what foundation is anticipated for the tower area in Gurugram", "project": "Gurugram", "expect": ["raft pile"]},
     {"q": "which code is used for pile design in Gurugram", "project": "Gurugram", "expect": ["IS 2911"]},
-    {"q": "which project uses 1200mm diameter piles", "expect": ["1200mm"]},
+    {"q": "which project uses 1200mm diameter piles", "expect": ["1200mm"], "expect_project": "DMC"},
     {"q": "what is the pile length in Gurugram", "project": "Gurugram", "expect_none": true},
     {"q": "what is the pile diameter in H-VILLAS", "project": "H-VILLAS", "expect_none": true},
     {"q": "what is the allowable bearing capacity in Citizen School", "project": "Citizen School", "expect_none": true}

@@ -105,3 +105,58 @@ def test_unreachable_ollama_is_reported_once_and_counts_no_call(monkeypatch):
     assert "not reachable" in reader.check("qwen3:8b", timeout=1)
     result = reader.read("q", _hits(), timeout=1)
     assert result.verdict == "error"
+
+
+def _h(text):
+    return [Hit(1, "dmc", "r", "para 276", text, 0.0, 1, 1)]
+
+
+def test_answer_naming_something_not_in_the_source_is_rejected():
+    hits = _h(
+        "750mm, 1000mm & 1200mm diameter piles are considered for the foundation system."
+    )
+    mixup = {
+        "found": True,
+        "answer": "The AL MARJAN WORLD project uses 1200mm diameter piles.",
+        "quotes": [{"n": 1, "text": "1200mm diameter piles are considered"}],
+    }
+    assert (
+        verify(
+            mixup, hits, ["diameter", "pile"], "which project uses 1200mm piles"
+        ).verdict
+        == "bad_name"
+    )
+
+
+def test_names_from_the_question_are_allowed():
+    hits = _h(
+        "750mm, 1000mm & 1200mm diameter piles are considered for the foundation system."
+    )
+    ok = {
+        "found": True,
+        "answer": "DMC considers 750mm, 1000mm and 1200mm diameter piles.",
+        "quotes": [
+            {"n": 1, "text": "750mm, 1000mm & 1200mm diameter piles are considered"}
+        ],
+    }
+    assert (
+        verify(
+            ok, hits, ["diameter", "pile"], "what diameter piles are used in DMC"
+        ).verdict
+        == "verified"
+    )
+
+
+def test_quote_about_a_different_quantity_is_a_weak_quote():
+    hits = _h(
+        "A basic wind speed of 45 m/s will be adopted - Wind Factor 51 m/s for Ultimate and 30 m/s"
+    )
+    wrong = {
+        "found": True,
+        "answer": "The basic wind speed is 51 m/s.",
+        "quotes": [{"n": 1, "text": "Wind Factor 51 m/s for Ultimate"}],
+    }
+    assert (
+        verify(wrong, hits, ["basic", "wind", "speed"], "basic wind speed").verdict
+        == "weak_quote"
+    )

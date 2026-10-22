@@ -34,6 +34,7 @@ def run(
     use_reader: bool,
     model: str,
     k: int = 5,
+    prompt: str = "v1",
 ) -> dict:
     rows = []
     for q in questions:
@@ -52,7 +53,12 @@ def run(
             t0 = time.perf_counter()
             hits = passages.search(store.conn, q["q"], pid, k, drop)
             search_ms = (time.perf_counter() - t0) * 1000
-            result = reader.read(q["q"], hits, model) if use_reader else None
+            terms = passages.question_terms(q["q"], drop)
+            result = (
+                reader.read(q["q"], hits, model, terms=terms, prompt=prompt)
+                if use_reader
+                else None
+            )
         expect = q.get("expect", [])
         none = bool(q.get("expect_none"))
         rank = next(
@@ -88,6 +94,12 @@ def run(
                     result.answer + " " + " ".join(x["text"] for x in result.quotes),
                     expect,
                 )
+                # Named project must be the project the quoted passage is from.
+                want = q.get("expect_project")
+                if want and result.verdict == "verified":
+                    source = {hits[int(x["n"]) - 1].project_id for x in result.quotes}
+                    ok = {p.project_id for p in store.projects() if p.name == want}
+                    row_out["correct"] = row_out["correct"] and source <= ok
         rows.append(row_out)
     return {"rows": rows, "summary": summarize(rows, use_reader)}
 
@@ -107,11 +119,24 @@ def summarize(rows: list[dict], use_reader: bool) -> dict:
         summary.update(
             correct=f"{sum(r['correct'] for r in graded)}/{len(graded)}",
             wrong_answers=sum(1 for r in rows if r.get("wrong_answer")),
+            verified_but_wrong=sum(
+                1
+                for r in rows
+                if r.get("verdict") == "verified" and r.get("correct") is False
+            ),
+            false_not_found=sum(
+                1
+                for r in rows
+                if r.get("verdict") == "not_found" and r.get("correct") is False
+            ),
             verdicts={
                 v: sum(1 for r in rows if r.get("verdict") == v)
                 for v in sorted({r.get("verdict") for r in rows} - {None})
             },
-            read_s_median=round(statistics.median(times), 1) if times else None,
+            read_s_first=times[0] if times else None,
+            read_s_median_after_first=round(statistics.median(times[1:]), 1)
+            if len(times) > 1
+            else None,
             read_s_max=max(times) if times else None,
         )
     return summary
